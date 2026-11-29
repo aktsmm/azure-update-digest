@@ -1,0 +1,115 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["568586"],
+    "coverage": "complete",
+    "snapshotAt": "2026-11-29T23:50:00Z"
+  },
+  "slides": [
+    {
+      "key": "568586",
+      "kind": "retirement",
+      "kindSource": "ring",
+      "label": "廃止",
+      "title": {
+        "ja": "Azure Functions の Java 8 / 11 / 17 サポートが 2027-09-01 に終了",
+        "subtitleJa": "終了後もアプリは動くが、更新・サポートが止まる。期限までに Java 25 へ",
+        "en": "Retirement: Support for Java 8, 11 and 17 in Azure Functions ends on September 1, 2027"
+      },
+      "meta": {
+        "publishedJst": "2026-11-26",
+        "availability": [{ "rawRing": "Retirement", "year": 2027, "month": "September" }],
+        "status": null,
+        "products": ["Azure Functions"],
+        "categories": ["compute", "containers", "iot"],
+        "importance": "high"
+      },
+      "audience": {
+        "who": { "text": "Azure Functions で Java 8 / 11 / 17 の関数アプリを運用している**開発者・運用担当者**", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "終了日以降は、セキュリティ更新とカスタマー サービスが提供されなくなる（アプリは動作し続ける）", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "breaking"
+      },
+      "action": {
+        "required": "yes",
+        "summary": { "text": "期限までに関数アプリを Java 25 へアップグレードする", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "deadline": { "date": "2027-09-01", "precision": "day" }
+      },
+      "beforeAfter": {
+        "before": { "text": "Java 8 / 11 / 17 は GA としてサポートされ、サポート期限は 2027 年 9 月", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/supported-languages", "locator": "Java", "retrievedAt": "2026-11-29T23:50:00Z" }] },
+        "after": { "text": "終了日以降はアプリは動作するが、セキュリティ更新なし・カスタマー サービスなし", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "timeline": [
+        { "label": "発表", "when": { "date": "2026-11-26", "precision": "day" } },
+        { "label": "サポート終了", "when": { "date": "2027-09-01", "precision": "day" } }
+      ],
+      "panels": [
+        {
+          "id": "impact", "heading": "知っておきたいこと", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "サポート終了後も、アプリは作成・デプロイでき、プラットフォームで実行できる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/language-support-policy", "locator": "提供終了フェーズ", "retrievedAt": "2026-11-29T23:50:00Z" }] },
+            { "text": "更新・セキュリティ パッチの対象外で、サポートを受ける前にアップグレードが必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/language-support-policy", "locator": "提供終了フェーズ", "retrievedAt": "2026-11-29T23:50:00Z" }] },
+            { "text": "必要に応じて、割り当てインスタンス数が制限される場合がある", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/language-support-policy", "locator": "提供終了フェーズ", "retrievedAt": "2026-11-29T23:50:00Z" }] }
+          ]
+        },
+        {
+          "id": "migration", "heading": "移行先", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Java 25", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "Java 25 は GA で、サポート期限は 2029 年 5 月", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/supported-languages", "locator": "Java", "retrievedAt": "2026-11-29T23:50:00Z" }] }
+          ]
+        },
+        {
+          "id": "action-plan", "heading": "影響・アクション", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "スタック構成の更新手順に沿って、関数アプリの Java バージョンを更新する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/update-language-versions", "locator": "スタック構成を更新する", "retrievedAt": "2026-11-29T23:50:00Z" }] },
+            { "text": "利用中の関数アプリの Java バージョンを棚卸しし、テスト期間を期限から逆算して計画する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-functions", "term": "Azure Functions", "type": "product", "oneLine": { "text": "サーバーの管理なしでコードを実行できるサーバーレス ソリューション。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-overview", "locator": "冒頭", "retrievedAt": "2026-11-29T23:50:00Z" }] } },
+        { "termKey": "label-end-of-support", "term": "サポート終了", "type": "label", "oneLine": { "text": "バグ修正・セキュリティ更新・公式サポートが提供されなくなること。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/language-support-policy", "locator": "よく寄せられる質問", "retrievedAt": "2026-11-29T23:50:00Z" }] } },
+        { "termKey": "language-stack", "term": "言語スタック", "type": "term", "oneLine": { "text": "Functions が対応するプログラミング言語とそのバージョン。サポートは特定バージョンに限られる。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/update-language-versions", "locator": "冒頭", "retrievedAt": "2026-11-29T23:50:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般公開）", "type": "label", "oneLine": { "text": "完全にサポートされ、運用環境用に承認されている状態。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/supported-languages", "locator": "冒頭", "retrievedAt": "2026-11-29T23:50:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "global",
+        "scope": "policy",
+        "basis": "policy",
+        "note": "Azure Functions の言語スタック サポート ポリシー（全体に適用）",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/language-support-policy", "locator": "提供終了のプロセス", "retrievedAt": "2026-11-29T23:50:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=568586",
+        "learn": [
+          { "title": "Azure Functions でサポートされている言語", "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/supported-languages", "locale": "ja-jp" },
+          { "title": "Azure Functions 言語スタックのサポート ポリシー", "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/language-support-policy", "locale": "ja-jp" },
+          { "title": "Azure Functions で言語スタックのバージョンを更新する", "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/update-language-versions", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "終了日を過ぎると、アプリは止まりますか？",
+            "a": "サポート終了後も作成・デプロイ・実行は可能ですが、更新やセキュリティ パッチ、公式サポートの対象外になります。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/language-support-policy", "locator": "提供終了フェーズ", "retrievedAt": "2026-11-29T23:50:00Z" }]
+          },
+          {
+            "q": "どのバージョンが対象で、移行先は？",
+            "a": "Java 8・11・17 が 2027 年 9 月 1 日に終了します。移行先は Java 25 です。",
+            "evidence": [{ "url": "https://azure.microsoft.com/updates?id=568586" }, { "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/supported-languages" }]
+          },
+          {
+            "q": "アップグレードの手順はどこで確認できますか？",
+            "a": "「Azure Functions で言語スタックのバージョンを更新する」に、スタック構成の更新手順があります。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/update-language-versions", "locator": "スタック構成を更新する", "retrievedAt": "2026-11-29T23:50:00Z" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
