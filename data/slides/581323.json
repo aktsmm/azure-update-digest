@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["581323"],
+    "coverage": "complete",
+    "snapshotAt": "2026-11-29T00:05:00Z"
+  },
+  "slides": [
+    {
+      "key": "581323",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Microsoft Foundry にコスト制御（予算の上限）が登場",
+        "subtitleJa": "支出・トークンの予算を設定し、しきい値でアラート送信または新規リクエストをブロック（パブリック プレビュー）",
+        "en": "Public Preview: Cost controls for model and agent spending in Microsoft Foundry"
+      },
+      "meta": {
+        "publishedJst": "2026-11-25",
+        "modifiedJst": "2026-11-25",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Microsoft Foundry"],
+        "categories": ["ai"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "Foundry でモデルやエージェントを運用する**プラットフォーム管理者・FinOps 担当・プロジェクト リード**", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/concepts/cost-controls", "locator": "冒頭", "retrievedAt": "2026-11-29T00:05:00Z" }] },
+        "change": { "text": "請求に反映される前に、使用量に応じてアラートや遮断で支出の超過を抑えられる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/concepts/cost-controls", "locator": "冒頭", "retrievedAt": "2026-11-29T00:05:00Z" }] },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "評価向け。運用ワークロードでの利用は推奨されていない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/concepts/cost-controls", "locator": "Important", "retrievedAt": "2026-11-29T00:05:00Z" }] }
+      },
+      "beforeAfter": {
+        "after": { "text": "予算（支出またはトークン）を Foundry リソース／プロジェクトに設定し、しきい値でアラート送信またはブロックできる。日次・週次・月次でリセット", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "対象: GPT モデルと OpenAI o-series のデプロイ。Claude や DeepSeek などは未対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/concepts/cost-controls", "locator": "このプレビューでサポートされる内容", "retrievedAt": "2026-11-29T00:05:00Z" }] },
+            { "text": "全体、またはプロジェクト・デプロイ・エージェント・セッションのフィルターで範囲を絞り込める", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/concepts/cost-controls", "locator": "コスト管理の適用対象", "retrievedAt": "2026-11-29T00:05:00Z" }] },
+            { "text": "しきい値は 50/75/80/90/100% から選択。Event Grid への通知、または使用ブロック", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/how-to/create-cost-controls", "locator": "しきい値アクション", "retrievedAt": "2026-11-29T00:05:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "支出額は推定値で請求書と照合されない。支出の照合は Azure Cost Management で行う", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/concepts/cost-controls", "locator": "Limitations", "retrievedAt": "2026-11-29T00:05:00Z" }] },
+            { "text": "PTU デプロイ、Web 検索などのツール利用料、ホスト型エージェントの計算は対象外", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/concepts/cost-controls", "locator": "このプレビューでサポートされる内容", "retrievedAt": "2026-11-29T00:05:00Z" }] },
+            { "text": "変更の反映に最大 15 分。しきい値をわずかに超えて使用される場合がある", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/concepts/cost-controls", "locator": "コスト管理のしくみ", "retrievedAt": "2026-11-29T00:05:00Z" }] }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "まずアクションなしで使用量を追跡し、80% アラート＋100% ブロックの運用を検証する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" },
+            { "text": "作成には Foundry の所有者系ロールと、アラート用の Event Grid トピックが必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/how-to/create-cost-controls", "locator": "前提条件", "retrievedAt": "2026-11-29T00:05:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "microsoft-foundry", "term": "Microsoft Foundry", "type": "product", "oneLine": { "text": "AI モデルやエージェントを構築・運用するための Microsoft のプラットフォーム。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/concepts/cost-controls", "locator": "冒頭", "retrievedAt": "2026-11-29T00:05:00Z" }] } },
+        { "termKey": "cost-controls", "term": "コスト制御", "type": "feature", "oneLine": { "text": "選択範囲の支出やトークン使用量を追跡し、しきい値でアラートまたはブロックする Foundry のポリシー。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/concepts/cost-controls", "locator": "冒頭", "retrievedAt": "2026-11-29T00:05:00Z" }] } },
+        { "termKey": "event-grid", "term": "Azure Event Grid", "type": "product", "oneLine": { "text": "コスト制御のアラート通知を送る先として接続するトピックの基盤。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/concepts/cost-controls", "locator": "しきい値アクション", "retrievedAt": "2026-11-29T00:05:00Z" }] } },
+        { "termKey": "application-insights", "term": "Application Insights", "type": "product", "oneLine": { "text": "各コスト制御の使用状況を確認するため、使用量を記録するリソース。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/concepts/cost-controls", "locator": "コスト管理のしくみ", "retrievedAt": "2026-11-29T00:05:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-11-29T00:05:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "Foundry がそのリージョンで請求するモデルについては、すべてのリージョンが対象",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/concepts/cost-controls", "locator": "このプレビューでサポートされる内容 / Regions", "retrievedAt": "2026-11-29T00:05:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=581323",
+        "learn": [
+          { "title": "コスト制御の概要 (プレビュー)", "url": "https://learn.microsoft.com/ja-jp/azure/foundry/concepts/cost-controls", "locale": "ja-jp" },
+          { "title": "コスト制御の作成と管理 (プレビュー)", "url": "https://learn.microsoft.com/ja-jp/azure/foundry/how-to/create-cost-controls", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          { "q": "本番環境で使ってよいですか？", "a": "パブリック プレビューで SLA がなく、運用ワークロードでの使用は推奨されていません。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/concepts/cost-controls" }] },
+          { "q": "表示される支出額は請求額と一致しますか？", "a": "一致しません。プレビュー中の累計は推定値で請求書と調整されないため、Azure Cost Management で確認します。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/concepts/cost-controls" }] },
+          { "q": "どのモデルが対象ですか？", "a": "GPT モデルと OpenAI o-series が対象です。Claude や DeepSeek など他プロバイダーのモデルは未対応です。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/concepts/cost-controls" }] },
+          { "q": "アラートを受け取るには何が必要ですか？", "a": "CloudEvents v1.0 スキーマでキー認証を許可した Event Grid トピックと、そのトピックの EventGrid Contributor ロールが必要です。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/how-to/create-cost-controls" }] }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
