@@ -1,0 +1,148 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["581483"],
+    "coverage": "complete",
+    "snapshotAt": "2026-11-29T23:50:00Z"
+  },
+  "slides": [
+    {
+      "key": "581483",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Foundry Agent Service で「インサイトからのエージェント最適化」",
+        "subtitleJa": "トレースのインサイトから、指示やツール説明の改善案を生成・評価できます（パブリック プレビュー）",
+        "en": "Public Preview: Optimize agents from insights in Foundry Agent Service"
+      },
+      "meta": {
+        "publishedJst": "2026-11-25",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Microsoft Foundry"],
+        "categories": ["ai"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "Foundry Agent Service で **プロンプト エージェント** を運用している方", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "トレースで見つかった問題への改善案を、評価付きで得られる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "エージェントの品質改善に関心があれば検証環境で試す", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "Foundry ポータルで、トレースの対象インサイトから、エージェントの指示と関数呼び出しツールの説明の変更候補を生成・評価できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "ポータルのワークフローは、Microsoft Copilot ハーネスを使わないプロンプト エージェントが対象",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/optimize-agents-from-insights", "locator": "冒頭", "retrievedAt": "2026-11-29T23:50:00Z" }]
+            },
+            {
+              "text": "候補が変更できるのはエージェントの指示と関数呼び出しツールの説明。モデルとスキルは対象外",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/optimize-agents-from-insights", "locator": "候補をレビューして昇格させる", "retrievedAt": "2026-11-29T23:50:00Z" }]
+            },
+            {
+              "text": "ホステッド エージェントは Foundry Toolkit（VS Code）または Azure Developer CLI の別手順",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/optimize-agents-from-insights", "locator": "冒頭", "retrievedAt": "2026-11-29T23:50:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "前提・注意", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "前提: インサイトの生成済みプロンプト エージェントと、最適化モデル・評価モデルのデプロイ",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/optimize-agents-from-insights", "locator": "Prerequisites", "retrievedAt": "2026-11-29T23:50:00Z" }]
+            },
+            {
+              "text": "ツールが本番を変更できる場合、評価中に意図しない変更が起きうる。読み取り専用か分離したテスト リソースを使う",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/optimize-agents-from-insights", "locator": "最適化の実行を作成する", "retrievedAt": "2026-11-29T23:50:00Z" }]
+            },
+            {
+              "text": "評価中のツール呼び出しでは、料金の発生やレート制限がありうる",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/optimize-agents-from-insights", "locator": "最適化の実行を作成する", "retrievedAt": "2026-11-29T23:50:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "主な成果は「Insights improved」。品質評価は回帰チェック（最大 2% 低下まで許容）",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/optimize-agents-from-insights", "locator": "結果を理解する", "retrievedAt": "2026-11-29T23:50:00Z" }]
+            },
+            {
+              "text": "候補を昇格しない限り、アクティブなエージェントは変更されない",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/optimize-agents-from-insights", "locator": "最適化の実行を作成する", "retrievedAt": "2026-11-29T23:50:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "termKey": "microsoft-foundry", "term": "Microsoft Foundry", "type": "product",
+          "oneLine": { "text": "AI エージェントの構築・運用に使う Microsoft のプラットフォーム。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/optimize-agents-from-insights", "locator": "冒頭", "retrievedAt": "2026-11-29T23:50:00Z" }] }
+        },
+        {
+          "termKey": "insights", "term": "インサイト", "type": "feature",
+          "oneLine": { "text": "運用トレースから見つかった、繰り返し発生する問題の分析結果。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/optimize-agents-from-insights", "locator": "冒頭", "retrievedAt": "2026-11-29T23:50:00Z" }] }
+        },
+        {
+          "termKey": "agent-optimizer", "term": "エージェント オプティマイザー", "type": "feature",
+          "oneLine": { "text": "インサイトを基に修正候補を作成・評価し、昇格まで支援する Foundry の機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/optimize-agents-from-insights", "locator": "冒頭", "retrievedAt": "2026-11-29T23:50:00Z" }] }
+        },
+        {
+          "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label",
+          "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-11-29T23:50:00Z" }] }
+        }
+      ],
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "ホステッド エージェントでも使えますか？",
+            "a": "ポータルの手順はプロンプト エージェントが対象です。ホステッド エージェントは Foundry Toolkit または Azure Developer CLI の別手順を使います。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/optimize-agents-from-insights" }]
+          },
+          {
+            "q": "使う前に何が必要ですか？",
+            "a": "インサイトを生成済みのプロンプト エージェントと、プロジェクトにデプロイした最適化モデル・評価モデルが必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/optimize-agents-from-insights" }]
+          },
+          {
+            "q": "実行すると本番のエージェントが変わりますか？",
+            "a": "候補を昇格しない限りアクティブなエージェントは変更されません。ただしツールが本番を変更できる場合は評価中に影響が出うるため、分離が必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/optimize-agents-from-insights" }]
+          }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=581483",
+        "learn": [
+          { "title": "agent optimizer を使用して分析情報を修正する (プレビュー)", "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/optimize-agents-from-insights", "locale": "ja-jp" }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
