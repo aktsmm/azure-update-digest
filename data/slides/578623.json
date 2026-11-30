@@ -1,0 +1,132 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578623"],
+    "coverage": "complete",
+    "snapshotAt": "2026-11-30T01:50:00Z"
+  },
+  "slides": [
+    {
+      "key": "578623",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Connection Monitor のトポロジでリソース正常性とメトリックを表示",
+        "subtitleJa": "トポロジ上のリソースを選ぶだけで、正常性と時系列メトリックを同じ画面で確認（パブリック プレビュー）",
+        "en": "Public Preview: Azure Network Watcher – Resource health and topology in connection monitor tests"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Network Watcher"],
+        "categories": ["networking", "ops-governance"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "Network Watcher の **Connection Monitor** で接続を監視している方", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "パケット損失や高遅延の原因調査で、タブやブレードを行き来せずに済む", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "no",
+        "summary": { "text": "設定不要。新規・既存のすべてのテストで利用できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "beforeAfter": {
+        "before": {
+          "text": "トポロジは送信元から宛先までのパスのみ表示し、経路上のリソースの正常性は分からなかった",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        },
+        "after": {
+          "text": "トポロジ上のリソースを選ぶと、正常性と時系列メトリックを同じビューで確認でき、損失・遅延と同じ時間枠で比較できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "トポロジの各 Azure リソース ホップに「リソース正常性」の状態を表示",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/connection-monitor-overview", "locator": "ホップのリソースメトリクスを表示する", "retrievedAt": "2026-11-30T01:45:00Z" }]
+            },
+            {
+              "text": "ホップを選ぶと右ペインにメトリック チャート。例: ロード バランサーのデータ パス可用性・SNAT 接続数",
+              "origin": "mrc", "assertion": "fact", "verification": "source-only"
+            }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "プレビューのため、GA までに機能や動作が変更される場合がある",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/connection-monitor-overview", "locator": "トポロジ内のリソース指標(プレビュー)", "retrievedAt": "2026-11-30T01:45:00Z" }]
+            },
+            {
+              "text": "メトリックは Azure Monitor Network Insights と同じリソース メトリック。対象はトポロジ上の Azure リソース ホップ",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/connection-monitor-overview", "locator": "トポロジ内のリソース指標(プレビュー)", "retrievedAt": "2026-11-30T01:45:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "損失・遅延の調査で、ホップの正常性と時間枠を突き合わせて原因ホップを絞り込めるか試す", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "termKey": "network-watcher", "term": "Network Watcher", "type": "product",
+          "oneLine": { "text": "Azure IaaS リソースの監視・診断・メトリック表示・ログ管理のためのツール群。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/network-watcher-overview", "locator": "冒頭", "retrievedAt": "2026-11-30T01:45:00Z" }] }
+        },
+        {
+          "termKey": "connection-monitor", "term": "Connection Monitor（接続モニター）", "type": "feature",
+          "oneLine": { "text": "Azure とハイブリッド エンドポイントのエンドツーエンドの接続を継続的に監視する機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/network-watcher-overview", "locator": "接続モニター", "retrievedAt": "2026-11-30T01:45:00Z" }] }
+        },
+        {
+          "termKey": "topology", "term": "トポロジ", "type": "term",
+          "oneLine": { "text": "エンドツーエンドのネットワーク パスを視覚化し、各ホップのパフォーマンス メトリックを示すビュー。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/connection-monitor-overview", "locator": "冒頭", "retrievedAt": "2026-11-30T01:45:00Z" }] }
+        },
+        {
+          "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label",
+          "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-11-30T01:45:00Z" }] }
+        }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578623",
+        "learn": [
+          { "title": "接続監視の概要", "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/connection-monitor-overview", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "追加の設定は必要ですか？",
+            "a": "必要ありません。新規・既存のすべての Connection Monitor テストで利用できます。",
+            "evidence": [{ "url": "https://azure.microsoft.com/updates?id=578623" }]
+          },
+          {
+            "q": "本番環境で使っても問題ありませんか？",
+            "a": "プレビューのため、一般提供までに機能や動作が変更される場合があります。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/connection-monitor-overview" }]
+          },
+          {
+            "q": "どのようなメトリックが見られますか？",
+            "a": "Azure Monitor Network Insights と同じリソース メトリックです。Azure Firewall なら処理済みデータやスループットなどです。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/connection-monitor-overview" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
