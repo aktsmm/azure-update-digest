@@ -1,0 +1,114 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578172"],
+    "coverage": "complete",
+    "snapshotAt": "2026-11-30T00:30:00Z"
+  },
+  "slides": [
+    {
+      "key": "578172",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Network Watcher のパケット キャプチャ インサイト",
+        "subtitleJa": "AI 支援でキャプチャの主要な所見を提示（パブリック プレビュー）",
+        "en": "Public Preview: Azure Network Watcher – Packet capture insights"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Network Watcher"],
+        "categories": ["networking", "ops-governance"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "Network Watcher のパケット キャプチャで調査する**ネットワーク／運用担当者**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "大量のパケットを手作業で見ずに、調査時間の短縮や異常の特定ができる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "評価向け。AI の所見はキャプチャ データで検証が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/packet-capture-insights-overview", "locator": "Note", "retrievedAt": "2026-11-30T00:20:00Z" }] }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "AI 支援分析でキャプチャの主要な所見を確認でき、プロトコル ログを Log Analytics に取り込んで KQL で分析できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "AI 支援分析でパケット キャプチャから主要な所見を提示。Azure ポータルと API から利用", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/packet-capture-insights-overview", "locator": "冒頭", "retrievedAt": "2026-11-30T00:20:00Z" }] },
+            { "text": "任意で、プロトコル ログを Log Analytics ワークスペースに取り込める", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/packet-capture-insights-overview", "locator": "Packet Capture Insights を使用する理由", "retrievedAt": "2026-11-30T00:20:00Z" }] },
+            { "text": "DNS・HTTP・ネットワーク セッション・TLS の各テーブルで KQL 分析が可能", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/packet-capture-insights-overview", "locator": "使用可能なテーブル", "retrievedAt": "2026-11-30T00:20:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "連続キャプチャ、仮想マシン スケール セット、AKS は非対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/packet-capture-insights-overview", "locator": "Limitations", "retrievedAt": "2026-11-30T00:20:00Z" }] },
+            { "text": "Log Analytics ワークスペースはキャプチャと同じサブスクリプション・リージョン", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/packet-capture-insights-overview", "locator": "Limitations", "retrievedAt": "2026-11-30T00:20:00Z" }] },
+            { "text": "停止状態のキャプチャが対象。プレビュー時の推奨ファイル サイズは 1 GB", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/packet-capture-insights-overview", "locator": "Considerations / Limitations", "retrievedAt": "2026-11-30T00:20:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "ストレージ アカウントでキー アクセスを有効にし、RBAC 権限を確認したうえで、まず小さいキャプチャで検証する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" },
+            { "text": "キャプチャには IP やホスト名などの機微情報が含まれ得るため、アクセスと保持を管理する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/packet-capture-insights-overview", "locator": "Considerations", "retrievedAt": "2026-11-30T00:20:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "network-watcher", "term": "Network Watcher", "type": "product", "oneLine": { "text": "Azure のネットワーク リソースを監視・診断するためのサービス。パケット キャプチャもその機能の 1 つ。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/packet-capture-insights-overview", "locator": "冒頭", "retrievedAt": "2026-11-30T00:20:00Z" }] } },
+        { "termKey": "packet-capture-insights", "term": "パケット キャプチャ インサイト", "type": "feature", "oneLine": { "text": "AI 支援分析でパケット キャプチャから重要な発見を示す機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/packet-capture-insights-overview", "locator": "冒頭", "retrievedAt": "2026-11-30T00:20:00Z" }] } },
+        { "termKey": "log-analytics", "term": "Log Analytics ワークスペース", "type": "product", "oneLine": { "text": "インサイトの派生プロトコル ログを保持し、KQL で調査するための保存先。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/packet-capture-insights-overview", "locator": "Packet Capture Insights を使用する理由", "retrievedAt": "2026-11-30T00:20:00Z" }] } },
+        { "termKey": "kql", "term": "KQL", "type": "term", "oneLine": { "text": "Kusto クエリ言語。取り込んだログを再現可能な形で分析するのに使う。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/packet-capture-insights-overview", "locator": "Packet Capture Insights を使用する理由", "retrievedAt": "2026-11-30T00:20:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-11-30T00:20:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-east",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "プレビュー期間中の対応リージョンに東日本が含まれる（西日本は一覧になし）",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/packet-capture-insights-overview", "locator": "Important（対応リージョン）", "retrievedAt": "2026-11-30T00:20:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578172",
+        "learn": [
+          { "title": "パケット キャプチャ インサイトの概要", "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/packet-capture-insights-overview", "locale": "ja-jp" },
+          { "title": "パケットキャプチャインサイトに関するハウツー", "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/packet-capture-insights-how-to", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "日本リージョンで使えますか？",
+            "a": "プレビュー期間中の対応リージョンに東日本が含まれます。西日本は一覧に含まれていません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/packet-capture-insights-overview" }]
+          },
+          {
+            "q": "どのキャプチャが対象ですか？",
+            "a": "停止状態のパケット キャプチャが対象です。連続キャプチャ、仮想マシン スケール セット、AKS は非対応です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/packet-capture-insights-overview" }]
+          },
+          {
+            "q": "ログを Log Analytics に取り込むときの条件は？",
+            "a": "ワークスペースはパケット キャプチャ リソースと同じサブスクリプションかつ同じリージョンに置く必要があります。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/packet-capture-insights-overview" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
