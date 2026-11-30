@@ -1,0 +1,106 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578232"],
+    "coverage": "complete",
+    "snapshotAt": "2026-11-30T00:35:00Z"
+  },
+  "slides": [
+    {
+      "key": "578232",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Azure DocumentDB に全文検索（BM25）が登場",
+        "subtitleJa": "関連度ランキング・あいまい検索・近接検索を別の検索サービスなしで（パブリック プレビュー）",
+        "en": "Public Preview: Full-text search in Azure DocumentDB"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure DocumentDB"],
+        "categories": ["databases"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "**Azure DocumentDB** でテキスト検索を行うアプリの開発者", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": {
+          "text": "別の検索クラスターなしで、関連度順の検索を構築できる",
+          "origin": "learn", "assertion": "fact", "verification": "verified",
+          "evidence": [{ "url": "https://learn.microsoft.com/azure/documentdb/full-text-search-overview", "locator": "冒頭", "retrievedAt": "2026-11-30T00:35:00Z" }]
+        },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "検索機能が必要なら、検証環境で有効化して評価", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "BM25 インデックス、関連度による並べ替えとスコア取得、あいまい検索・近接検索、compound オペレーターによる絞り込みが使える",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "BM25 キーワード検索、あいまい検索（fuzzy）、フレーズ・近接検索（slop）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/documentdb/full-text-search-overview", "locator": "What's available today", "retrievedAt": "2026-11-30T00:35:00Z" }] },
+            { "text": "日本語を含む言語別アナライザー、カスタム アナライザー、キーワード＋ベクトルのハイブリッド検索", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/documentdb/full-text-search-overview", "locator": "What's available today", "retrievedAt": "2026-11-30T00:35:00Z" }] },
+            { "text": "token / number / date / boolean に対応し、compound で構造化条件を併用", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/documentdb/full-text-search-overview", "locator": "What's available today", "retrievedAt": "2026-11-30T00:35:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "クラスターで機能を有効化する必要あり。有効化後、反映まで 10 分待つ", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/documentdb/full-text-search-overview", "locator": "Enable full-text search", "retrievedAt": "2026-11-30T00:35:00Z" }] },
+            { "text": "動的マッピング、autocomplete、regex / wildcard、facet、ハイライトは未対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/documentdb/full-text-search-overview", "locator": "Current limitations", "retrievedAt": "2026-11-30T00:35:00Z" }] },
+            { "text": "既存の $text インデックスは GA のまま。検証は別の検索インデックスで行う", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/documentdb/full-text-search-overview", "locator": "Full-text search and text indexes", "retrievedAt": "2026-11-30T00:35:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "$search は集約パイプラインの先頭ステージ。createSearchIndexes でインデックスを作成", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/documentdb/full-text-search-overview", "locator": "How Azure DocumentDB full-text search works", "retrievedAt": "2026-11-30T00:35:00Z" }] },
+            { "text": "誤字が多い検索には fuzzy、語順が重要な検索には phrase を使う", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/documentdb/full-text-search-overview", "locator": "When to use Azure DocumentDB full-text search", "retrievedAt": "2026-11-30T00:35:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "documentdb", "term": "Azure DocumentDB", "type": "product", "oneLine": { "text": "MongoDB 互換のプリミティブでアクセスできる、ドキュメント データベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/documentdb/full-text-search-overview", "locator": "冒頭", "retrievedAt": "2026-11-30T00:35:00Z" }] } },
+        { "termKey": "bm25", "term": "BM25", "type": "term", "oneLine": { "text": "検索結果を関連度でスコア付けして順位付けする方式。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/documentdb/full-text-search-overview", "locator": "冒頭", "retrievedAt": "2026-11-30T00:35:00Z" }] } },
+        { "termKey": "fuzzy", "term": "あいまい検索（fuzzy）", "type": "feature", "oneLine": { "text": "入力ミスがあっても一致を見つけられる、誤字許容の検索。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/documentdb/full-text-search-overview", "locator": "What's available today", "retrievedAt": "2026-11-30T00:35:00Z" }] } },
+        { "termKey": "slop", "term": "近接検索（slop）", "type": "feature", "oneLine": { "text": "複数の語が互いに近くにある文書を見つける、フレーズ検索の機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/documentdb/full-text-search-overview", "locator": "What's available today", "retrievedAt": "2026-11-30T00:35:00Z" }] } },
+        { "termKey": "compound", "term": "compound", "type": "feature", "oneLine": { "text": "テキスト条件と等価・範囲などの構造化条件を 1 つのクエリで組み合わせる演算子。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/documentdb/full-text-search-overview", "locator": "How Azure DocumentDB full-text search works", "retrievedAt": "2026-11-30T00:35:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-11-30T00:35:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "Azure DocumentDB は Japan East / Japan West で提供。機能単位のリージョン制限の記載はない",
+        "evidence": [
+          { "url": "https://learn.microsoft.com/azure/documentdb/regional-availability", "locator": "Azure regions", "retrievedAt": "2026-11-30T00:35:00Z" }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578232",
+        "learn": [{ "title": "Full-text search in Azure DocumentDB", "url": "https://learn.microsoft.com/azure/documentdb/full-text-search-overview", "locale": "en-us" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          { "q": "全文検索はどう有効にしますか？", "a": "Azure portal の Features、Azure CLI、Terraform、Bicep で有効化できます。有効化後 10 分待ってから使います。", "evidence": [{ "url": "https://learn.microsoft.com/azure/documentdb/full-text-search-overview" }] },
+          { "q": "既存の $text インデックスへの影響は？", "a": "プレビューを有効化しても、既存の text インデックスや $text クエリは変わりません。移行も不要です。", "evidence": [{ "url": "https://learn.microsoft.com/azure/documentdb/full-text-search-overview" }] },
+          { "q": "日本リージョンで使えますか？", "a": "Azure DocumentDB は Japan East と Japan West で提供されています。", "evidence": [{ "url": "https://learn.microsoft.com/azure/documentdb/regional-availability" }] }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
