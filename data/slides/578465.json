@@ -1,0 +1,148 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578465"],
+    "coverage": "complete",
+    "snapshotAt": "2026-11-30T01:14:29Z"
+  },
+  "slides": [
+    {
+      "key": "578465",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "SQL Managed Instance の Next-gen General Purpose が強化（GA）",
+        "subtitleJa": "ログ レート最大 220 MiB/s、ストレージ比率の改善、メモリの個別調整に対応",
+        "en": "Generally Available: Azure SQL Managed Instance updates for mid-November 2026"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure SQL Managed Instance"],
+        "categories": ["databases"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "**Next-gen General Purpose** の SQL Managed Instance を使う／検討している方", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "性能向上と、ストレージ・メモリの無駄の少ない構成が可能に", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "性能やリソース過剰に課題があれば検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "pricing": {
+        "kind": "paid",
+        "text": "基準コストは General Purpose と同じ。最小値を超える IOPS やメモリの増加分は別課金",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/service-tiers-next-gen-general-purpose-use", "locator": "アーキテクチャ モデル", "retrievedAt": "2026-11-30T01:20:00Z" }]
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "ログ レートが最大 220 MiB/s・vCore あたりのスループットも向上。ストレージ比率の改善と細かなスケーリング、ゾーン冗長でもメモリを個別に調整可能",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "性能: ログ レート最大 220 MiB/s、vCore あたりのスループット向上", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "構成: ストレージ対 vCore 比の改善と、より細かなストレージ スケーリング", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "メモリ: ゾーン冗長の Next-gen GP で vCore と独立して調整", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "始め方（Azure portal）", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "既存: [設定] → [コンピューティングとストレージ] で Next-gen General Purpose を有効にして適用",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/service-tiers-next-gen-general-purpose-use", "locator": "既存のインスタンスをアップグレードする", "retrievedAt": "2026-11-30T01:20:00Z" }]
+            },
+            {
+              "text": "新規: PowerShell は -IsGeneralPurposeV2、CLI は --gpv2 true を指定",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/service-tiers-next-gen-general-purpose-use", "locator": "新しいインスタンス", "retrievedAt": "2026-11-30T01:20:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "フレキシブル メモリはプレミアム シリーズ ハードウェアで提供",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/resource-limits", "locator": "フレキシブルメモリ", "retrievedAt": "2026-11-30T01:20:00Z" }]
+            },
+            {
+              "text": "ゾーン冗長は Elastic SAN ZRS が必要で、一部のリージョンでは利用不可",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/service-tiers-next-gen-general-purpose-use", "locator": "注釈", "retrievedAt": "2026-11-30T01:20:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "従来の General Purpose との違い", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "Elastic SAN を使用し、最大 500 DB・32 TB に対応。予約ストレージ 1 GB あたり 3 IOPS が無料",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/service-tiers-next-gen-general-purpose-use", "locator": "概要", "retrievedAt": "2026-11-30T01:20:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "トランザクションが多い、またはストレージ重視で vCore を余らせている環境", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+            {
+              "text": "1 インスタンスで 100 超の DB や 16 TB 超のストレージが必要な場合に選択",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/service-tiers-next-gen-general-purpose-use", "locator": "このサービス レベルを選択する場合", "retrievedAt": "2026-11-30T01:20:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "sql-mi", "term": "Azure SQL Managed Instance", "type": "product", "oneLine": { "text": "SQL Server とほぼ互換性のある、フル マネージドの PaaS データベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/service-tiers-next-gen-general-purpose-use", "locator": "冒頭", "retrievedAt": "2026-11-30T01:20:00Z" }] } },
+        { "termKey": "next-gen-gp", "term": "Next-gen General Purpose", "type": "feature", "oneLine": { "text": "既存の General Purpose レベルをアーキテクチャ面でアップグレードしたサービス レベル。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/service-tiers-next-gen-general-purpose-use", "locator": "概要", "retrievedAt": "2026-11-30T01:20:00Z" }] } },
+        { "termKey": "flexible-memory", "term": "フレキシブル メモリ", "type": "feature", "oneLine": { "text": "vCore の数を変えずにインスタンスのメモリを調整できる機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/resource-limits", "locator": "フレキシブルメモリ", "retrievedAt": "2026-11-30T01:20:00Z" }] } },
+        { "termKey": "elastic-san", "term": "Elastic SAN", "type": "product", "oneLine": { "text": "Next-gen General Purpose がデータとログの保存に使うストレージ サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/service-tiers-next-gen-general-purpose-use", "locator": "アーキテクチャ モデル", "retrievedAt": "2026-11-30T01:20:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-11-30T01:20:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578465",
+        "learn": [
+          { "title": "次世代型「General Purpose」サービス ティアの使用", "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/service-tiers-next-gen-general-purpose-use", "locale": "ja-jp" },
+          { "title": "Azure SQL Managed Instance のリソース制限の概要", "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/resource-limits", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "課金はどうなりますか？",
+            "a": "基準コストは General Purpose と同じで、請求上も General Purpose と表示されます。最小値を超える IOPS は別課金です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/service-tiers-next-gen-general-purpose-use", "locator": "アーキテクチャ モデル", "retrievedAt": "2026-11-30T01:20:00Z" }]
+          },
+          {
+            "q": "既存インスタンスでも使えますか？",
+            "a": "既存・新規のどちらでも利用でき、既存は portal の [コンピューティングとストレージ] で有効にできます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/service-tiers-next-gen-general-purpose-use", "locator": "既存のインスタンスをアップグレードする", "retrievedAt": "2026-11-30T01:20:00Z" }]
+          },
+          {
+            "q": "ゾーン冗長の制約はありますか？",
+            "a": "Elastic SAN のゾーン冗長ストレージが必要で、ゾーン冗長に対応する一部のリージョンでは利用できません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/service-tiers-next-gen-general-purpose-use", "locator": "注釈", "retrievedAt": "2026-11-30T01:20:00Z" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
