@@ -1,0 +1,111 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578444"],
+    "coverage": "complete",
+    "snapshotAt": "2026-11-30T01:15:00Z"
+  },
+  "slides": [
+    {
+      "key": "578444",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Cosmos DB 拡張機能に AI 支援の Data Modeler が登場",
+        "subtitleJa": "VS Code 上でパーティション キーとコンテナー構成を設計前に検討（パブリック プレビュー）",
+        "en": "Public Preview: AI-assisted data modeler and other updates in Azure Cosmos DB extension for VS Code"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure Cosmos DB"],
+        "categories": ["databases", "ai", "iot"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "VS Code で **Azure Cosmos DB のデータ モデルを設計する開発者**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "デプロイ前にホット パーティションなどのリスクを把握し、Bicep / Terraform / SDK の構成まで生成できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "設計の検討用。運用ワークロードには推奨されないため、まず評価から", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/vscode-extension/data-modeler", "locator": "Important", "retrievedAt": "2026-11-30T01:15:00Z" }] }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "ドキュメント構造・クエリ パターン・書き込み分布・スケールを入力すると、パーティション キーとコンテナー構成の推奨を VS Code 内で得られる。アカウント ダッシュボードも追加",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "GitHub Copilot でパーティション キー候補を比較し、トレードオフとリスクを確認", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/vscode-extension/data-modeler", "locator": "冒頭", "retrievedAt": "2026-11-30T01:15:00Z" }] },
+            { "text": "結果から直接デプロイ、または Bicep / Terraform / C# SDK のコードをエクスポート", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/vscode-extension/data-modeler", "locator": "モデルをデプロイまたはエクスポートする", "retrievedAt": "2026-11-30T01:15:00Z" }] },
+            { "text": "同時更新: アカウントの状態を一覧できるアカウント ダッシュボード", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "前提・制約", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "NoSQL API のアカウント、GitHub Copilot、AI 機能の有効化が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/vscode-extension/data-modeler", "locator": "Prerequisites", "retrievedAt": "2026-11-30T01:15:00Z" }] },
+            { "text": "1 つのワークロードで最大 10 コンテナー。データ移行ツールではない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/vscode-extension/data-modeler", "locator": "Data Modeler が提供するもの", "retrievedAt": "2026-11-30T01:15:00Z" }] },
+            { "text": "推奨の要求時、スキーマやクエリ テキストが Copilot Chat に送信される", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/vscode-extension/data-modeler", "locator": "推奨事項を取得して確認する", "retrievedAt": "2026-11-30T01:15:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "新規のコンテナー設計で、推奨キーを代表的なデータとクエリで検証する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" },
+            {
+              "text": "適合性スコアは設計上の判断であり、RU コストやレイテンシの保証ではない",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/vscode-extension/data-modeler", "locator": "推奨事項を取得して確認する", "retrievedAt": "2026-11-30T01:15:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-cosmos-db", "term": "Azure Cosmos DB", "type": "product", "oneLine": { "text": "Azure のフル マネージドな NoSQL データベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/vscode-extension/overview", "locator": "冒頭", "retrievedAt": "2026-11-30T01:15:00Z" }] } },
+        { "termKey": "vscode-extension", "term": "Cosmos DB 拡張機能", "type": "feature", "oneLine": { "text": "VS Code から Cosmos DB のアカウント接続、データ参照、クエリ実行ができる拡張機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/vscode-extension/overview", "locator": "冒頭", "retrievedAt": "2026-11-30T01:15:00Z" }] } },
+        { "termKey": "data-modeler", "term": "Data Modeler", "type": "feature", "oneLine": { "text": "ワークロードを説明するとパーティション キーを提案する、VS Code 拡張機能のガイド付き設計機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/vscode-extension/data-modeler", "locator": "冒頭", "retrievedAt": "2026-11-30T01:15:00Z" }] } },
+        { "termKey": "partition-key", "term": "パーティション キー", "type": "term", "oneLine": { "text": "Cosmos DB でデータを論理パーティションに振り分けるために使うプロパティ。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/vscode-extension/data-modeler", "locator": "スケールと分布の見積もり", "retrievedAt": "2026-11-30T01:15:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-11-30T01:15:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578444",
+        "learn": [
+          { "title": "Visual Studio Code で Azure Cosmos DB Data Modeler を使用する (プレビュー)", "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/vscode-extension/data-modeler", "locale": "ja-jp" },
+          { "title": "Azure Cosmos DB 用の Visual Studio Code 拡張機能", "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/vscode-extension/overview", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "利用するための前提条件は？",
+            "a": "VS Code と Cosmos DB 拡張機能、NoSQL API のアカウント、GitHub Copilot、AI 機能の有効化と Data Modeler の設定が必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/vscode-extension/data-modeler" }]
+          },
+          {
+            "q": "本番で使ってよいですか？",
+            "a": "プレビューは SLA なしで提供され、運用環境のワークロードには推奨されません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/vscode-extension/data-modeler" }]
+          },
+          {
+            "q": "推奨を依頼するとデータはどうなりますか？",
+            "a": "モデル化したスキーマ、クエリ テキスト、ワークロード入力が Copilot Chat に送信されます。機密情報の有無を事前に確認してください。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/vscode-extension/data-modeler" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
