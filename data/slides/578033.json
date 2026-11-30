@@ -1,0 +1,149 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578033"],
+    "coverage": "complete",
+    "snapshotAt": "2026-11-30T00:10:00Z"
+  },
+  "slides": [
+    {
+      "key": "578033",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "SQL Managed Instance の Next-gen GP でゾーン冗長が GA",
+        "subtitleJa": "ゾーン障害からアプリを守りつつ、Next-gen General Purpose の性能と価格性能比を維持",
+        "en": "Generally Available: Zone-redundant Next-gen GP tier in Azure SQL Managed Instance"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure SQL Managed Instance"],
+        "categories": ["databases"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "**SQL Managed Instance の Next-gen General Purpose** を使っている／検討している方", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "ゾーン障害への耐性を、Next-gen GP の特長を保ったまま高められる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "ゾーン障害対策が必要なら有効化を検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "Next-gen General Purpose でゾーン冗長を使え、重要なサービス コンポーネントが可用性ゾーンに分散される",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "サービス コンポーネントを可用性ゾーン間に分散し、アップグレードされた Elastic SAN リモート ストレージ層を使用",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/high-availability-sla-local-zone-redundancy?view=azuresql", "locator": "次世代 General Purpose サービス階層", "retrievedAt": "2026-11-30T00:10:00Z" }]
+            },
+            {
+              "text": "アプリケーション ロジックの変更なしで、データセンター障害を含む大規模な障害に強くなる",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/instance-zone-redundancy-configure?view=azuresql", "locator": "冒頭", "retrievedAt": "2026-11-30T00:10:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "設定の流れ", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "バックアップ ストレージの冗長性を Zone-redundant または Geo-zone-redundant にしてから適用",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/instance-zone-redundancy-configure?view=azuresql", "locator": "既存のインスタンス", "retrievedAt": "2026-11-30T00:10:00Z" }]
+            },
+            {
+              "text": "「コンピューティングとストレージ」の「ゾーン冗長」を有効化。PowerShell・CLI・REST API でも設定可能",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/instance-zone-redundancy-configure?view=azuresql", "locator": "新しいインスタンス / 既存のインスタンス", "retrievedAt": "2026-11-30T00:10:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "Elastic SAN のゾーン冗長ストレージ（ZRS）が必要で、ゾーン冗長対応の一部のマルチゾーン リージョンでは使えない",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/instance-zone-redundancy-configure?view=azuresql", "locator": "考慮事項", "retrievedAt": "2026-11-30T00:10:00Z" }]
+            },
+            {
+              "text": "レプリカ間の距離によるネットワーク遅延で、一部の OLTP ワークロードの性能に影響する可能性がある",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/high-availability-sla-local-zone-redundancy?view=azuresql", "locator": "ゾーン冗長による高可用性", "retrievedAt": "2026-11-30T00:10:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "似た機能との違い", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "ゾーン冗長なしではフェールオーバーは同一データ センター内。ゾーン全体の障害ではフェールオーバー グループ等が必要",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/high-availability-sla-local-zone-redundancy?view=azuresql", "locator": "概要", "retrievedAt": "2026-11-30T00:10:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "ゾーン冗長は有効化・無効化でき、どちらも完全オンラインのスケーリング操作として実行される",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/instance-zone-redundancy-configure?view=azuresql", "locator": "考慮事項", "retrievedAt": "2026-11-30T00:10:00Z" }]
+            },
+            { "text": "ゾーン障害でも業務を止めたくない本番データベースで検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "sql-mi", "term": "Azure SQL Managed Instance", "type": "product", "oneLine": { "text": "SQL Server とほぼ互換性のある、フル マネージドの PaaS データベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/high-availability-sla-local-zone-redundancy?view=azuresql", "locator": "冒頭", "retrievedAt": "2026-11-30T00:10:00Z" }] } },
+        { "termKey": "next-gen-gp", "term": "Next-gen General Purpose", "type": "feature", "oneLine": { "text": "General Purpose 階層のアーキテクチャ アップグレード版で、データとログを Elastic SAN に保存する。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/high-availability-sla-local-zone-redundancy?view=azuresql", "locator": "次世代 General Purpose サービス階層", "retrievedAt": "2026-11-30T00:10:00Z" }] } },
+        { "termKey": "zone-redundancy", "term": "ゾーン冗長", "type": "term", "oneLine": { "text": "レプリカを 3 つの可用性ゾーンに配置し、ゾーン障害に備える方式。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/high-availability-sla-local-zone-redundancy?view=azuresql", "locator": "ゾーン冗長による高可用性", "retrievedAt": "2026-11-30T00:10:00Z" }] } },
+        { "termKey": "availability-zone", "term": "可用性ゾーン", "type": "term", "oneLine": { "text": "独立した電源・冷却・ネットワークを持つ、リージョン内の物理的に独立した場所。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/high-availability-sla-local-zone-redundancy?view=azuresql", "locator": "ゾーン冗長による高可用性", "retrievedAt": "2026-11-30T00:10:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-11-30T00:10:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578033",
+        "learn": [
+          { "title": "ゾーン冗長を構成する - Azure SQL Managed Instance", "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/instance-zone-redundancy-configure?view=azuresql", "locale": "ja-jp" },
+          { "title": "ローカルとゾーン冗長による可用性 - Azure SQL Managed Instance", "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/high-availability-sla-local-zone-redundancy?view=azuresql", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "既存のインスタンスでも有効にできますか？",
+            "a": "はい。既存のインスタンスをゾーン冗長構成に変換でき、有効化・無効化は完全オンラインのスケーリング操作です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/instance-zone-redundancy-configure?view=azuresql", "locator": "考慮事項", "retrievedAt": "2026-11-30T00:10:00Z" }]
+          },
+          {
+            "q": "有効化の前提条件は？",
+            "a": "バックアップ ストレージの冗長性をゾーン冗長または geo ゾーン冗長にする必要があり、Elastic SAN の ZRS も必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/instance-zone-redundancy-configure?view=azuresql", "locator": "考慮事項", "retrievedAt": "2026-11-30T00:10:00Z" }]
+          },
+          {
+            "q": "どのリージョンで使えますか？",
+            "a": "ゾーン冗長のサポート リージョンは公開されていますが、Next-gen GP は Elastic SAN ZRS が使えない一部リージョンでは利用できません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/managed-instance/region-availability?view=azuresql", "locator": "ゾーン冗長性", "retrievedAt": "2026-11-30T00:10:00Z" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
