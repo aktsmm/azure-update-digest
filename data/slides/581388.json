@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["581388"],
+    "coverage": "complete",
+    "snapshotAt": "2026-11-30T00:02:00Z"
+  },
+  "slides": [
+    {
+      "key": "581388",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Foundry の model router が既存のモデル デプロイを利用可能に",
+        "subtitleJa": "ルーティング済みリクエストを PTU・従量課金デプロイで優先処理（パブリック プレビュー）",
+        "en": "Public Preview: Use your model deployments with model router in Microsoft Foundry"
+      },
+      "meta": {
+        "publishedJst": "2026-11-24",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Microsoft Foundry"],
+        "categories": ["ai"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "**Microsoft Foundry で PTU／従量課金のモデルをデプロイ済み**で、model router を使う／検討している方", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "すでに確保している容量をルーティングで活用できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "利用する場合は、同じリソースに同名・同バージョンのモデルをデプロイする", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/openai/concepts/model-router-how-it-works", "locator": "モデル ルーターが容量を選択する方法", "retrievedAt": "2026-11-30T00:05:00Z" }] }
+      },
+      "pricing": {
+        "kind": "paid",
+        "text": "PTU デプロイが処理する場合は既存の PTU 料金に加えてルーティング料金、従量課金デプロイの場合はその使用料金とルーティング料金",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/openai/concepts/model-router-how-it-works", "locator": "デプロイの容量と価格が適用されます", "retrievedAt": "2026-11-30T00:05:00Z" }]
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "モデル選択後、対象の PTU デプロイ → 従量課金デプロイ → router 管理容量の順に試行して処理する",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "PTU デプロイは OpenAI モデルが対象、従量課金デプロイはプール全体のモデルが対象", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/openai/concepts/model-router-how-it-works", "locator": "モデル ルーターが容量を選択する方法", "retrievedAt": "2026-11-30T00:05:00Z" }] },
+            { "text": "対象がない、または再試行可能なエラー（HTTP 429 など）なら次の順位へ移る", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/openai/concepts/model-router-how-it-works", "locator": "モデル ルーターが容量を選択する方法", "retrievedAt": "2026-11-30T00:05:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "同じ Foundry リソースに、プールと同じ正確なモデル名・バージョンをデプロイする", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/openai/concepts/model-router-how-it-works", "locator": "構成する必要がありません", "retrievedAt": "2026-11-30T00:05:00Z" }] },
+            { "text": "Data Zone Standard の router では Data Zone のデプロイのみ対象", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/openai/concepts/model-router-how-it-works", "locator": "データ ゾーン標準はデータ ゾーンにとどまります", "retrievedAt": "2026-11-30T00:05:00Z" }] },
+            { "text": "router デプロイ自体の制限は、ルーティングされる全リクエストに適用", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/openai/concepts/model-router-how-it-works", "locator": "デプロイの容量と価格が適用されます", "retrievedAt": "2026-11-30T00:05:00Z" }] }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "既存の PTU／従量課金デプロイがあるか確認し、検証環境で処理順序と課金を確認する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "microsoft-foundry", "term": "Microsoft Foundry", "type": "product", "oneLine": { "text": "AI アプリやエージェントを構築・運用するための Microsoft のプラットフォーム。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/openai/concepts/model-router", "locator": "冒頭", "retrievedAt": "2026-11-30T00:05:00Z" }] } },
+        { "termKey": "model-router", "term": "model router", "type": "feature", "oneLine": { "text": "各リクエストに最適なモデルをプールから選んで振り分ける、学習済みのルーティング モデル。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/openai/concepts/model-router", "locator": "冒頭", "retrievedAt": "2026-11-30T00:05:00Z" }] } },
+        { "termKey": "ptu", "term": "PTU", "type": "term", "oneLine": { "text": "プロビジョニング済みスループット ユニット。確保した容量に対して時間単位で課金される。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/openai/concepts/model-router-how-it-works", "locator": "モデル ルーターが容量を選択する方法", "retrievedAt": "2026-11-30T00:05:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-11-30T00:05:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=581388",
+        "learn": [
+          { "title": "モデル ルーターのしくみ", "url": "https://learn.microsoft.com/ja-jp/azure/foundry/openai/concepts/model-router-how-it-works", "locale": "ja-jp" },
+          { "title": "モデル ルーターとは何ですか。", "url": "https://learn.microsoft.com/ja-jp/azure/foundry/openai/concepts/model-router", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "どの順番でデプロイが使われますか？",
+            "a": "モデル選択後、OpenAI モデルは PTU、次に従量課金デプロイ、最後に router 管理容量の順です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/openai/concepts/model-router-how-it-works" }]
+          },
+          {
+            "q": "利用の前提条件は？",
+            "a": "同じ Foundry リソースに、モデル プールと同じ正確なモデル名とバージョンをデプロイします。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/openai/concepts/model-router-how-it-works" }]
+          },
+          {
+            "q": "追加の費用はかかりますか？",
+            "a": "PTU の場合は既存の PTU 料金に加えルーティング料金、従量課金の場合は使用料金とルーティング料金がかかります。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/openai/concepts/model-router-how-it-works" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
