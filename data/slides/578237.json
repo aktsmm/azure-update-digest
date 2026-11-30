@@ -1,0 +1,131 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578237"],
+    "coverage": "complete",
+    "snapshotAt": "2026-11-30T00:40:00Z"
+  },
+  "slides": [
+    {
+      "key": "578237",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "VS Code 用 DocumentDB 拡張機能が一般提供（GA）に",
+        "subtitleJa": "MongoDB API 互換のデータベースに、エディターから接続して操作できます",
+        "en": "Generally Available: DocumentDB extension for VS Code"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure DocumentDB"],
+        "categories": ["databases"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "**Azure DocumentDB / MongoDB API 互換 DB** を VS Code で扱う開発者", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "別ツールなしで、接続・クエリ・管理を VS Code 内で完結できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "VS Code で MongoDB 互換 DB を使うなら導入を検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "pricing": {
+        "kind": "free",
+        "text": "無料のオープンソース拡張機能",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-connect-visual-studio-code-extension", "locator": "冒頭", "retrievedAt": "2026-11-30T00:36:00Z" }]
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "Azure DocumentDB や MongoDB API 互換のサーバーへ接続し、参照・クエリ・インデックス管理・移行を VS Code 内で行える",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "MongoDB API ワイヤ プロトコルで接続し、他の MongoDB API 互換 DB でも利用可能", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-connect-visual-studio-code-extension", "locator": "冒頭", "retrievedAt": "2026-11-30T00:36:00Z" }] },
+            { "text": "クエリ ランタイムは組み込み。MongoDB シェルの別途インストール不要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-connect-visual-studio-code-extension", "locator": "冒頭", "retrievedAt": "2026-11-30T00:36:00Z" }] },
+            { "text": "認証は Microsoft Entra ID（マネージド ID 含む）またはデータベース資格情報", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-connect-visual-studio-code-extension", "locator": "接続文字列を使用して接続する", "retrievedAt": "2026-11-30T00:36:00Z" }] }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "始め方", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Visual Studio Marketplace または VS Code の拡張機能ビューで「DocumentDB」を検索してインストール", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-connect-visual-studio-code-extension", "locator": "インストールと接続", "retrievedAt": "2026-11-30T00:36:00Z" }] },
+            { "text": "Service Discovery、Azure リソース ビュー、接続文字列のいずれかでクラスターに接続", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-connect-visual-studio-code-extension", "locator": "インストールと接続", "retrievedAt": "2026-11-30T00:36:00Z" }] }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "Azure DocumentDB クラスターと VS Code が必要。クラスターへのネットワーク アクセス（ファイアウォール規則等）も必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-connect-visual-studio-code-extension", "locator": "Prerequisites", "retrievedAt": "2026-11-30T00:36:00Z" }] },
+            { "text": "Windows / macOS / Linux で動作。AI のインデックス推奨は試験段階で GitHub Copilot が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-connect-visual-studio-code-extension", "locator": "冒頭 / 低速クエリを調査します", "retrievedAt": "2026-11-30T00:36:00Z" }] }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "主な機能", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "Interactive shell、Query Playground（.documentdb.js）、クラスター ダッシュボード", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-connect-visual-studio-code-extension", "locator": "クエリ プレイグラウンド", "retrievedAt": "2026-11-30T00:36:00Z" }] },
+            { "text": "Query Insights で実行計画と診断を確認、インデックスはコレクション ビューで管理", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-connect-visual-studio-code-extension", "locator": "低速クエリを調査します", "retrievedAt": "2026-11-30T00:36:00Z" }] }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "DocumentDB Local とサンプル データで、ローカル開発や動作確認ができる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "サンプルの試行には本番ではなく開発用データベースを使う", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-connect-visual-studio-code-extension", "locator": "Prerequisites", "retrievedAt": "2026-11-30T00:36:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-documentdb", "term": "Azure DocumentDB", "type": "product", "oneLine": { "text": "MongoDB API 互換のワークロードを扱える Azure のドキュメント データベース サービス。", "origin": "mrc", "assertion": "fact", "verification": "source-only" } },
+        { "termKey": "vscode-extension", "term": "VS Code 拡張機能", "type": "feature", "oneLine": { "text": "Visual Studio Code に機能を追加するパッケージで、Marketplace から入手できる。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-connect-visual-studio-code-extension", "locator": "インストールと接続", "retrievedAt": "2026-11-30T00:36:00Z" }] } },
+        { "termKey": "mongodb-api", "term": "MongoDB API 互換", "type": "term", "oneLine": { "text": "MongoDB のワイヤ プロトコルで接続でき、他の MongoDB 互換 DB でも使えること。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-connect-visual-studio-code-extension", "locator": "冒頭", "retrievedAt": "2026-11-30T00:36:00Z" }] } },
+        { "termKey": "entra-id", "term": "Microsoft Entra ID", "type": "product", "oneLine": { "text": "クラスターのデータへのサインインに使える、Microsoft の ID サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-connect-visual-studio-code-extension", "locator": "Prerequisites", "retrievedAt": "2026-11-30T00:36:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-11-30T00:36:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "拡張機能は VS Code 上で動作。接続先の Azure DocumentDB は東日本・西日本で提供",
+        "evidence": [
+          { "url": "https://learn.microsoft.com/azure/documentdb/regional-availability", "locator": "Azure", "retrievedAt": "2026-11-30T00:37:00Z" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "日本リージョンの DocumentDB でも使えますか？",
+            "a": "Azure DocumentDB は Japan East / Japan West で提供されており、拡張機能から接続できます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/documentdb/regional-availability" }]
+          },
+          {
+            "q": "費用はかかりますか？",
+            "a": "拡張機能は無料のオープンソースです。接続先の DocumentDB クラスターは別途の利用が前提です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-connect-visual-studio-code-extension" }]
+          },
+          {
+            "q": "使うための前提条件は？",
+            "a": "Azure DocumentDB クラスター、VS Code、クラスターへのネットワーク アクセス、Entra ID またはデータベース資格情報が必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-connect-visual-studio-code-extension" }]
+          }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578237",
+        "learn": [{ "title": "Visual Studio Code 用 DocumentDB 拡張機能を使用して Azure DocumentDB に接続する", "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-connect-visual-studio-code-extension", "locale": "ja-jp" }]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
