@@ -1,0 +1,108 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578617"],
+    "coverage": "complete",
+    "snapshotAt": "2026-11-30T01:40:00Z"
+  },
+  "slides": [
+    {
+      "key": "578617",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "ExpressRoute 回線のパケット損失を Connection analyzer で切り分け",
+        "subtitleJa": "Azure VM からオンプレミスへ iPerf を流し、MSEE 側の損失を証拠付きで確認（パブリック プレビュー）",
+        "en": "Public Preview: Azure Network Watcher – Connection analyzer"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "modifiedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure ExpressRoute", "Network Watcher"],
+        "categories": ["networking", "ops-governance"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "ExpressRoute 回線でパケット損失の原因調査をする**ネットワーク管理者**", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/expressroute/connection-analyzer", "locator": "どのような問題を解決しますか？", "retrievedAt": "2026-11-30T01:40:00Z" }] },
+        "change": { "text": "損失が Microsoft 側かどうかを、キャプチャ付きの証拠で判断できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "プレビューのため評価向け。必要な場合に回線から実行", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/expressroute/connection-analyzer", "locator": "Important", "retrievedAt": "2026-11-30T01:40:00Z" }] }
+      },
+      "pricing": {
+        "kind": "paid",
+        "text": "Network Watcher 診断機能の SKU として課金される",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/expressroute/connection-analyzer", "locator": "Pricing", "retrievedAt": "2026-11-30T01:40:00Z" }]
+      },
+      "beforeAfter": {
+        "before": { "text": "損失の原因が MSEE・接続プロバイダー・自社網のどこか判別しにくく、調査が手探りになりがち", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "after": { "text": "オンデマンドの iPerf トラフィックを MSEE でキャプチャし、MSEE での損失と順序入れ替わりを報告。pcap も取得できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "仕組みと対応範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "送信元 Azure VM から宛先オンプレミスの iperf サーバーへ合成トラフィックを送り、MSEE でキャプチャ", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/expressroute/connection-analyzer", "locator": "どのように機能するのか", "retrievedAt": "2026-11-30T01:40:00Z" }] },
+            { "text": "結果: キャプチャ総数・損失数・Azure 側損失率。キャプチャは指定ストレージに保存", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/expressroute/connection-analyzer", "locator": "結果の確認", "retrievedAt": "2026-11-30T01:40:00Z" }] },
+            { "text": "対応: プライベート ピアリング、全 SKU。Azure portal と REST API で実行", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/expressroute/connection-analyzer", "locator": "サポートされている構成", "retrievedAt": "2026-11-30T01:40:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "報告されるのは Azure 側の損失のみ。顧客管理のオンプレミス区間の損失は測定しない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/expressroute/connection-analyzer", "locator": "Limitations", "retrievedAt": "2026-11-30T01:40:00Z" }] },
+            { "text": "送信元は Azure VM のみ。宛先で iperf サーバーを手動で起動する必要がある", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/expressroute/connection-analyzer", "locator": "Limitations", "retrievedAt": "2026-11-30T01:40:00Z" }] },
+            { "text": "ホップごとの経路可視化はなく、結果は回線単位", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/expressroute/connection-analyzer", "locator": "Limitations", "retrievedAt": "2026-11-30T01:40:00Z" }] }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "前提条件", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "プライベート ピアリングの ExpressRoute 回線、接続済み VNet の Azure VM、キャプチャ保存用ストレージ アカウントが必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/expressroute/connection-analyzer", "locator": "Prerequisites", "retrievedAt": "2026-11-30T01:40:00Z" }] },
+            { "text": "VM・ストレージ・回線への書き込み権限が必要。Network Watcher は自動で有効化", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/expressroute/connection-analyzer", "locator": "Prerequisites", "retrievedAt": "2026-11-30T01:40:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "network-watcher", "term": "Network Watcher", "type": "product", "oneLine": { "text": "Azure のネットワークを監視・診断するツール群で、Connection analyzer はその機能の一つ。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/expressroute/connection-analyzer", "locator": "冒頭", "retrievedAt": "2026-11-30T01:40:00Z" }] } },
+        { "termKey": "expressroute", "term": "Azure ExpressRoute", "type": "product", "oneLine": { "text": "オンプレミスと Azure を、専用の接続回線（回線）で結ぶサービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/expressroute/connection-analyzer", "locator": "冒頭", "retrievedAt": "2026-11-30T01:40:00Z" }] } },
+        { "termKey": "msee", "term": "MSEE", "type": "term", "oneLine": { "text": "Microsoft Enterprise Edge の略で、回線の Microsoft 側のエッジ デバイス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/expressroute/connection-analyzer", "locator": "どのように機能するのか", "retrievedAt": "2026-11-30T01:40:00Z" }] } },
+        { "termKey": "iperf", "term": "iperf", "type": "term", "oneLine": { "text": "合成トラフィックを生成するためのツールで、宛先側でサーバーとして起動する。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/expressroute/connection-analyzer", "locator": "宛先でiperfサーバーを起動します", "retrievedAt": "2026-11-30T01:40:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-11-30T01:40:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578617",
+        "learn": [{ "title": "Connection Analyzer で ExpressRoute パケット損失を診断する(プレビュー)", "url": "https://learn.microsoft.com/ja-jp/azure/expressroute/connection-analyzer", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "オンプレミス側の損失も調べられますか？",
+            "a": "いいえ。Azure 側（Microsoft エッジまで）のパケット損失のみを報告し、顧客管理のオンプレミス区間の損失は測定しません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/expressroute/connection-analyzer", "locator": "Limitations" }]
+          },
+          {
+            "q": "利用に必要な前提条件は？",
+            "a": "プライベート ピアリングの回線、接続済み VNet の Azure VM、ストレージ アカウント、宛先の iperf サーバーが必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/expressroute/connection-analyzer", "locator": "Prerequisites" }]
+          },
+          {
+            "q": "費用は発生しますか？",
+            "a": "Network Watcher 診断機能の SKU として課金されます。詳細は Network Watcher の価格ページを参照してください。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/expressroute/connection-analyzer", "locator": "Pricing" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
