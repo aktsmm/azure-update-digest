@@ -1,0 +1,166 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": { "mode": "ids", "basis": "created", "ids": ["578471"], "coverage": "complete", "snapshotAt": "2026-11-30T01:30:00Z" },
+  "slides": [
+    {
+      "key": "578471",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Azure SQL の 2026 年 11 月中旬の更新が一般提供（GA）に",
+        "subtitleJa": "あいまい文字列一致、正規表現ベースのマスキング、TDE の AES キー対応などが追加されました",
+        "en": "Generally Available: Azure SQL updates for mid-November 2026"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure SQL Database"],
+        "categories": ["databases", "ops-governance"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "**Azure SQL Database** で文字列検索・データ マスキング・TDE を扱う方", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "類似文字列の検索、柔軟なマスキング、AES キーでの暗号化が使えるようになる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "該当する用途があれば検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "組み込み関数で文字列の類似度を測定でき、正規表現でマスクを定義でき、TDE の保護キーに RSA の代わりに AES も選べる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "あいまい一致: EDIT_DISTANCE と JARO_WINKLER_DISTANCE（類似度版もあり）で文字列の差を計算",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/relational-databases/fuzzy-string-match/overview", "locator": "あいまい関数", "retrievedAt": "2026-11-30T01:30:00Z" }]
+            },
+            {
+              "text": "正規表現マスク: REGEXP_REPLACE 関数でパターンに一致する部分を置換して隠す",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/dynamic-data-masking-regex", "locator": "正規表現ベースのマスキングとは", "retrievedAt": "2026-11-30T01:30:00Z" }]
+            },
+            {
+              "text": "TDE: Key Vault 上の AES-256 対称キーを TDE プロテクターに使える",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-byok-overview", "locator": "対称鍵(AES)", "retrievedAt": "2026-11-30T01:30:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "使い始め方", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "マスク: ALTER COLUMN ... ADD MASKED WITH (FUNCTION = 'REGEXP_REPLACE(\"パターン\", \"置換\")') を実行",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/dynamic-data-masking-regex", "locator": "構文", "retrievedAt": "2026-11-30T01:30:00Z" }]
+            },
+            {
+              "text": "TDE: AES-256 キーを作成し、TDE プロテクターを手動でローテーションして切り替える",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-byok-overview", "locator": "対称鍵(AES)", "retrievedAt": "2026-11-30T01:30:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "正規表現マスクは T-SQL のみで設定可能。Azure ポータルは未対応",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/dynamic-data-masking-regex", "locator": "Note", "retrievedAt": "2026-11-30T01:30:00Z" }]
+            },
+            {
+              "text": "AES キーの TDE は SQL Database のみ対応（SQL Managed Instance は RSA が必要）",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-byok-overview", "locator": "対称鍵(AES)", "retrievedAt": "2026-11-30T01:30:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "似た機能との違い", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "組み込みマスク（email() など）は固定形式。正規表現マスクは見せる部分を指定可能",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/dynamic-data-masking-regex", "locator": "組み込みマスキング機能の制限", "retrievedAt": "2026-11-30T01:30:00Z" }]
+            },
+            {
+              "text": "AES-256 は RSA より量子コンピューティングへの長期的な耐性があると説明されている",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-byok-overview", "locator": "対称鍵(AES)", "retrievedAt": "2026-11-30T01:30:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "スペルミスや表記ゆれのある文字列の突き合わせに、あいまい一致が使える",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/relational-databases/fuzzy-string-match/overview", "locator": "冒頭", "retrievedAt": "2026-11-30T01:30:00Z" }]
+            },
+            {
+              "text": "正規表現マスクは代表的なデータや null・空文字で十分にテストしてから本番に適用する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/dynamic-data-masking-regex", "locator": "Considerations", "retrievedAt": "2026-11-30T01:30:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-sql-database", "term": "Azure SQL Database", "type": "product", "oneLine": { "text": "Azure 上で提供される SQL Server ベースのデータベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/dynamic-data-masking-regex", "locator": "適用対象", "retrievedAt": "2026-11-30T01:30:00Z" }] } },
+        { "termKey": "fuzzy-match", "term": "あいまい文字列一致", "type": "feature", "oneLine": { "text": "2 つの文字列が類似しているかを確認し、その差を計算する機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/relational-databases/fuzzy-string-match/overview", "locator": "冒頭", "retrievedAt": "2026-11-30T01:30:00Z" }] } },
+        { "termKey": "ddm", "term": "動的データマスキング（DDM）", "type": "feature", "oneLine": { "text": "機密データをクエリ結果で動的に隠し、実データは保存されたままにする機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/dynamic-data-masking-regex", "locator": "Overview", "retrievedAt": "2026-11-30T01:30:00Z" }] } },
+        { "termKey": "tde", "term": "TDE", "type": "feature", "oneLine": { "text": "Transparent Data Encryption。保存データを暗号化して保護する機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-byok-overview", "locator": "冒頭", "retrievedAt": "2026-11-30T01:30:00Z" }] } },
+        { "termKey": "cmk", "term": "カスタマー マネージド キー", "type": "term", "oneLine": { "text": "TDE プロテクターに、顧客が所有・管理する RSA または AES キーを使う方式。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-byok-overview", "locator": "冒頭", "retrievedAt": "2026-11-30T01:30:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-11-30T01:30:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "Azure SQL Database は全リージョンで提供される基盤サービス",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/reliability/availability-service-by-category", "locator": "基本サービス", "retrievedAt": "2026-11-30T01:30:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578471",
+        "learn": [
+          { "title": "Azure SQL Databaseにおける正規表現ベースの動的データマスキング", "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/dynamic-data-masking-regex", "locale": "ja-jp" },
+          { "title": "あいまい文字列一致とは", "url": "https://learn.microsoft.com/ja-jp/sql/relational-databases/fuzzy-string-match/overview", "locale": "ja-jp" },
+          { "title": "顧客管理キーによる Azure SQL の透過的データ暗号化", "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-byok-overview", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "AES キーの TDE は Managed Instance でも使えますか？",
+            "a": "AES キーでの TDE は Azure SQL Database のみ対応で、SQL Managed Instance では RSA キーが必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-byok-overview", "locator": "対称鍵(AES)", "retrievedAt": "2026-11-30T01:30:00Z" }]
+          },
+          {
+            "q": "正規表現マスクは Azure ポータルで設定できますか？",
+            "a": "いいえ。正規表現マスクは T-SQL でのみ設定でき、Azure ポータルは対応していません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/dynamic-data-masking-regex", "locator": "Note", "retrievedAt": "2026-11-30T01:30:00Z" }]
+          },
+          {
+            "q": "既存の RSA キーから AES キーへどう切り替えますか？",
+            "a": "AES-256 キーを作成し、TDE プロテクターを手動でローテーションします。自動回転ではキーの種類は変わりません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-byok-overview", "locator": "対称鍵(AES)", "retrievedAt": "2026-11-30T01:30:00Z" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
