@@ -1,0 +1,178 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578439"],
+    "coverage": "complete",
+    "snapshotAt": "2026-11-30T01:10:00Z"
+  },
+  "slides": [
+    {
+      "key": "578439",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Azure Cosmos DB Shell が一般提供（GA）に",
+        "subtitleJa": "人も AI エージェントも、シェル コマンドで Cosmos DB を操作できます",
+        "en": "Generally Available: Azure Cosmos DB Shell"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure Cosmos DB"],
+        "categories": ["databases", "iot"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "Azure Cosmos DB を開発・運用している**開発者・運用担当者**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "スクリプト化できる共通のコマンド体験で、データ操作や自動化を独自ツールなしで行える", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "データの確認や作業の自動化で必要なら導入を検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "ターミナル・Visual Studio Code・Azure portal から使える共通のシェルで、リソースの移動、クエリ、インポート／エクスポートなどを実行できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み・できること", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "bash のような操作でデータベースとコンテナーを移動し、クエリやデータ操作を実行",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/shell/overview", "locator": "冒頭", "retrievedAt": "2026-11-30T01:10:00Z" }]
+            },
+            {
+              "text": "JSON / CSV のインポート・エクスポート、インデックスやスループットの確認・変更",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/shell/overview", "locator": "主要な機能", "retrievedAt": "2026-11-30T01:10:00Z" }]
+            },
+            {
+              "text": "MCP 連携により、AI エージェントがシェル コマンドで安全に操作できる",
+              "origin": "mrc", "assertion": "fact", "verification": "source-only"
+            }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "使い始め方", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "VS Code 拡張機能、.NET グローバル ツール、自己完結型バイナリのいずれかでインストール",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/shell/overview", "locator": "インストール オプション", "retrievedAt": "2026-11-30T01:10:00Z" }]
+            },
+            {
+              "text": "cosmosdbshell を起動し、connect でアカウントに接続して info・ls で確認",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/shell/get-started", "locator": "接続してアカウントを確認する", "retrievedAt": "2026-11-30T01:10:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": ".NET グローバル ツールは .NET SDK 10.0 以降が必要。アカウントのファイアウォール設定は回避されない",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/shell/overview", "locator": "システム要件", "retrievedAt": "2026-11-30T01:10:00Z" }]
+            },
+            {
+              "text": "クエリは小さな結果でも RU を使用する。対話型 query には正の --max を指定",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/shell/get-started", "locator": "境界付きクエリを実行する", "retrievedAt": "2026-11-30T01:10:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "あわせて使える機能", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "VS Code の Azure Cosmos DB 拡張機能から起動できる",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/shell/overview", "locator": "冒頭", "retrievedAt": "2026-11-30T01:10:00Z" }]
+            },
+            {
+              "text": "任意のローカル MCP サーバーで、互換 AI クライアントにシェル ツールを公開できる",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/shell/overview", "locator": "冒頭", "retrievedAt": "2026-11-30T01:10:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "開発中のデータ・スキーマ確認や、書き込み前のデータ移行の計画と確認",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/shell/overview", "locator": "ユースケース例", "retrievedAt": "2026-11-30T01:10:00Z" }]
+            },
+            {
+              "text": "MCP は構成した権限でデータを読み書きできるため、ツール呼び出しを確認してから承認する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/shell/overview", "locator": "AI ツール", "retrievedAt": "2026-11-30T01:10:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "termKey": "cosmos-db-shell", "term": "Azure Cosmos DB Shell", "type": "feature",
+          "oneLine": { "text": "Azure Cosmos DB 用のオープンソースのコマンド ライン インターフェイス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/shell/overview", "locator": "冒頭", "retrievedAt": "2026-11-30T01:10:00Z" }] }
+        },
+        {
+          "termKey": "mcp", "term": "MCP", "type": "term",
+          "oneLine": { "text": "Model Context Protocol。互換性のある AI クライアントにツールを公開する仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/shell/overview", "locator": "冒頭", "retrievedAt": "2026-11-30T01:10:00Z" }] }
+        },
+        {
+          "termKey": "label-ga", "term": "GA（一般提供）", "type": "label",
+          "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-11-30T01:10:00Z" }] }
+        }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "Azure Cosmos DB は基盤サービス（全リージョンで提供）。シェルはクライアント側ツール",
+        "evidence": [
+          { "url": "https://learn.microsoft.com/en-us/azure/reliability/availability-service-by-category", "locator": "Foundational services", "retrievedAt": "2026-11-30T01:10:00Z" }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578439",
+        "learn": [
+          { "title": "Azure Cosmos DB シェルの概要", "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/shell/overview", "locale": "ja-jp" },
+          { "title": "Azure Cosmos DB シェルのクイック スタート", "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/shell/get-started", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "どうやってインストールしますか？",
+            "a": "VS Code 拡張機能、.NET グローバル ツール、自己完結型バイナリの 3 つから選べます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/shell/overview" }]
+          },
+          {
+            "q": "前提条件は何ですか？",
+            "a": "Windows / macOS / Linux に対応し、.NET ツール版は .NET SDK 10.0 以降が必要です。アカウントへのネットワーク到達性も必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/shell/overview" }]
+          },
+          {
+            "q": "クエリで RU は消費されますか？",
+            "a": "クエリは小さな結果が返る場合でも RU を使用します。必要なフィールドのみ取得し、--max を指定してください。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/shell/get-started" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
