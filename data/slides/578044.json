@@ -1,0 +1,137 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578044"],
+    "coverage": "complete",
+    "snapshotAt": "2026-11-30T00:20:00Z"
+  },
+  "slides": [
+    {
+      "key": "578044",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Azure Cosmos DB 向け Azure Backup が一般提供（GA）に",
+        "subtitleJa": "元のアカウントから分離した保管庫に、不変のバックアップを長期保存できます",
+        "en": "Generally Available: Azure Backup for Azure Cosmos DB"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure Cosmos DB"],
+        "categories": ["databases", "iot"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "規制業界などで **Azure Cosmos DB のバックアップ要件がある**方", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "ソース アカウントから分離された、不変のバックアップ コピーを持てる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "長期保持や分離が必要なら検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "pricing": {
+        "kind": "change",
+        "text": "2026年7月1日から、保護されたインスタンス料金・バックアップ ストレージ料金・復元料金が発生",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview", "locator": "バックアップのコスト", "retrievedAt": "2026-11-30T00:20:00Z" }]
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "Azure Backup 保管庫に不変のバックアップ コピーを保存し、ソース アカウントから分離した保護層を追加できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "ポリシーに基づき、週次の完全バックアップと日次の増分バックアップを保管庫へ転送", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview", "locator": "しくみ", "retrievedAt": "2026-11-30T00:20:00Z" }] },
+            { "text": "保管庫はソースからアクセスできない Microsoft マネージド ストレージで、WORM 不変", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview", "locator": "バックアップ保管庫とストレージの分離", "retrievedAt": "2026-11-30T00:20:00Z" }] },
+            { "text": "最大 10 年の長期リテンションと、ソフト削除・RBAC・MUA を利用可能", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview", "locator": "Cosmos DB のAzure Backupを使用する理由", "retrievedAt": "2026-11-30T00:20:00Z" }] }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "設定の流れ（Azure portal）", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "[回復性] > [概要] > [保護の構成] で、データソースに Azure Cosmos DB を選ぶ", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db", "locator": "構成手順", "retrievedAt": "2026-11-30T00:20:00Z" }] },
+            { "text": "保管庫とバックアップ ポリシーを選び、対象アカウントを選択（不足ロールはその場で付与可）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db", "locator": "構成手順", "retrievedAt": "2026-11-30T00:20:00Z" }] },
+            { "text": "[確認と構成] で [バックアップの構成] を選ぶと保護された項目が作成される", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db", "locator": "構成手順", "retrievedAt": "2026-11-30T00:20:00Z" }] }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "継続的バックアップ（PITR）の NoSQL / MongoDB（RU）アカウントが対象。保管庫は同一リージョン", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-support-matrix", "locator": "サポート シナリオ", "retrievedAt": "2026-11-30T00:20:00Z" }] },
+            { "text": "NSP 有効・PPAF 有効のアカウントや、アイテム レベル復元は非対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-support-matrix", "locator": "制限事項", "retrievedAt": "2026-11-30T00:20:00Z" }] }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "似た機能との違い", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "ネイティブ バックアップは最大 35 日の短期復旧、Azure Backup は長期の保管庫バックアップ", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview", "locator": "Azure Backupとネイティブ Cosmos DB バックアップ機能の関係", "retrievedAt": "2026-11-30T00:20:00Z" }] },
+            { "text": "ネイティブ機能を置き換えず並行して動作し、PITR の有効化が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview", "locator": "Azure Backupとネイティブ Cosmos DB バックアップ機能の関係", "retrievedAt": "2026-11-30T00:20:00Z" }] }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "長期保持、ソースからの分離、ランサムウェアなど削除への保護が主なシナリオ", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview", "locator": "冒頭", "retrievedAt": "2026-11-30T00:20:00Z" }] },
+            { "text": "バックアップはアカウント単位で、全データベースとコンテナーを含む", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview", "locator": "しくみ", "retrievedAt": "2026-11-30T00:20:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "cosmos-db", "term": "Azure Cosmos DB", "type": "product", "oneLine": { "text": "Azure Backup の保護対象となる Azure のデータベース アカウント。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview", "locator": "冒頭", "retrievedAt": "2026-11-30T00:20:00Z" }] } },
+        { "termKey": "azure-backup", "term": "Azure Backup", "type": "product", "oneLine": { "text": "バックアップ データを保管庫で管理する、集中管理型のバックアップ サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview", "locator": "冒頭", "retrievedAt": "2026-11-30T00:20:00Z" }] } },
+        { "termKey": "vault", "term": "バックアップ保管庫", "type": "term", "oneLine": { "text": "バックアップ データを分離して保護する保管先。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview", "locator": "バックアップ保管庫とストレージの分離", "retrievedAt": "2026-11-30T00:20:00Z" }] } },
+        { "termKey": "worm", "term": "WORM 不変性", "type": "term", "oneLine": { "text": "バックアップを許可なく変更・削除できないようにする仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview", "locator": "セキュリティとコンプライアンス", "retrievedAt": "2026-11-30T00:20:00Z" }] } },
+        { "termKey": "pitr", "term": "継続的バックアップ（PITR）", "type": "feature", "oneLine": { "text": "Cosmos DB ネイティブの継続バックアップ。最大 35 日の運用復旧に使う。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview", "locator": "Cosmos DB のAzure Backupを使用する理由", "retrievedAt": "2026-11-30T00:20:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-11-30T00:20:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "Azure Backup for Cosmos DB はすべての Azure パブリック クラウド リージョンで利用可能",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-support-matrix", "locator": "サポートされているリージョン", "retrievedAt": "2026-11-30T00:20:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578044",
+        "learn": [
+          { "title": "Azure Cosmos DB のコンテナー型バックアップについて", "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview", "locale": "ja-jp" },
+          { "title": "Azure portal を使用して、Azure Cosmos DB アカウントのコンテナー型バックアップを構成する", "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "日本リージョンで使えますか？",
+            "a": "はい。Azure Backup for Cosmos DB はすべての Azure パブリック クラウド リージョンで利用できます。ソブリン リージョンは非対応です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-support-matrix", "locator": "サポートされているリージョン", "retrievedAt": "2026-11-30T00:20:00Z" }]
+          },
+          {
+            "q": "費用はかかりますか？",
+            "a": "2026年7月1日から、保護されたインスタンス料金、バックアップ ストレージ料金、復元料金が発生します。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview", "locator": "バックアップのコスト", "retrievedAt": "2026-11-30T00:20:00Z" }]
+          },
+          {
+            "q": "利用の前提条件は？",
+            "a": "継続的バックアップ（PITR）モードのアカウントが必要で、バックアップ保管庫は同じリージョンに用意します。",
+            "evidence": [
+              { "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-support-matrix", "locator": "サポート シナリオ", "retrievedAt": "2026-11-30T00:20:00Z" },
+              { "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db", "locator": "前提条件", "retrievedAt": "2026-11-30T00:20:00Z" }
+            ]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
