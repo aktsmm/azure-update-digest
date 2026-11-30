@@ -1,0 +1,151 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578054"],
+    "coverage": "complete",
+    "snapshotAt": "2026-11-30T00:25:00Z"
+  },
+  "slides": [
+    {
+      "key": "578054",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Azure Cosmos DB SDK for Rust が一般提供（GA）に",
+        "subtitleJa": "Rust から Cosmos DB for NoSQL を直接操作。自動リトライやフェイルオーバー対応が既定で有効",
+        "en": "Generally Available: Azure Cosmos DB SDK for Rust"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "modifiedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure Cosmos DB"],
+        "categories": ["databases", "iot"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "Rust で Cosmos DB for NoSQL を使う（使いたい）**アプリ開発者**", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "ネイティブな Rust クライアントを本番向けに使え、障害対応の独自実装を減らせる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "Rust で Cosmos DB を使う予定があれば、クイックスタートで試す", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "Rust のネイティブ クライアントで Cosmos DB for NoSQL を操作でき、バイナリ エンコード・自動リトライ・パーティション単位のフェイルオーバーとサーキット ブレークが既定で有効",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Rust から Cosmos DB for NoSQL のデータベース操作を直接実行", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "効率的なバイナリ エンコードや自動リトライなどの最適化を内蔵", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "パーティション レベルのフェイルオーバーとサーキット ブレークが既定で有効", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "始め方", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "cargo add azure_data_cosmos@1.0.0 と azure_identity@1.0.0 を追加",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/quickstart-rust", "locator": "クライアント ライブラリをインストールする", "retrievedAt": "2026-11-30T00:25:00Z" }]
+            },
+            {
+              "text": "CosmosClient を構築し、データベース／コンテナーのクライアントから項目を作成・取得・クエリ",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/quickstart-rust", "locator": "オブジェクト モデル / コード例", "retrievedAt": "2026-11-30T00:25:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "Rust 1.88 以降、Cosmos DB アカウント、データ共同作成者ロールを持つ ID が必要",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/quickstart-rust", "locator": "Prerequisites", "retrievedAt": "2026-11-30T00:25:00Z" }]
+            },
+            {
+              "text": "OpenTelemetry とパッチ操作（unstable_ 機能）はプレビューで、本番非推奨",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/quickstart-rust", "locator": "Important", "retrievedAt": "2026-11-30T00:25:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "他言語 SDK との関係", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "Cosmos DB のクイックスタートは .NET / Node.js / Java / Python / Go / Rust を用意",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/quickstart-rust", "locator": "冒頭の言語一覧", "retrievedAt": "2026-11-30T00:25:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "Rust 製サービスから Cosmos DB を使い、再試行や障害対応を SDK に任せる", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" },
+            {
+              "text": "Azure 上の本番アプリでは開発者資格情報ではなくマネージド ID を使う",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/quickstart-rust", "locator": "クライアントを認証する", "retrievedAt": "2026-11-30T00:25:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-cosmos-db", "term": "Azure Cosmos DB", "type": "product", "oneLine": { "text": "Azure のフル マネージドな NoSQL データベース サービス。", "origin": "mrc", "assertion": "fact", "verification": "source-only" } },
+        { "termKey": "cosmos-db-for-nosql", "term": "Cosmos DB for NoSQL", "type": "product", "oneLine": { "text": "SQL 構文のクエリで JSON 項目を扱う Cosmos DB の API。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/quickstart-rust", "locator": "クエリ項目", "retrievedAt": "2026-11-30T00:25:00Z" }] } },
+        { "termKey": "partition-key", "term": "パーティション キー", "type": "term", "oneLine": { "text": "コンテナー内の項目を分割・特定するためのフィールド（例: /category）。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/quickstart-rust", "locator": "Prerequisites", "retrievedAt": "2026-11-30T00:25:00Z" }] } },
+        { "termKey": "crate", "term": "クレート", "type": "term", "oneLine": { "text": "Rust のパッケージ単位。SDK は azure_data_cosmos クレートとして提供される。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/quickstart-rust", "locator": "クライアント ライブラリをインストールする", "retrievedAt": "2026-11-30T00:25:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-11-30T00:25:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "Azure Cosmos DB は基盤（Foundational）サービスとして全推奨・代替リージョンで提供",
+        "evidence": [
+          { "url": "https://learn.microsoft.com/en-us/azure/reliability/availability-service-by-category", "locator": "Foundational services", "retrievedAt": "2026-11-30T00:25:00Z" }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578054",
+        "learn": [
+          { "title": "クイック スタート: Rust の Azure SDK で Azure Cosmos DB を使用する", "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/quickstart-rust", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "利用の前提条件は？",
+            "a": "Rust 1.88 以降、Cosmos DB アカウント、データ共同作成者ロールを持つ ID、Azure CLI などでのサインインが必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/quickstart-rust" }]
+          },
+          {
+            "q": "プレビュー機能も含まれますか？",
+            "a": "OpenTelemetry（unstable_opentelemetry）とパッチ操作（unstable_patch）はプレビューで、本番ワークロードには推奨されません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/quickstart-rust" }]
+          },
+          {
+            "q": "日本リージョンで使えますか？",
+            "a": "Cosmos DB は基盤サービスとして、GA となったリージョンのすべてで提供されると Learn に記載されています。",
+            "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/reliability/availability-service-by-category" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
