@@ -1,0 +1,116 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578314"],
+    "coverage": "complete",
+    "snapshotAt": "2026-11-30T01:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "578314",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Azure HorizonDB が 15 リージョンで利用可能に（GA）",
+        "subtitleJa": "PostgreSQL ワークロードをアプリやユーザーに近い場所へ展開できます",
+        "en": "Generally Available: Azure HorizonDB now available in 15 regions"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "modifiedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure HorizonDB"],
+        "categories": ["databases"],
+        "importance": "high"
+      },
+      "audience": {
+        "who": { "text": "**PostgreSQL ワークロードを Azure で展開する**方", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "ワークロードに合わせてデプロイ先リージョンを選べる幅が広がる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "対象リージョンが要件に合う場合に検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "pricing": {
+        "kind": "paid",
+        "text": "プロビジョニング済みコンピューティング（コア時間）、使用ストレージ（GB/月）、バックアップ ストレージで課金",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "価格", "retrievedAt": "2026-11-30T01:00:00Z" }]
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "より多くの Azure リージョンで Azure HorizonDB を選べ、アプリケーションやユーザーに近い場所に PostgreSQL ワークロードを配置できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "PostgreSQL 上に構築された、フル マネージドの AI 対応データベース サービス", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "冒頭", "retrievedAt": "2026-11-30T01:00:00Z" }] },
+            { "text": "コンピューティングとストレージを分離し、それぞれ独立してスケールできる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "非集計コンピューティングとストレージ", "retrievedAt": "2026-11-30T01:00:00Z" }] },
+            { "text": "読み取りはリーダー ノードの追加でスケール アウトできる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "非集計コンピューティングとストレージ", "retrievedAt": "2026-11-30T01:00:00Z" }] }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "始め方", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "最新のリージョン提供状況は Azure portal で確認できる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "Azure リージョン", "retrievedAt": "2026-11-30T01:00:00Z" }] },
+            { "text": "クラスター作成時に PostgreSQL のメジャー バージョンを選択する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "制限事項", "retrievedAt": "2026-11-30T01:00:00Z" }] }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "別リージョンのリーダー ノードや読み取りプールは未対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "制限事項", "retrievedAt": "2026-11-30T01:00:00Z" }] },
+            { "text": "一部のリージョンでは新規デプロイに制限がある場合がある", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "Azure リージョン", "retrievedAt": "2026-11-30T01:00:00Z" }] }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "似た機能との違い", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "セルフマネージド PostgreSQL に代わる、クラウドネイティブでスケーラブルな選択肢", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "ユース ケース", "retrievedAt": "2026-11-30T01:00:00Z" }] }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "OLTP、AI アプリ（ベクトル検索・RAG）、読み取りのスケール アウトなどに利用できる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "ユース ケース", "retrievedAt": "2026-11-30T01:00:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-horizondb", "term": "Azure HorizonDB", "type": "product", "oneLine": { "text": "PostgreSQL 上に構築された、クラウドネイティブのフル マネージド AI 対応データベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "冒頭", "retrievedAt": "2026-11-30T01:00:00Z" }] } },
+        { "termKey": "postgresql", "term": "PostgreSQL", "type": "term", "oneLine": { "text": "HorizonDB の土台となるデータベースで、完全な互換性が維持される。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "冒頭", "retrievedAt": "2026-11-30T01:00:00Z" }] } },
+        { "termKey": "reader-node", "term": "リーダー ノード", "type": "term", "oneLine": { "text": "読み取りを担当し、追加することで読み取りをスケール アウトできるノード。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "非集計コンピューティングとストレージ", "retrievedAt": "2026-11-30T01:00:00Z" }] } },
+        { "termKey": "wal", "term": "WAL（先行書き込みログ）", "type": "term", "oneLine": { "text": "データに加えられた変更を順序立てて記録する、PostgreSQL のログ。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "WAL ストレージ", "retrievedAt": "2026-11-30T01:00:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-11-30T01:00:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-east",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "Learn の提供リージョン一覧に日本東部が含まれる",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "Azure リージョン", "retrievedAt": "2026-11-30T01:00:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578314",
+        "learn": [{ "title": "Azure HorizonDB とは", "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          { "q": "日本リージョンで使えますか？", "a": "Learn の提供リージョン一覧には日本東部が含まれます。最新の提供状況は Azure portal で確認できます。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview" }] },
+          { "q": "費用はどのように発生しますか？", "a": "プロビジョニング済みコンピューティング、使用ストレージ、バックアップ ストレージで課金されます。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview" }] },
+          { "q": "リージョンをまたぐ読み取りは可能ですか？", "a": "別リージョンのリーダー ノードは未対応です。災害対策には geo 冗長バックアップをペア リージョンへ復元します。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview" }] }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
