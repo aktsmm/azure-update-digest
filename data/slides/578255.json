@@ -1,0 +1,107 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578255"],
+    "coverage": "complete",
+    "snapshotAt": "2026-11-30T00:50:00Z"
+  },
+  "slides": [
+    {
+      "key": "578255",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "DocumentDB on Azure Local がパブリック プレビューに",
+        "subtitleJa": "自社インフラ上で MongoDB 互換のドキュメント ワークロードを実行（評価向け）",
+        "en": "Public Preview: DocumentDB on Azure Local"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "modifiedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure DocumentDB"],
+        "categories": ["databases", "ops-governance"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "データセンターや小売拠点などで **Azure Local** を使い、MongoDB 互換 DB を近くに置きたい方", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "アプリとデータを近くに配置し、遅延やデータ所在地の要件に対応しやすくなる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "評価向け。プレビュー中は Microsoft のサポートがなく、本番ワークロードには使用しない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/azure-local/overview", "locator": "Important", "retrievedAt": "2026-11-30T00:50:00Z" }] }
+      },
+      "pricing": {
+        "kind": "free",
+        "text": "DocumentDB Arc 拡張機能はプレビュー期間中は無料。インフラや追加サービスの費用は利用者負担",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/azure-local/overview", "locator": "インフラストラクチャとデータベースの管理", "retrievedAt": "2026-11-30T00:50:00Z" }]
+      },
+      "beforeAfter": {
+        "after": { "text": "Azure Local 上で、MongoDB 互換 API とツールを使うドキュメント ワークロードを実行できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Azure Local 上の Kubernetes に、オープンソースの DocumentDB オペレーターを導入して実行", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/azure-local/overview", "locator": "冒頭", "retrievedAt": "2026-11-30T00:50:00Z" }] },
+            { "text": "ストレージは PostgreSQL、MongoDB 互換アクセスはゲートウェイで提供", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/azure-local/overview", "locator": "アーキテクチャとデプロイ モデル", "retrievedAt": "2026-11-30T00:50:00Z" }] },
+            { "text": "DB クラスターは kubectl と Kubernetes カスタム リソースで管理", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/azure-local/overview", "locator": "インフラストラクチャとデータベースの管理", "retrievedAt": "2026-11-30T00:50:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "フル マネージドの Azure DocumentDB ではなく、運用責任は利用者側", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/azure-local/overview", "locator": "冒頭", "retrievedAt": "2026-11-30T00:50:00Z" }] },
+            { "text": "専用の Azure Resource Manager リソース プロバイダーはなし", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/azure-local/overview", "locator": "インフラストラクチャとデータベースの管理", "retrievedAt": "2026-11-30T00:50:00Z" }] },
+            { "text": "ボリューム スナップショット非対応のドライバーでは Backup 等が使えない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/azure-local/overview", "locator": "機能と制限", "retrievedAt": "2026-11-30T00:50:00Z" }] }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "Kubernetes とランタイムの要件、cert-manager・CloudNativePG への依存を確認", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/azure-local/overview", "locator": "環境を計画", "retrievedAt": "2026-11-30T00:50:00Z" }] },
+            { "text": "Kubernetes 1.33.5 で拡張機能 1.1.0 の適合性チェックに合格（2026-11-06）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/azure-local/overview", "locator": "プラットフォーム互換性", "retrievedAt": "2026-11-30T00:50:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "documentdb", "term": "DocumentDB", "type": "product", "oneLine": { "text": "MongoDB と互換性のあるオープンソースのドキュメント データベース。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/azure-local/overview", "locator": "冒頭", "retrievedAt": "2026-11-30T00:50:00Z" }] } },
+        { "termKey": "azure-local", "term": "Azure Local", "type": "product", "oneLine": { "text": "顧客所有のハードウェアに分散インフラを提供し、Azure Arc で管理する基盤。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/azure-local/overview", "locator": "冒頭", "retrievedAt": "2026-11-30T00:50:00Z" }] } },
+        { "termKey": "documentdb-operator", "term": "DocumentDB オペレーター", "type": "feature", "oneLine": { "text": "Kubernetes カスタム リソースで DB ワークロードを管理するコンポーネント。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/azure-local/overview", "locator": "アーキテクチャとデプロイ モデル", "retrievedAt": "2026-11-30T00:50:00Z" }] } },
+        { "termKey": "postgresql", "term": "PostgreSQL", "type": "term", "oneLine": { "text": "DocumentDB がストレージに使うデータベース。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/azure-local/overview", "locator": "アーキテクチャとデプロイ モデル", "retrievedAt": "2026-11-30T00:50:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-11-30T00:50:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578255",
+        "learn": [{ "title": "Azure Local上の DocumentDB (プレビュー)", "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/azure-local/overview", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "本番環境で使えますか？",
+            "a": "プレビュー中は Microsoft のサポートがなく、運用環境のワークロードには使用しないよう案内されています。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/azure-local/overview", "locator": "Important", "retrievedAt": "2026-11-30T00:50:00Z" }]
+          },
+          {
+            "q": "追加費用はかかりますか？",
+            "a": "DocumentDB Arc 拡張機能はプレビュー期間中は無料です。インフラのコストと追加サービスの料金は利用者負担です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/azure-local/overview", "locator": "インフラストラクチャとデータベースの管理", "retrievedAt": "2026-11-30T00:50:00Z" }]
+          },
+          {
+            "q": "マネージドな Azure DocumentDB と同じですか？",
+            "a": "異なります。フル マネージド サービスではなく、インフラとデータベースの運用は利用者の責任です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/azure-local/overview", "locator": "冒頭", "retrievedAt": "2026-11-30T00:50:00Z" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
