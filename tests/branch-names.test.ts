@@ -23,6 +23,11 @@ describe("generated PR selection", () => {
     expect(w).toContain('select(.status == "in_progress") | .started_at');
     expect(/--status in_progress[^\n]*startedAt/.test(w), "run-level startedAt cancels healthy runs that waited in the queue").toBe(false);
   });
+  it("the watchdog counts failed regenerations by update ID, not by one PR title spelling", () => {
+    const w = read("watchdog.yml");
+    expect(w).not.toContain("Add slide for update $id in:title");
+    expect(w).toContain("headRefName + ");
+  });
   it("auto-merge still only merges a PR that changes exactly one allowed file", () => {
     expect(read("auto-merge-slides.yml")).toContain("^data/slides/[0-9]{1,12}\\.json$");
     expect(read("auto-merge-summaries.yml")).toContain("^data/(summaries|related)/");

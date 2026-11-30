@@ -115,7 +115,9 @@ jobs:
             fi
             failed=0
             if [ -n "$id" ]; then
-              failed=$(gh pr list --state closed --search "Add slide for update $id in:title" --json mergedAt -q '[.[] | select(.mergedAt == null)] | length')
+              # Count by update ID found in the branch name or title (both vary: slides/<id>-…, slide-<id>-…, "Slide for update <id>").
+              failed=$(gh pr list --state closed --label data --limit 500 --json mergedAt,headRefName,title \
+                -q "[.[] | select(.mergedAt == null and ((.headRefName + \" \" + .title) | test(\"(^|[^0-9])$id([^0-9]|\$)\")))] | length")
             fi
             if [ -n "$id" ] && [ "${failed:-0}" -lt 2 ]; then
               gh pr close "$n" --delete-branch --comment "12 時間以上マージされなかったため（検証失敗の可能性）、閉じてスライドを 1 回作り直します（失敗 ${failed} 回目）。" || true
