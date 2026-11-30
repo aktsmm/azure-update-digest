@@ -1,0 +1,108 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["582326"],
+    "coverage": "complete",
+    "snapshotAt": "2026-11-29T23:40:00Z"
+  },
+  "slides": [
+    {
+      "key": "582326",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Virtual Network の UDR で ECMP ネクストホップに対応",
+        "subtitleJa": "1 つのルートで 2〜16 台のアプライアンスへ分散（パブリック プレビュー）",
+        "en": "Public Preview: ECMP Nexthop "
+      },
+      "meta": {
+        "publishedJst": "2026-11-26",
+        "modifiedJst": "2026-11-26",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Virtual Network"],
+        "categories": ["networking", "ops-governance"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "NVA やルーティング アプライアンスを使う **Virtual Network の利用者**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "単一の UDR で複数アプライアンスにトラフィックを分散できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "利用にはサブスクリプションで機能の登録が必要。まず検証環境で評価", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-networks-udr-overview", "locator": "Prerequisites", "retrievedAt": "2026-11-29T23:40:00Z" }] }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "1 つの UDR に 2〜16 個のネクストホップ IP を指定し、複数のアプライアンスへトラフィックを分散できる",
+          "origin": "mrc", "assertion": "fact", "verification": "verified",
+          "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-networks-udr-overview", "locator": "ユーザー定義ルート向けの同コストマルチパスルーティング", "retrievedAt": "2026-11-29T23:40:00Z" }]
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "ネクストホップ タイプ VirtualApplianceEcmp に 2〜16 個の IP を指定", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-networks-udr-overview", "locator": "Limitations", "retrievedAt": "2026-11-29T23:40:00Z" }] },
+            { "text": "対象は NVA や Virtual Network ルーティング アプライアンスなど", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-networks-udr-overview", "locator": "ユーザー定義ルート向けの同コストマルチパスルーティング", "retrievedAt": "2026-11-29T23:40:00Z" }] },
+            { "text": "AI ワークロードや大規模データ基盤、ハブ アンド スポークを想定", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "前提・制約", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "各サブスクリプションで Microsoft.Network/AllowEcmpInRoute を登録", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-networks-udr-overview", "locator": "Prerequisites", "retrievedAt": "2026-11-29T23:40:00Z" }] },
+            { "text": "各 NVA で IP フォワーディングを有効化。送信元とは別サブネットを推奨", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-networks-udr-overview", "locator": "Prerequisites", "retrievedAt": "2026-11-29T23:40:00Z" }] },
+            { "text": "フェイルオーバーや NVA 間のセッション同期、往復の対称性は保証されない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-networks-udr-overview", "locator": "Limitations", "retrievedAt": "2026-11-29T23:40:00Z" }] }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "ステートフルなアプライアンスは、ベンダーに要件を確認してから検証する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-networks-udr-overview", "locator": "Limitations", "retrievedAt": "2026-11-29T23:40:00Z" }] },
+            { "text": "ネクストホップの増減は既存接続に影響しうるため、変更手順を事前に検証する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-networks-udr-overview", "locator": "Limitations", "retrievedAt": "2026-11-29T23:40:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "virtual-network", "term": "Azure Virtual Network", "type": "product", "oneLine": { "text": "Azure 上のプライベート ネットワークで、リソース間の通信を可能にするサービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-networks-udr-overview", "locator": "冒頭", "retrievedAt": "2026-11-29T23:40:00Z" }] } },
+        { "termKey": "ecmp", "term": "ECMP", "type": "term", "oneLine": { "text": "等価コスト マルチパス。複数のアプライアンスへトラフィックを分散するルーティング方式。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-networks-udr-overview", "locator": "ECMP", "retrievedAt": "2026-11-29T23:40:00Z" }] } },
+        { "termKey": "udr", "term": "UDR", "type": "feature", "oneLine": { "text": "ユーザー定義ルート。Azure の既定ルートを上書きするカスタム ルート。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-networks-udr-overview", "locator": "カスタム ルート", "retrievedAt": "2026-11-29T23:40:00Z" }] } },
+        { "termKey": "nva", "term": "NVA", "type": "term", "oneLine": { "text": "ネットワーク仮想アプライアンス。ルーティングやセキュリティ機能を提供する仮想マシン。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/tutorial-create-route-table", "locator": "冒頭", "retrievedAt": "2026-11-29T23:40:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、全ての Azure 顧客が評価とフィードバックのために使える段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-11-29T23:40:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=582326",
+        "learn": [
+          { "title": "Azure 仮想ネットワーク トラフィックのルーティング", "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-networks-udr-overview", "locale": "ja-jp" },
+          { "title": "チュートリアル: ルート テーブルを使用してネットワーク トラフィックをルーティングする", "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/tutorial-create-route-table", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "ECMP を使うための前提条件は？",
+            "a": "サブスクリプションで Microsoft.Network/AllowEcmpInRoute を登録し、各 NVA で IP フォワーディングを有効にします。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-networks-udr-overview" }]
+          },
+          {
+            "q": "ECMP で NVA の冗長化（フェイルオーバー）は実現できる？",
+            "a": "保証されません。ヘルスチェックとリカバリ動作は設計側で構成する必要があります。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-networks-udr-overview" }]
+          },
+          {
+            "q": "プレビュー機能は本番で使えるか？",
+            "a": "明示がない限り、パブリック プレビュー機能は本番ワークロード向けではなく、通常 SLA もありません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
