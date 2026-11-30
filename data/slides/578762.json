@@ -1,0 +1,107 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578762"],
+    "coverage": "complete",
+    "snapshotAt": "2026-11-30T01:51:03Z"
+  },
+  "slides": [
+    {
+      "key": "578762",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Durable Task Scheduler にネイティブの災害復旧機能",
+        "subtitleJa": "Dedicated SKU でリージョン間のオーケストレーション状態を複製し、計画フェイルオーバーで再開（パブリック プレビュー）",
+        "en": "Public Preview: Native disaster recovery for Azure Functions durable task scheduler"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "modifiedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "October" }],
+        "status": "In preview",
+        "products": ["Azure Functions"],
+        "categories": ["compute", "containers", "iot"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "Durable Functions などで Durable Task Scheduler の **Dedicated SKU** を使い、リージョン障害に備えたい方", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "障害時の復旧のために独自に作り込む処理を減らせる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "プレビュー。DR 手順書に沿った検証から始める", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "pricing": {
+        "kind": "paid",
+        "text": "プライマリとセカンダリの両方のスケジューラが、スタンバイ中も同時に課金される",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/azure/durable-task/scheduler/disaster-recovery", "locator": "Costs", "retrievedAt": "2026-11-30T01:55:00Z" }]
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "プライマリと別リージョンのセカンダリをペアにして状態を複製し、顧客主導の計画フェイルオーバーで処理を再開できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Dedicated SKU のスケジューラ 2 つを別リージョンでペアにし、オーケストレーション状態を複製する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/durable-task/scheduler/disaster-recovery", "locator": "Requirements", "retrievedAt": "2026-11-30T01:55:00Z" }] },
+            { "text": "アクティブ／パッシブ モデル。計画フェイルオーバーは実行中のオーケストレーションの完了を待たない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/durable-task/scheduler/disaster-recovery", "locator": "Planned failover", "retrievedAt": "2026-11-30T01:55:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "セカンダリ側のワーカー・コンピュート・ネットワーク等の配備とトラフィックの切替は利用者の責任", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "処理は耐久チェックポイントから再開し、進行中の処理は再実行される場合がある", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "セカンダリにはタスク ハブが無いことが条件。両スケジューラへのロール割り当ても必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/durable-task/scheduler/disaster-recovery", "locator": "Requirements", "retrievedAt": "2026-11-30T01:55:00Z" }] }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "2 台分の課金と、セカンダリ側の配備を含めた DR 手順書で、要件に見合うか検証する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "durable-task-scheduler", "term": "Durable Task Scheduler", "type": "product", "oneLine": { "text": "Durable Functions で推奨される、オーケストレーションの状態を管理するバックエンド サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/durable-task/durable-functions/durable-functions-disaster-recovery-geo-distribution", "locator": "Note", "retrievedAt": "2026-11-30T01:55:00Z" }] } },
+        { "termKey": "dedicated-sku", "term": "Dedicated SKU", "type": "term", "oneLine": { "text": "プロビジョニングした容量単位（CU）で課金される Durable Task Scheduler の SKU。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/durable-task/scheduler/disaster-recovery", "locator": "Costs", "retrievedAt": "2026-11-30T01:55:00Z" }] } },
+        { "termKey": "planned-failover", "term": "計画フェイルオーバー", "type": "feature", "oneLine": { "text": "利用者が意図して実行する切替で、セカンダリがプライマリに昇格する。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/durable-task/scheduler/disaster-recovery", "locator": "Planned failover", "retrievedAt": "2026-11-30T01:55:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-11-30T01:55:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578762",
+        "learn": [{ "title": "Durable Task Schedulerにおける災害復旧", "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/disaster-recovery", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "追加費用はかかりますか？",
+            "a": "Dedicated SKU のスケジューラが 2 つ必要で、セカンダリがスタンバイ中でもプライマリと同時に課金されます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/durable-task/scheduler/disaster-recovery", "locator": "Costs" }]
+          },
+          {
+            "q": "利用の前提条件は？",
+            "a": "両方が Dedicated SKU かつ別リージョンで、セカンダリにタスク ハブが無いこと。両スケジューラで Contributor 相当のロールが必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/durable-task/scheduler/disaster-recovery", "locator": "Requirements" }]
+          },
+          {
+            "q": "障害後に自動で元に戻りますか？",
+            "a": "自動フェイルバックはありません。リージョン復旧後に、戻すかどうかとそのタイミングを利用者が判断します。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/durable-task/scheduler/disaster-recovery", "locator": "Failback" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
