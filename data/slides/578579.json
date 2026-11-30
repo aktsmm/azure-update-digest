@@ -1,0 +1,82 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578579"],
+    "coverage": "complete",
+    "snapshotAt": "2026-11-30T01:24:00Z"
+  },
+  "slides": [
+    {
+      "key": "578579",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "SQL Server 2025 が Ubuntu 26.04 LTS をサポート",
+        "subtitleJa": "Canonical の最新 LTS 上で評価・テスト・デプロイが可能に（パブリック プレビュー）",
+        "en": "Public Preview: SQL Server 2025 support on Ubuntu 26.04 LTS"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["SQL Server"],
+        "categories": ["databases"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "Linux 上で SQL Server 2025 を使う、または検討している**Ubuntu 利用者**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "Ubuntu 26.04 LTS 上の SQL Server 2025 をプレビューとして評価・テストできる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "Ubuntu 26.04 LTS への移行を検討する場合に評価する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "Ubuntu 26.04 LTS 上で SQL Server 2025 を評価、テスト、デプロイできる（パブリック プレビュー）",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "対象は SQL Server 2025 と Ubuntu 26.04 LTS の組み合わせ", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "評価・テスト・デプロイが可能（Canonical の最新の長期サポート版）", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "運用ワークロードは Red Hat Enterprise Linux や Ubuntu Pro などのサポート対象プラットフォームで実行する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/linux/sql-server-linux-release-notes-2025", "locator": "サポートされているプラットフォーム", "retrievedAt": "2026-11-30T01:24:00Z" }] },
+            { "text": "データ ボリュームのファイル システムは XFS または ext4", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/linux/sql-server-linux-release-notes-2025", "locator": "サポートされているプラットフォーム", "retrievedAt": "2026-11-30T01:24:00Z" }] }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "検証環境で SQL Server 2025 のインストールと動作を確認し、本番での OS 選定の材料にする", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "sql-server-on-linux", "term": "Linux 上の SQL Server", "type": "product", "oneLine": { "text": "Ubuntu などの Linux ディストリビューション上にインストールして使える SQL Server。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/linux/quickstart-install-connect-ubuntu", "locator": "冒頭", "retrievedAt": "2026-11-30T01:24:00Z" }] } },
+        { "termKey": "ubuntu-pro", "term": "Ubuntu Pro", "type": "product", "oneLine": { "text": "OS セキュリティ更新などのサポートが提供される、Ubuntu のサポート対象プラットフォーム。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/linux/sql-server-linux-release-notes-2025", "locator": "サポートされているプラットフォーム", "retrievedAt": "2026-11-30T01:24:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-11-30T01:24:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578579",
+        "learn": [
+          { "title": "クイック スタート:Ubuntu に SQL Server をインストールし、データベースを作成する", "url": "https://learn.microsoft.com/ja-jp/sql/linux/quickstart-install-connect-ubuntu", "locale": "ja-jp" },
+          { "title": "Linux 版 SQL Server のリリース情報", "url": "https://learn.microsoft.com/ja-jp/sql/linux/sql-server-linux-release-notes-2025", "locale": "ja-jp" }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
