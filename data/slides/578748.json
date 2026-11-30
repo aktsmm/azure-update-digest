@@ -1,0 +1,103 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578748"],
+    "coverage": "complete",
+    "snapshotAt": "2026-11-30T01:50:00Z"
+  },
+  "slides": [
+    {
+      "key": "578748",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Durable Task SDK for Go がパブリック プレビュー",
+        "subtitleJa": "Go でオーケストレーション・アクティビティ・エンティティを記述できる",
+        "en": "Public Preview: Durable Task SDK for Go"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure Functions"],
+        "categories": ["compute", "containers", "iot"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "Go で耐久性のあるワークフローを作りたい**開発者**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "Go で書いたワークフローを、自前のコンピュート上のワーカーで実行できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "評価向け。v1.0.0-beta3 を使うプレビューで、制約を確認してから試す", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-task-go", "locator": "Important", "retrievedAt": "2026-11-30T01:48:00Z" }] }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "Go で記述したオーケストレーションを、Durable Task Scheduler が実行履歴を保存し作業を送信する形で動かせる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "オーケストレーション、アクティビティ、永続エンティティを Go 関数として定義できる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-task-go", "locator": "冒頭", "retrievedAt": "2026-11-30T01:48:00Z" }] },
+            { "text": "Durable Task Scheduler が実行履歴を保存し、作業を Go ワーカーに送信する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-task-go", "locator": "冒頭", "retrievedAt": "2026-11-30T01:48:00Z" }] },
+            { "text": "再試行、タイマー、外部イベント、ファンアウト/ファンインなどを利用できる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-task-go", "locator": "決定論的なオーケストレーターを書く", "retrievedAt": "2026-11-30T01:48:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Go 1.25 以降が必要。Azure では既存のスケジューラとタスク ハブ、専用ロールの ID が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-task-go", "locator": "前提条件とインストール", "retrievedAt": "2026-11-30T01:48:00Z" }] },
+            { "text": "SQLite / PostgreSQL バックエンドと単体 gRPC ホストは非対応。Durable Functions の言語ではない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-task-go", "locator": "Important", "retrievedAt": "2026-11-30T01:48:00Z" }] },
+            { "text": "スケジュールの状態形式は他の SDK と共有されない。Go 専用のタスク ハブを使う", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-task-go", "locator": "プレビュー互換性に関する考慮事項", "retrievedAt": "2026-11-30T01:48:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "まずエミュレーターで動作を検証し、本番相当は専用のタスク ハブで確認する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" },
+            { "text": "オーケストレーターは決定論的に書く必要があり、非決定的な処理はアクティビティへ分ける", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-task-go", "locator": "決定論的なオーケストレーターを書く", "retrievedAt": "2026-11-30T01:48:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "durable-task-sdk-go", "term": "Durable Task SDK for Go", "type": "product", "oneLine": { "text": "オーケストレーション、アクティビティ、永続エンティティを Go 関数として定義できる SDK。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-task-go", "locator": "冒頭", "retrievedAt": "2026-11-30T01:48:00Z" }] } },
+        { "termKey": "durable-task-scheduler", "term": "Durable Task Scheduler", "type": "product", "oneLine": { "text": "実行履歴を保存し、作業を Go ワーカーなどに送信するマネージド サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-task-go", "locator": "冒頭", "retrievedAt": "2026-11-30T01:48:00Z" }] } },
+        { "termKey": "durable-orchestration", "term": "オーケストレーション", "type": "term", "oneLine": { "text": "アクティビティやタイマーなどを組み合わせて、耐久性のある処理の流れを記述する関数。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-task-go", "locator": "プログラミング モデル", "retrievedAt": "2026-11-30T01:48:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-10-14T12:00:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578748",
+        "learn": [{ "title": "Durable Task SDK for Go で開発", "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-task-go", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "利用の前提条件は何ですか？",
+            "a": "Go 1.25 以降が必要です。Azure では既存のスケジューラとタスク ハブ、Durable Task Data Contributor ロールの ID が必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-task-go" }]
+          },
+          {
+            "q": "Durable Functions で Go を使えますか？",
+            "a": "いいえ。Go は Durable Functions の言語ではなく、自前のコンピュートでワーカーをホストします。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-task-go" }]
+          },
+          {
+            "q": "ローカルで試せますか？",
+            "a": "Durable Task Scheduler エミュレーター（Docker などのコンテナー ランタイムが必要）に接続して試せます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-task-go" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
