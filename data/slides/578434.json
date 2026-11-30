@@ -1,0 +1,140 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578434"],
+    "coverage": "complete",
+    "snapshotAt": "2026-11-30T01:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "578434",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Azure Cosmos DB のマネージド MCP サーバーがパブリック プレビュー",
+        "subtitleJa": "自前の MCP サーバーを運用せず、AI エージェントから Cosmos DB のデータを読み取れます",
+        "en": "Public Preview: Managed MCP Server in Azure Cosmos DB "
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "modifiedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure Cosmos DB"],
+        "categories": ["databases", "iot"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": {
+          "text": "Cosmos DB のデータを使う **AI エージェント / MCP クライアントを構築する開発者**",
+          "origin": "mrc", "assertion": "inference", "verification": "source-only"
+        },
+        "change": {
+          "text": "Microsoft がホストする標準の MCP エンドポイントに接続でき、サーバーの運用が不要",
+          "origin": "learn", "assertion": "fact", "verification": "verified",
+          "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/hosted-mcp-server", "locator": "冒頭", "retrievedAt": "2026-11-30T01:00:00Z" }]
+        },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": {
+          "text": "評価向け。プレビューは運用環境のワークロードには推奨されない",
+          "origin": "learn", "assertion": "fact", "verification": "verified",
+          "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/hosted-mcp-server", "locator": "Important", "retrievedAt": "2026-11-30T01:00:00Z" }]
+        }
+      },
+      "pricing": {
+        "kind": "free",
+        "text": "パブリック プレビュー中は有効化による追加料金なし。データ操作の標準 Azure Cosmos DB 料金は引き続き適用",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/hosted-mcp-server", "locator": "プレビューの制限事項", "retrievedAt": "2026-11-30T01:00:00Z" }]
+      },
+      "beforeAfter": {
+        "before": {
+          "text": "MCP サーバーを自分でデプロイ・管理する必要があった（オープンソースのツールキットを使う場合）",
+          "origin": "learn", "assertion": "fact", "verification": "verified",
+          "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/hosted-mcp-server", "locator": "冒頭", "retrievedAt": "2026-11-30T01:00:00Z" }]
+        },
+        "after": {
+          "text": "Microsoft がホスト・管理するエンドポイントに接続でき、独自の MCP サーバー インフラのデプロイ・保守が不要",
+          "origin": "learn", "assertion": "fact", "verification": "verified",
+          "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/hosted-mcp-server", "locator": "冒頭", "retrievedAt": "2026-11-30T01:00:00Z" }]
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "読み取り専用ツール: データベース / コンテナー一覧、スキーマ取得、ドキュメント検索・クエリ、テキスト検索", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/hosted-mcp-server", "locator": "使用可能なツール", "retrievedAt": "2026-11-30T01:00:00Z" }] },
+            { "text": "Azure RBAC でツールごとに実行可否を制御。データ自体の認可は別に付与", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/hosted-mcp-server", "locator": "Benefits", "retrievedAt": "2026-11-30T01:00:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "書き込み操作・ベクター検索・ハイブリッド検索は、このプレビューでは未サポート", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/hosted-mcp-server", "locator": "使用可能なツール", "retrievedAt": "2026-11-30T01:00:00Z" }] },
+            { "text": "ネットワーク分離アカウントのファイアウォール制限は未対応。専用ハードウェアも非対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/hosted-mcp-server", "locator": "プレビューの制限事項", "retrievedAt": "2026-11-30T01:00:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "非運用のサンプル データで接続を試し、必要なツールと制限事項が要件に合うか確認する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        },
+        {
+          "id": "prerequisites", "heading": "前提条件", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "カスタム ロールを作成できる Microsoft Entra テナントと、Microsoft.InferenceService リソース プロバイダーの登録", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/hosted-mcp-server-setup", "locator": "Prerequisites", "retrievedAt": "2026-11-30T01:00:00Z" }] },
+            { "text": "ポータルで有効化するとコンパニオン Inference Service アカウントが作成される", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/hosted-mcp-server-setup", "locator": "Azure ポータルでホステッド MCP を有効にする", "retrievedAt": "2026-11-30T01:00:00Z" }] }
+          ]
+        },
+        {
+          "id": "permissions", "heading": "必要なアクセス許可", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "Cosmos DB 組み込みデータ リーダー、推論アカウント オペレーター、MCP ツールのカスタム ロールの 3 つを同じ ID に付与", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/hosted-mcp-server-setup", "locator": "権限の構成", "retrievedAt": "2026-11-30T01:00:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "mcp", "term": "MCP（モデル コンテキスト プロトコル）", "type": "term", "oneLine": { "text": "LLM をサーバーのツールに接続するための標準的なインターフェイス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/hosted-mcp-server", "locator": "冒頭", "retrievedAt": "2026-11-30T01:00:00Z" }] } },
+        { "termKey": "hosted-mcp-server", "term": "ホスト型 MCP サーバー", "type": "feature", "oneLine": { "text": "Microsoft がホスト・管理し、AI エージェントが Cosmos DB のデータを検出・読み取れる MCP サーバー。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/hosted-mcp-server", "locator": "冒頭", "retrievedAt": "2026-11-30T01:00:00Z" }] } },
+        { "termKey": "azure-rbac", "term": "Azure RBAC", "type": "term", "oneLine": { "text": "ID ごとに実行できる操作を制御する、Azure のロールベースのアクセス制御。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/hosted-mcp-server", "locator": "Benefits", "retrievedAt": "2026-11-30T01:00:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "SLA なしで提供され、運用環境のワークロードには推奨されない段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/hosted-mcp-server", "locator": "Important", "retrievedAt": "2026-11-30T01:00:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578434",
+        "learn": [
+          { "title": "Azure Cosmos DB用のホストされた MCP サーバー (プレビュー)", "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/hosted-mcp-server", "locale": "ja-jp" },
+          { "title": "Azure Cosmos DB用にホストされている MCP サーバーを有効にして接続する (プレビュー)", "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/hosted-mcp-server-setup", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "ベクター検索やハイブリッド検索は使えますか？",
+            "a": "Learn 上、このプレビューのホスト型サーバーは書き込み・ベクター検索・ハイブリッド検索をサポートしていません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/hosted-mcp-server" }]
+          },
+          {
+            "q": "追加料金はかかりますか？",
+            "a": "パブリック プレビュー中、有効化による追加料金はありません。データ操作の標準 Cosmos DB 料金は引き続き適用されます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/hosted-mcp-server" }]
+          },
+          {
+            "q": "利用開始に必要な権限は？",
+            "a": "データ リーダー、推論アカウント オペレーター、MCP ツールのカスタム ロールを同じ ID に付与します。組み込みロールでは代替できません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/hosted-mcp-server-setup" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
