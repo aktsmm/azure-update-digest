@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578611"],
+    "coverage": "complete",
+    "snapshotAt": "2026-11-30T01:40:00Z"
+  },
+  "slides": [
+    {
+      "key": "578611",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Connection Monitor の自動作成がパブリック プレビューに",
+        "subtitleJa": "サブスクリプションを選ぶだけで、監視すべき接続をサービスが推奨します",
+        "en": "Public Preview: Azure Network Watcher – Auto-create connection monitor"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "modifiedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Network Watcher"],
+        "categories": ["networking", "ops-governance"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "Azure のネットワーク接続を広く監視したい **Network Watcher / Connection Monitor の利用者**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "サブスクリプション全体の監視を、数分で設定できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "手動作成は引き続き利用可能。まず検証環境で推奨内容を確認", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "beforeAfter": {
+        "before": { "text": "テストは 1 接続ずつ、リージョン・ソース・宛先・テスト構成・アラートを手動で設定していた", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "after": { "text": "サブスクリプションをスコープに選ぶと、監視対象の推奨テストを確認・編集して一括作成できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "サービスがリソース トポロジをスキャンし、Application Gateway・Load Balancer・VPN / ExpressRoute ゲートウェイなどを検出", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "既存テストは重複作成せず、推奨理由も表示。フィルター・編集が可能", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "作成前に月額コストの見積もりを確認できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "手動設定を置き換えるものではなく併用。細かな制御は従来どおり個別作成", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "プレビューは通常 SLA なしで、本番ワークロード向けではない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-11-30T01:40:00Z" }] },
+            { "text": "監視データは Log Analytics ワークスペースに保存。リージョン・サブスクリプションごとの数量上限あり", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/connection-monitor-overview", "locator": "スケールの上限", "retrievedAt": "2026-11-30T01:40:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "推奨テストが自社の重要経路を網羅するか、見積もりコストが許容範囲かを検証環境で確認する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "network-watcher", "term": "Network Watcher", "type": "product", "oneLine": { "text": "Azure のネットワークの監視・診断を行うツール群を提供するサービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/network-watcher/network-watcher-overview", "locator": "冒頭", "retrievedAt": "2026-11-30T01:40:00Z" }] } },
+        { "termKey": "connection-monitor", "term": "Connection Monitor", "type": "feature", "oneLine": { "text": "統合された継続的なネットワーク接続の監視を提供する Network Watcher の機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/connection-monitor-overview", "locator": "冒頭", "retrievedAt": "2026-11-30T01:40:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-11-30T01:40:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578611",
+        "learn": [{ "title": "接続監視の概要", "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/connection-monitor-overview", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "従来の手動作成はなくなりますか？",
+            "a": "なくなりません。自動作成は手動設定を置き換えず併用でき、細かな制御が必要な接続は個別に作成できます。",
+            "evidence": [{ "url": "https://azure.microsoft.com/updates?id=578611" }]
+          },
+          {
+            "q": "本番環境で使っても問題ありませんか？",
+            "a": "パブリック プレビューは通常 SLA がなく、原則として本番ワークロード向けではありません。まず検証での利用が適切です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure" }]
+          },
+          {
+            "q": "作成前に費用を確認できますか？",
+            "a": "作成前に、推奨テストの月額コストの見積もりを確認できます。",
+            "evidence": [{ "url": "https://azure.microsoft.com/updates?id=578611" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
