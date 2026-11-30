@@ -1,0 +1,113 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578262"],
+    "coverage": "complete",
+    "snapshotAt": "2026-11-30T00:50:00Z"
+  },
+  "slides": [
+    {
+      "key": "578262",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Azure DocumentDB にデータベース／コレクション単位の RBAC",
+        "subtitleJa": "クラスター単位を超えて、対象を絞ったカスタム ロールを作成できます（パブリック プレビュー）",
+        "en": "Public Preview: Fine-grained role-based access control for databases and collections in Azure DocumentDB"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure DocumentDB"],
+        "categories": ["databases"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "Azure DocumentDB で**最小権限のアクセス制御**を行いたい管理者・開発者", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "特定のデータベースやコレクションだけに権限を付与できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "プレビュー段階のため、まず検証環境で確認", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "before": {
+          "text": "サービスで提供されていた権限は、クラスター レベルが中心だった",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        },
+        "after": {
+          "text": "データベース単位・コレクション単位のカスタム ロールを作成し、対応するデータ特権を割り当てられる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "データベース スコープ: 特定のデータベースに必要な特権だけを付与", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-configure-role-based-access-control", "locator": "データベース スコープのカスタム ロールを作成する", "retrievedAt": "2026-11-30T00:45:00Z" }] },
+            { "text": "コレクション スコープ: 特定のコレクションに対する権限を付与", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-configure-role-based-access-control", "locator": "コレクション スコープのカスタム ロールを作成する", "retrievedAt": "2026-11-30T00:45:00Z" }] },
+            { "text": "ロールはネイティブ ユーザーまたは Microsoft Entra ID ユーザーに割り当て可能", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-configure-role-based-access-control", "locator": "ユーザーを作成してロールを割り当てる", "retrievedAt": "2026-11-30T00:45:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "updateRole コマンドは未サポート。特権の追加・削除は grant/revokePrivilegesToRole で行う", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-configure-role-based-access-control", "locator": "カスタムロールから権限を取り消す", "retrievedAt": "2026-11-30T00:45:00Z" }] },
+            { "text": "rolesInfo はカスタム ロールの inheritedRoles／inheritedPrivileges を返さない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-configure-role-based-access-control", "locator": "ロールとその特権を確認する", "retrievedAt": "2026-11-30T00:45:00Z" }] },
+            { "text": "ユーザーとロールの管理はプライマリ クラスターで実行する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-configure-role-based-access-control", "locator": "Prerequisites", "retrievedAt": "2026-11-30T00:45:00Z" }] }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "アプリごとに必要な DB／コレクションを洗い出し、検証環境で最小権限のロールを試す", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-documentdb", "term": "Azure DocumentDB", "type": "product", "oneLine": { "text": "MongoDB 互換のドキュメント データを扱う Azure のデータベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-configure-role-based-access-control", "locator": "冒頭", "retrievedAt": "2026-11-30T00:45:00Z" }] } },
+        { "termKey": "rbac", "term": "RBAC", "type": "feature", "oneLine": { "text": "ユーザーが必要とするアクセス レベルに基づいて権限を定義・割り当てる仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-configure-role-based-access-control", "locator": "冒頭", "retrievedAt": "2026-11-30T00:45:00Z" }] } },
+        { "termKey": "collection", "term": "コレクション", "type": "term", "oneLine": { "text": "データベース内でドキュメントをまとめて格納する単位。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-configure-role-based-access-control", "locator": "コレクション スコープのカスタム ロールを作成する", "retrievedAt": "2026-11-30T00:45:00Z" }] } },
+        { "termKey": "least-privilege", "term": "最小権限", "type": "term", "oneLine": { "text": "必要な特権だけをユーザーに付与するアクセス管理の考え方。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-configure-role-based-access-control", "locator": "データベース スコープのカスタム ロールを作成する", "retrievedAt": "2026-11-30T00:45:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-11-30T00:45:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "Azure DocumentDB は Japan East / Japan West で提供",
+        "evidence": [{ "url": "https://learn.microsoft.com/azure/documentdb/regional-availability", "locator": "Azure の提供リージョン", "retrievedAt": "2026-11-30T00:45:00Z" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "日本リージョンで使えますか？",
+            "a": "Azure DocumentDB 自体は Japan East / Japan West で提供されています。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/documentdb/regional-availability" }]
+          },
+          {
+            "q": "ロールはどのユーザーに割り当てられますか？",
+            "a": "ネイティブ ユーザーまたは Microsoft Entra ID ユーザーに割り当てられます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-configure-role-based-access-control" }]
+          },
+          {
+            "q": "既存のカスタム ロールを変更するには？",
+            "a": "updateRole は未サポートです。grantPrivilegesToRole で追加し、revokePrivilegesFromRole で削除します。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-configure-role-based-access-control" }]
+          }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578262",
+        "learn": [{ "title": "Azure DocumentDB でロールベースのアクセス制御を構成する", "url": "https://learn.microsoft.com/ja-jp/azure/documentdb/how-to-configure-role-based-access-control", "locale": "ja-jp" }]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
