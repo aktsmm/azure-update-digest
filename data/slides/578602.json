@@ -38,7 +38,7 @@
       },
       "beforeAfter": {
         "before": { "text": "4 つのテスト結果を、ネットワークの専門知識で手作業で突き合わせて解釈する必要があった", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
-        "after": { "text": "AI が全テスト結果を横断して分析し、状況・推定原因と確信度・次の手順を 1 つの要約で示す", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+        "after": { "text": "AI が全テスト結果を横断して分析し、状況・考えられる原因と確信度・次の手順を 1 つの要約で示す", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
       },
       "panels": [
         {
@@ -53,7 +53,7 @@
           "items": [
             { "text": "テナントで Azure Copilot が有効であること（利用者も使えること）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/connection-troubleshoot-overview", "locator": "Prerequisites", "retrievedAt": "2026-11-30T01:30:00Z" }] },
             { "text": "プレビュー中は、ソース リソースが対応リージョンにある場合のみ利用可", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/connection-troubleshoot-overview", "locator": "リージョンの可用性", "retrievedAt": "2026-11-30T01:30:00Z" }] },
-            { "text": "AI 生成の内容は誤りの可能性あり。変更前に詳細結果と推奨を確認", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/connection-troubleshoot-overview", "locator": "Note", "retrievedAt": "2026-11-30T01:30:00Z" }] }
+            { "text": "AI が作る内容は誤りの可能性あり。変更前に詳細結果と推奨を確認", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/connection-troubleshoot-overview", "locator": "Note", "retrievedAt": "2026-11-30T01:30:00Z" }] }
           ]
         },
         {
@@ -95,7 +95,7 @@
           },
           {
             "q": "要約をそのまま信じてよいですか？",
-            "a": "AI 生成の内容は正しくない可能性があります。詳細なテスト結果を確認し、推奨対応を確認してから構成を変更してください。",
+            "a": "AI が作る内容は正しくない可能性があります。詳細なテスト結果を確認し、推奨対応を確認してから構成を変更してください。",
             "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/connection-troubleshoot-overview" }]
           }
         ]
