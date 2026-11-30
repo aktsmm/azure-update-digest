@@ -1,0 +1,111 @@
+{
+  "$schema": "../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": { "mode": "ids", "basis": "created", "ids": ["578049"], "coverage": "complete", "snapshotAt": "2026-11-30T00:20:00Z" },
+  "slides": [
+    {
+      "key": "578049",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Cosmos DB で埋め込み生成がパブリック プレビューに",
+        "subtitleJa": "テキストや画像をベクター埋め込みに変換し、セマンティック検索や RAG に活用",
+        "en": "Public Preview: Embedding generation in Azure Cosmos DB"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure Cosmos DB"],
+        "categories": ["databases", "iot"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "Cosmos DB で **セマンティック検索や RAG・エージェント アプリ** を作る開発者", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "キーワード一致を超えた検索のための埋め込みを、Azure Data AI SDK から生成できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "RAG や意味検索を検討中なら、検証環境で評価", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "pricing": {
+        "kind": "paid",
+        "text": "入力トークン単位で課金。テキスト／クエリは 100 万トークンあたり $0.12、画像は $0.40",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/microsoft-embedding-1", "locator": "Pricing", "retrievedAt": "2026-11-30T00:20:00Z" }]
+      },
+      "beforeAfter": {
+        "after": { "text": "コンテンツを意味を捉えたベクター埋め込みに変換でき、RAG やエージェント アプリの検索ワークフローに直接組み込める", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "モデルは Microsoft Embedding 1（プレビュー）。テキスト・クエリ・画像を 1 つのベクター空間に埋め込む", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/microsoft-embedding-1", "locator": "冒頭", "retrievedAt": "2026-11-30T00:20:00Z" }] },
+            { "text": "SDK は Python（azure-data-ai）と .NET（Azure.Data.AI）の InferenceClient を使用", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/microsoft-embedding-1", "locator": "Model specifications", "retrievedAt": "2026-11-30T00:20:00Z" }] },
+            { "text": "埋め込みはアプリに返される。Cosmos DB コンテナーへは自動で書き込まれない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/generate-embedding", "locator": "冒頭", "retrievedAt": "2026-11-30T00:20:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "対応言語は英語・スペイン語・フランス語・ポルトガル語・イタリア語", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/microsoft-embedding-1", "locator": "Model specifications", "retrievedAt": "2026-11-30T00:20:00Z" }] },
+            { "text": "テキストは 1 リクエストに 1 件、8,192 トークン超は切り捨て。画像は Blob Storage に置く", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/microsoft-embedding-1", "locator": "Request limits / Limitations", "retrievedAt": "2026-11-30T00:20:00Z" }] },
+            { "text": "Microsoft.InferenceService リソース プロバイダーの登録とエンドポイント作成が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/generate-embedding", "locator": "推論リソース プロバイダーを登録する", "retrievedAt": "2026-11-30T00:20:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "対象リージョンと対応言語を確認し、自社データで検索品質を検証する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" },
+            { "text": "ドキュメントとクエリには同じモデル・ベクター種別・次元数を使う", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/generate-embedding", "locator": "Note", "retrievedAt": "2026-11-30T00:20:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-cosmos-db", "term": "Azure Cosmos DB", "type": "product", "oneLine": { "text": "Azure のデータベース サービス。このアップデートで埋め込み生成の機能が加わる。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/generate-embedding", "locator": "冒頭", "retrievedAt": "2026-11-30T00:20:00Z" }] } },
+        { "termKey": "embedding", "term": "ベクター埋め込み", "type": "term", "oneLine": { "text": "コンテンツの意味を捉えた数値ベクターで、キーワード一致を超えた検索に使う。", "origin": "mrc", "assertion": "fact", "verification": "source-only" } },
+        { "termKey": "rag", "term": "RAG", "type": "term", "oneLine": { "text": "検索で取得した情報を根拠に、言語モデルが回答を生成する手法。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/microsoft-embedding-1", "locator": "When to use this model", "retrievedAt": "2026-11-30T00:20:00Z" }] } },
+        { "termKey": "microsoft-embedding-1", "term": "Microsoft Embedding 1", "type": "product", "oneLine": { "text": "テキスト・クエリ・画像を埋め込めるマルチモーダル埋め込みモデル。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/microsoft-embedding-1", "locator": "冒頭", "retrievedAt": "2026-11-30T00:20:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-11-30T00:20:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-none",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "提供リージョンは米国 6 リージョンとポーランド中部（日本は含まれない）",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/microsoft-embedding-1", "locator": "Model specifications", "retrievedAt": "2026-11-30T00:20:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578049",
+        "learn": [
+          { "title": "Microsoft Embedding 1 (プレビュー)", "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/microsoft-embedding-1", "locale": "ja-jp" },
+          { "title": "Azure Data AI SDK を使用して埋め込みを生成する", "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/generate-embedding", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "日本リージョンで使えますか？",
+            "a": "モデルの提供リージョンは米国 6 リージョンとポーランド中部で、日本リージョンは含まれていません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/microsoft-embedding-1", "locator": "Model specifications", "retrievedAt": "2026-11-30T00:20:00Z" }]
+          },
+          {
+            "q": "費用はどのくらいですか？",
+            "a": "入力トークン単位の課金で、テキスト／クエリは 100 万トークンあたり $0.12、画像は $0.40 です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/microsoft-embedding-1", "locator": "Pricing", "retrievedAt": "2026-11-30T00:20:00Z" }]
+          },
+          {
+            "q": "利用に必要な前提条件は？",
+            "a": "Azure サブスクリプションと Cosmos DB アカウント、Microsoft Entra ID の ID、Python 3.10 以降または .NET 8 以降が必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/generate-embedding", "locator": "前提条件", "retrievedAt": "2026-11-30T00:20:00Z" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
