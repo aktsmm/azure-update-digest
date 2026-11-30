@@ -28,7 +28,7 @@
       },
       "action": {
         "required": "optional",
-        "summary": { "text": "評価向け。プレビューは本番利用が非推奨で、支出額は推定値", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/cost-controls", "locator": "Important", "retrievedAt": "2026-11-30T00:00:00Z" }] }
+        "summary": { "text": "評価向け。プレビューは本番利用が非推奨で、支出額は概算値", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/cost-controls", "locator": "Important", "retrievedAt": "2026-11-30T00:00:00Z" }] }
       },
       "beforeAfter": {
         "after": {
@@ -49,7 +49,7 @@
           "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
           "items": [
             { "text": "対象は GPT と OpenAI o-series。Claude など他社モデルは非対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/cost-controls", "locator": "What's supported in this preview", "retrievedAt": "2026-11-30T00:00:00Z" }] },
-            { "text": "支出額は推定値で請求と照合されない。PTU デプロイは集計対象外", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/cost-controls", "locator": "How cost controls price usage", "retrievedAt": "2026-11-30T00:00:00Z" }] },
+            { "text": "支出額は概算値で請求と照合されない。PTU デプロイは集計対象外", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/cost-controls", "locator": "How cost controls price usage", "retrievedAt": "2026-11-30T00:00:00Z" }] },
             { "text": "アラートには CloudEvents v1.0 スキーマの Event Grid トピックが必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/create-cost-controls", "locator": "Prerequisites", "retrievedAt": "2026-11-30T00:00:00Z" }] }
           ]
         },
@@ -91,7 +91,7 @@
         "qa": [
           { "q": "自分のモデルは対象ですか？", "a": "GPT と OpenAI o-series が対象です。Claude や DeepSeek など他社モデルはプレビューでは非対応です。", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/cost-controls" }] },
           { "q": "日本リージョンで使えますか？", "a": "プレビューの対象リージョンは、Foundry が課金するモデルについて全リージョンと記載されています。", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/cost-controls" }] },
-          { "q": "請求額と一致しますか？", "a": "プレビュー中の支出額は推定値で請求とは照合されません。実際の請求は Azure Cost Management で確認します。", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/cost-controls" }] },
+          { "q": "請求額と一致しますか？", "a": "プレビュー中の支出額は概算値で請求とは照合されません。実際の請求は Azure Cost Management で確認します。", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/cost-controls" }] },
           { "q": "アラートの前提条件は？", "a": "CloudEvents v1.0 スキーマでキー認証を許可する Event Grid トピックと、そのトピックへの EventGrid Contributor ロールが必要です。", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/create-cost-controls" }] }
         ]
       },
