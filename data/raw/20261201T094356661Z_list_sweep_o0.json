@@ -1,0 +1,151 @@
+{
+  "args": {
+    "filter": "modified ge 2026-11-30T06:07:51Z and modified lt 2026-12-01T09:43:56Z",
+    "skip": 0
+  },
+  "fetchedAt": "2026-12-01T09:43:56.661Z",
+  "ok": true,
+  "response": {
+    "hasMore": false,
+    "items": [
+      {
+        "availabilities": [
+          {
+            "month": "November",
+            "ring": "General Availability",
+            "year": 2026
+          }
+        ],
+        "baseId": "582067",
+        "created": "2026-11-30T19:59:11.1927695Z",
+        "description": "Adds validation to major version upgrades from MySQL 8.0 to 8.4 so problems are caught before the upgrade starts, not during it. The checks look for things 8.4 no longer supports, such as removed or c...",
+        "generalAvailabilityDate": "2026-11",
+        "id": "582067",
+        "modified": "2026-11-30T19:59:11.1927695Z",
+        "productCategories": [
+          "Databases"
+        ],
+        "products": [
+          "Azure Database for MySQL"
+        ],
+        "status": "Launched",
+        "tags": [
+          "Feature"
+        ],
+        "title": "Generally Available: Major Version Upgrade Validation for 8.0 to 8.4 – Azure Database for MySQL"
+      },
+      {
+        "availabilities": [
+          {
+            "month": "November",
+            "ring": "Preview",
+            "year": 2026
+          }
+        ],
+        "baseId": "582185",
+        "created": "2026-11-30T22:16:45.7818614Z",
+        "description": "PITR Immutability enhances data protection in Azure Database for PostgreSQL by preventing point-in-time recovery backups from being deleted or modified during the configured retention period, helping ...",
+        "id": "582185",
+        "modified": "2026-11-30T22:16:45.7818614Z",
+        "previewAvailabilityDate": "2026-11",
+        "productCategories": [
+          "Databases",
+          "Hybrid + multicloud"
+        ],
+        "products": [
+          "Azure Database for PostgreSQL"
+        ],
+        "status": "In preview",
+        "tags": [
+          "Feature"
+        ],
+        "title": "Public Preview: PITR Immutability"
+      },
+      {
+        "availabilities": [
+          {
+            "month": "November",
+            "ring": "General Availability",
+            "year": 2026
+          }
+        ],
+        "baseId": "582195",
+        "created": "2026-11-30T21:03:47.3229136Z",
+        "description": "Azure SQL Database Hyperscale now supports up to four geo-replicas to provide more flexibility for disaster recovery, regional scale-out, and migration scenarios.Learn\nmore.  ",
+        "generalAvailabilityDate": "2026-11",
+        "id": "582195",
+        "modified": "2026-11-30T21:03:47.3229136Z",
+        "productCategories": [
+          "Databases",
+          "Hybrid + multicloud"
+        ],
+        "products": [
+          "Azure SQL Database"
+        ],
+        "status": "Launched",
+        "tags": [
+          "Feature"
+        ],
+        "title": "Generally Available: Support for Up to Four Geo-Replicas with Hyperscale"
+      },
+      {
+        "availabilities": [
+          {
+            "month": "November",
+            "ring": "Preview",
+            "year": 2026
+          }
+        ],
+        "baseId": "582247",
+        "created": "2026-11-30T19:57:41.9839803Z",
+        "description": "Azure\nStorage now supports IPv6 in public preview in all public Azure regions. You\ncan publish dedicated IPv6 endpoints for your storage accounts, so\nIPv6-capable applications and devices can connect ...",
+        "id": "582247",
+        "modified": "2026-11-30T19:57:41.9839803Z",
+        "previewAvailabilityDate": "2026-11",
+        "productCategories": [
+          "Storage"
+        ],
+        "products": [
+          "Azure Blob Storage",
+          "Azure Files"
+        ],
+        "status": "In preview",
+        "tags": [
+          "Features"
+        ],
+        "title": "Public Preview: IPv6 support for Azure Storage"
+      },
+      {
+        "availabilities": [
+          {
+            "month": "November",
+            "ring": "Effective",
+            "year": 2026
+          }
+        ],
+        "baseId": "582307",
+        "created": "2026-11-30T17:41:29.1462466Z",
+        "description": "Azure File Sync\nenables seamless tiering of data from on-premises Windows Servers to Azure\nFiles for hybrid use cases and simplified migration. It also enables you to\nleverage the performance, flexibi...",
+        "id": "582307",
+        "modified": "2026-11-30T17:41:29.1462466Z",
+        "productCategories": [
+          "Storage"
+        ],
+        "products": [
+          "Azure Files"
+        ],
+        "tags": [
+          "Announcement"
+        ],
+        "title": "Announcing: Azure File Sync in Australia Central, Australia Central 2, Austria East, Chile Central, Denmark East and Mexico Central"
+      }
+    ],
+    "limit": 50,
+    "offset": 0,
+    "returnedCount": 5,
+    "totalCount": 5
+  },
+  "scan": "sweep",
+  "schema": 1,
+  "tool": "get_recent_azure_updates"
+}
