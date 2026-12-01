@@ -1,0 +1,365 @@
+{
+  "items": [
+    {
+      "availabilities": [
+        {
+          "month": "November",
+          "ring": "General Availability",
+          "year": 2026
+        }
+      ],
+      "availabilityDates": {
+        "general": "2026-11",
+        "preview": null,
+        "privatePreview": null
+      },
+      "canonicalKey": "582067",
+      "categories": [
+        "databases"
+      ],
+      "created": "2026-11-30T19:59:11.1927695Z",
+      "createdJst": "2026-12-01",
+      "description": "Adds validation to major version upgrades from MySQL 8.0 to 8.4 so problems are caught before the upgrade starts, not during it. The checks look for things 8.4 no longer supports, such as removed or changed server parameters, the mysql_native_password authentication method (removed in 8.4), and cipher settings 8.4 no longer accepts. Each finding comes with a clear severity and a recommended fix. This lowers the rate of failed upgrades and unplanned downtime, and makes it easier for you to move off 8.0 before 8.0 extended support billing starts on 1 February 2027.Learn\nmore.  ",
+      "descriptionSource": "detail",
+      "detailState": "ok",
+      "fingerprint": "4495f673d23532b57161841440256bf6295cc97c1aa399c1bfad3449129a8def",
+      "history": [
+        {
+          "changedFields": [
+            "initial"
+          ],
+          "fetchedAt": "2026-12-01T06:07:51.152Z",
+          "fingerprint": "465d33e45e1a3050dc9f1562201434709630f7e6456bbeaab57f33906a20bccb",
+          "modifiedAfter": "2026-11-30T19:59:11.1927695Z",
+          "modifiedBefore": null,
+          "rawRef": "20261201T060751152Z_list_sweep_o0.json#582067"
+        },
+        {
+          "changedFields": [],
+          "fetchedAt": "2026-12-01T06:08:03.713Z",
+          "fingerprint": "4495f673d23532b57161841440256bf6295cc97c1aa399c1bfad3449129a8def",
+          "modifiedAfter": "2026-11-30T19:59:11.1927695Z",
+          "modifiedBefore": "2026-11-30T19:59:11.1927695Z",
+          "rawRef": "20261201T060803713Z_detail_582067.json#582067"
+        }
+      ],
+      "ids": [
+        "582067"
+      ],
+      "importance": {
+        "level": "notable",
+        "reasons": [
+          "ga-ring",
+          "ga-title"
+        ],
+        "score": 5,
+        "topics": [
+          "ga"
+        ]
+      },
+      "latestId": "582067",
+      "modified": "2026-11-30T19:59:11.1927695Z",
+      "modifiedJst": "2026-12-01",
+      "productCategories": [
+        "Databases"
+      ],
+      "products": [
+        "Azure Database for MySQL"
+      ],
+      "sourceUrl": "https://azure.microsoft.com/updates?id=582067",
+      "status": "Launched",
+      "tags": [
+        "Feature"
+      ],
+      "title": "Generally Available: Major Version Upgrade Validation for 8.0 to 8.4 – Azure Database for MySQL"
+    },
+    {
+      "availabilities": [
+        {
+          "month": "November",
+          "ring": "Preview",
+          "year": 2026
+        }
+      ],
+      "availabilityDates": {
+        "general": null,
+        "preview": "2026-11",
+        "privatePreview": null
+      },
+      "canonicalKey": "582185",
+      "categories": [
+        "databases",
+        "ops-governance"
+      ],
+      "created": "2026-11-30T22:16:45.7818614Z",
+      "createdJst": "2026-12-01",
+      "description": "PITR Immutability enhances data protection in Azure Database for PostgreSQL by preventing point-in-time recovery backups from being deleted or modified during the configured retention period, helping ensure your backups remain available when you need them.\n\nLearn more.  ",
+      "descriptionSource": "detail",
+      "detailState": "ok",
+      "fingerprint": "cb1f16d5fc6faa0b61ff17df51cb5922d9c3d943e047581e998d522bfa400826",
+      "history": [
+        {
+          "changedFields": [
+            "initial"
+          ],
+          "fetchedAt": "2026-12-01T06:07:51.152Z",
+          "fingerprint": "0d02723aa39ec5b678e4d345a6ea0c06f7ec9bf61c747d1144c65a80b0893b65",
+          "modifiedAfter": "2026-11-30T22:16:45.7818614Z",
+          "modifiedBefore": null,
+          "rawRef": "20261201T060751152Z_list_sweep_o0.json#582185"
+        },
+        {
+          "changedFields": [],
+          "fetchedAt": "2026-12-01T06:07:53.807Z",
+          "fingerprint": "cb1f16d5fc6faa0b61ff17df51cb5922d9c3d943e047581e998d522bfa400826",
+          "modifiedAfter": "2026-11-30T22:16:45.7818614Z",
+          "modifiedBefore": "2026-11-30T22:16:45.7818614Z",
+          "rawRef": "20261201T060753807Z_detail_582185.json#582185"
+        }
+      ],
+      "ids": [
+        "582185"
+      ],
+      "importance": {
+        "level": "normal",
+        "reasons": [],
+        "score": 0,
+        "topics": []
+      },
+      "latestId": "582185",
+      "modified": "2026-11-30T22:16:45.7818614Z",
+      "modifiedJst": "2026-12-01",
+      "productCategories": [
+        "Databases",
+        "Hybrid + multicloud"
+      ],
+      "products": [
+        "Azure Database for PostgreSQL"
+      ],
+      "sourceUrl": "https://azure.microsoft.com/updates?id=582185",
+      "status": "In preview",
+      "tags": [
+        "Feature"
+      ],
+      "title": "Public Preview: PITR Immutability"
+    },
+    {
+      "availabilities": [
+        {
+          "month": "November",
+          "ring": "General Availability",
+          "year": 2026
+        }
+      ],
+      "availabilityDates": {
+        "general": "2026-11",
+        "preview": null,
+        "privatePreview": null
+      },
+      "canonicalKey": "582195",
+      "categories": [
+        "databases",
+        "ops-governance"
+      ],
+      "created": "2026-11-30T21:03:47.3229136Z",
+      "createdJst": "2026-12-01",
+      "description": "Azure SQL Database Hyperscale now supports up to four geo-replicas to provide more flexibility for disaster recovery, regional scale-out, and migration scenarios.Learn\nmore.  ",
+      "descriptionSource": "detail",
+      "detailState": "ok",
+      "fingerprint": "c493ba88c9a05b225fd6682626448b100dede24e0cf3b4a442e3745458b5c143",
+      "history": [
+        {
+          "changedFields": [
+            "initial"
+          ],
+          "fetchedAt": "2026-12-01T06:07:51.152Z",
+          "fingerprint": "8c666034b440dc57babf04fdc63f34d5f71c50b8bbe6cb4b51fb378a0f3f0826",
+          "modifiedAfter": "2026-11-30T21:03:47.3229136Z",
+          "modifiedBefore": null,
+          "rawRef": "20261201T060751152Z_list_sweep_o0.json#582195"
+        },
+        {
+          "changedFields": [],
+          "fetchedAt": "2026-12-01T06:07:59.016Z",
+          "fingerprint": "c493ba88c9a05b225fd6682626448b100dede24e0cf3b4a442e3745458b5c143",
+          "modifiedAfter": "2026-11-30T21:03:47.3229136Z",
+          "modifiedBefore": "2026-11-30T21:03:47.3229136Z",
+          "rawRef": "20261201T060759016Z_detail_582195.json#582195"
+        }
+      ],
+      "ids": [
+        "582195"
+      ],
+      "importance": {
+        "level": "notable",
+        "reasons": [
+          "ga-ring",
+          "ga-title"
+        ],
+        "score": 5,
+        "topics": [
+          "ga"
+        ]
+      },
+      "latestId": "582195",
+      "modified": "2026-11-30T21:03:47.3229136Z",
+      "modifiedJst": "2026-12-01",
+      "productCategories": [
+        "Databases",
+        "Hybrid + multicloud"
+      ],
+      "products": [
+        "Azure SQL Database"
+      ],
+      "sourceUrl": "https://azure.microsoft.com/updates?id=582195",
+      "status": "Launched",
+      "tags": [
+        "Feature"
+      ],
+      "title": "Generally Available: Support for Up to Four Geo-Replicas with Hyperscale"
+    },
+    {
+      "availabilities": [
+        {
+          "month": "November",
+          "ring": "Preview",
+          "year": 2026
+        }
+      ],
+      "availabilityDates": {
+        "general": null,
+        "preview": "2026-11",
+        "privatePreview": null
+      },
+      "canonicalKey": "582247",
+      "categories": [
+        "storage"
+      ],
+      "created": "2026-11-30T19:57:41.9839803Z",
+      "createdJst": "2026-12-01",
+      "description": "Azure\nStorage now supports IPv6 in public preview in all public Azure regions. You\ncan publish dedicated IPv6 endpoints for your storage accounts, so\nIPv6-capable applications and devices can connect natively without translation\ngateways or proxies. Your existing IPv4 endpoints don't change.IPv6\nsupport is available in public preview for Azure Blob, Azure Files, Azure\nTable, and Azure Queue when you use the REST APIs or Azure Storage SDKs.There's no\ncost to enable IPv6 support. Standard transaction costs apply for your storage\naccount type. Learn more: Blog Documentation ",
+      "descriptionSource": "detail",
+      "detailState": "ok",
+      "fingerprint": "d7b5a718b0c6c0a204389586f1ce94226a57ea91f784672c58f383390d423e9f",
+      "history": [
+        {
+          "changedFields": [
+            "initial"
+          ],
+          "fetchedAt": "2026-12-01T06:07:51.152Z",
+          "fingerprint": "425d2024d0a3f274381d1c0d96e3cedf6cedeba41a5d4e071e0273caf4b62b71",
+          "modifiedAfter": "2026-11-30T19:57:41.9839803Z",
+          "modifiedBefore": null,
+          "rawRef": "20261201T060751152Z_list_sweep_o0.json#582247"
+        },
+        {
+          "changedFields": [],
+          "fetchedAt": "2026-12-01T06:08:08.103Z",
+          "fingerprint": "d7b5a718b0c6c0a204389586f1ce94226a57ea91f784672c58f383390d423e9f",
+          "modifiedAfter": "2026-11-30T19:57:41.9839803Z",
+          "modifiedBefore": "2026-11-30T19:57:41.9839803Z",
+          "rawRef": "20261201T060808103Z_detail_582247.json#582247"
+        }
+      ],
+      "ids": [
+        "582247"
+      ],
+      "importance": {
+        "level": "normal",
+        "reasons": [],
+        "score": 0,
+        "topics": []
+      },
+      "latestId": "582247",
+      "modified": "2026-11-30T19:57:41.9839803Z",
+      "modifiedJst": "2026-12-01",
+      "productCategories": [
+        "Storage"
+      ],
+      "products": [
+        "Azure Blob Storage",
+        "Azure Files"
+      ],
+      "sourceUrl": "https://azure.microsoft.com/updates?id=582247",
+      "status": "In preview",
+      "tags": [
+        "Features"
+      ],
+      "title": "Public Preview: IPv6 support for Azure Storage"
+    },
+    {
+      "availabilities": [
+        {
+          "month": "November",
+          "ring": "Effective",
+          "year": 2026
+        }
+      ],
+      "availabilityDates": {
+        "general": null,
+        "preview": null,
+        "privatePreview": null
+      },
+      "canonicalKey": "582307",
+      "categories": [
+        "storage"
+      ],
+      "created": "2026-11-30T17:41:29.1462466Z",
+      "createdJst": "2026-12-01",
+      "description": "Azure File Sync\nenables seamless tiering of data from on-premises Windows Servers to Azure\nFiles for hybrid use cases and simplified migration. It also enables you to\nleverage the performance, flexibility and compatibility of your on-premises\nWindows file server while leveraging the scale and cost effectiveness of Azure\nFiles. The expansion\ninto Australia Central, Australia Central 2, Austria East, Chile Central,\nDenmark East and Mexico Central brings the service closer to organizations in\nthese regions, offering lower latency, better performance, and support for\nlocal data residency requirements. If Azure File\nSync is not yet available in your preferred region, please fill out this survey to\nexpress interest. Learn\nmore. ",
+      "descriptionSource": "detail",
+      "detailState": "ok",
+      "fingerprint": "141bd7d7af8599c360c1ee0a86382271a4f7ce71e0bc3b9e058357714471cdde",
+      "history": [
+        {
+          "changedFields": [
+            "initial"
+          ],
+          "fetchedAt": "2026-12-01T06:07:51.152Z",
+          "fingerprint": "8d602bce379a20de20e776d041bf2ce179b7b7c3b84bdf7d18b5b0e0b5695361",
+          "modifiedAfter": "2026-11-30T17:41:29.1462466Z",
+          "modifiedBefore": null,
+          "rawRef": "20261201T060751152Z_list_sweep_o0.json#582307"
+        },
+        {
+          "changedFields": [],
+          "fetchedAt": "2026-12-01T06:08:14.506Z",
+          "fingerprint": "141bd7d7af8599c360c1ee0a86382271a4f7ce71e0bc3b9e058357714471cdde",
+          "modifiedAfter": "2026-11-30T17:41:29.1462466Z",
+          "modifiedBefore": "2026-11-30T17:41:29.1462466Z",
+          "rawRef": "20261201T060814506Z_detail_582307.json#582307"
+        }
+      ],
+      "ids": [
+        "582307"
+      ],
+      "importance": {
+        "level": "normal",
+        "reasons": [
+          "region-title"
+        ],
+        "score": 3,
+        "topics": [
+          "region"
+        ]
+      },
+      "latestId": "582307",
+      "modified": "2026-11-30T17:41:29.1462466Z",
+      "modifiedJst": "2026-12-01",
+      "productCategories": [
+        "Storage"
+      ],
+      "products": [
+        "Azure Files"
+      ],
+      "sourceUrl": "https://azure.microsoft.com/updates?id=582307",
+      "status": null,
+      "tags": [
+        "Announcement"
+      ],
+      "title": "Announcing: Azure File Sync in Australia Central, Australia Central 2, Austria East, Chile Central, Denmark East and Mexico Central"
+    }
+  ],
+  "month": "2026-12",
+  "schema": 1
+}
