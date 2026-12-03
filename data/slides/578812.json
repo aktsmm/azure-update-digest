@@ -1,0 +1,157 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": { "mode": "ids", "basis": "created", "ids": ["578812"], "coverage": "complete", "snapshotAt": "2026-12-03T20:30:00Z" },
+  "slides": [
+    {
+      "key": "578812",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Flex Consumption の Go サポートが一般提供（GA）に",
+        "subtitleJa": "型付きハンドラーと標準 Go モジュールで、Azure Functions を Go で書けます",
+        "en": "Generally Available: Golang support on Azure Functions Flex Consumption"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure Functions"],
+        "categories": ["compute", "containers", "iot"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "Go で Azure Functions を作りたい／カスタム ハンドラーで運用中の**開発者**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "別言語やカスタム ハンドラーなしで、Go を第一級の言語として使える", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "Go で関数を作る予定があれば検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "before": {
+          "text": "Go はカスタム ハンドラー経由で、HTTP サーバーの運用と function.json の手作成が必要だった",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        },
+        "after": {
+          "text": "ネイティブ ワーカーで、トリガーとスケーリングはホストが管理。net/http ハンドラーと型付きイベントを使える",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "コード優先モデル。main() で FunctionApp に関数を登録し、ホストと gRPC で通信",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-reference-go", "locator": "プログラミング モデル", "retrievedAt": "2026-12-03T20:30:00Z" }]
+            },
+            {
+              "text": "HTTP・Timer・Queue・Cosmos DB・Service Bus・Event Hubs・Event Grid・SQL などに対応",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-reference-go", "locator": "型付きトリガー ペイロード", "retrievedAt": "2026-12-03T20:30:00Z" }]
+            },
+            {
+              "text": "HTTP ストリーミング、構造化ログ、OpenTelemetry を利用できる",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-reference-go", "locator": "テレメトリと可観測性", "retrievedAt": "2026-12-03T20:30:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "始め方", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "func init --worker-runtime go でプロジェクトを作成し、func start でローカル実行",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-reference-go", "locator": "プロジェクト構造 / ローカルで実行する", "retrievedAt": "2026-12-03T20:30:00Z" }]
+            },
+            {
+              "text": "func azure functionapp publish <APP_NAME> で Flex Consumption の関数アプリへデプロイ",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-reference-go", "locator": "Core Tools を使用したデプロイ", "retrievedAt": "2026-12-03T20:30:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "Go 1.24 以降、Core Tools 4.16 以降、Azure CLI 2.87.0 以降。Linux x64 が対象",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-reference-go", "locator": "前提条件 / 既知の制限", "retrievedAt": "2026-12-03T20:30:00Z" }]
+            },
+            {
+              "text": "func new 非対応。追加の入力バインドと非 HTTP 出力バインドは未対応",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-reference-go", "locator": "既知の制限", "retrievedAt": "2026-12-03T20:30:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "似た機能との違い", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "Flex Consumption は GA、Elastic Premium と専用プランはプレビュー。Windows と Linux 従量課金は非対応",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-reference-go", "locator": "ホスティング プランのサポート", "retrievedAt": "2026-12-03T20:30:00Z" }]
+            },
+            {
+              "text": "Go 向け Durable Functions は Learn 上ではプレビュー（Go 1.25 以降が必要）",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-reference-go", "locator": "Durable Functions (プレビュー)", "retrievedAt": "2026-12-03T20:30:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "HTTP API、スケジュール ジョブ、イベント処理、統合ワークロードを Go で構築",
+              "origin": "mrc", "assertion": "fact", "verification": "source-only"
+            },
+            { "text": "既存のカスタム ハンドラー構成は、ネイティブ ワーカーへの移行を検証してから切り替える", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-functions", "term": "Azure Functions", "type": "product", "oneLine": { "text": "イベントに応じてコードを実行する、サーバーレスのコンピューティング サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/flex-consumption-plan", "locator": "冒頭", "retrievedAt": "2026-12-03T20:30:00Z" }] } },
+        { "termKey": "flex-consumption", "term": "Flex Consumption", "type": "feature", "oneLine": { "text": "使った分だけ支払うサーバーレス課金で、プライベート ネットワークや高速スケールにも対応する Linux ベースのプラン。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/flex-consumption-plan", "locator": "冒頭", "retrievedAt": "2026-12-03T20:30:00Z" }] } },
+        { "termKey": "custom-handler", "term": "カスタム ハンドラー", "type": "term", "oneLine": { "text": "Functions ホストからイベントを受け取る軽量な Web サーバー。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/supported-languages", "locator": "カスタム ハンドラー", "retrievedAt": "2026-12-03T20:30:00Z" }] } },
+        { "termKey": "core-tools", "term": "Core Tools", "type": "product", "oneLine": { "text": "関数アプリをローカルで実行・デプロイするためのコマンド ライン ツール。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-reference-go", "locator": "ローカルで実行する", "retrievedAt": "2026-12-03T20:30:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-03T20:30:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578812",
+        "learn": [
+          { "title": "Azure Functions Go 開発者向けリファレンス", "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-reference-go", "locale": "ja-jp" },
+          { "title": "Azure Functionsでサポートされている言語", "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/supported-languages", "locale": "ja-jp" },
+          { "title": "Flex 従量課金プランの関数アプリを作成および管理する", "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/flex-consumption-how-to", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "どのホスティング プランで Go を使えますか？",
+            "a": "Flex Consumption で GA です。Elastic Premium と専用プランはプレビューで、Windows と Linux 従量課金は非対応です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-reference-go" }]
+          },
+          {
+            "q": "必要なツールのバージョンは？",
+            "a": "Go 1.24 以降、Core Tools 4.16 以降、Azure CLI 2.87.0 以降が前提です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-reference-go" }]
+          },
+          {
+            "q": "使えないトリガーやバインドはありますか？",
+            "a": "専用トリガーと汎用ホスト トリガーのみ対応で、追加の入力バインドや非 HTTP 出力バインドは未対応です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-reference-go" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
