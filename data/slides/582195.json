@@ -1,0 +1,170 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["582195"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-03T19:30:00Z"
+  },
+  "slides": [
+    {
+      "key": "582195",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Hyperscale で最大 4 つの geo レプリカが一般提供（GA）に",
+        "subtitleJa": "ディザスター リカバリー、リージョンをまたぐスケールアウト、移行をより柔軟に構成できます",
+        "en": "Generally Available: Support for Up to Four Geo-Replicas with Hyperscale"
+      },
+      "meta": {
+        "publishedJst": "2026-12-01",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure SQL Database"],
+        "categories": ["databases", "ops-governance"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "Azure SQL Database の **Hyperscale** で DR や読み取りスケールアウトを設計する方", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "geo レプリカを最大 4 つまで構成でき、DR・読み取り分散・移行の選択肢が増える", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "DR 構成の見直しや読み取り分散を検討する場合に確認", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "Hyperscale データベースに最大 4 つの geo レプリカを構成できる。DR、リージョン間のスケールアウト、移行シナリオに使える",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "アクティブ geo レプリケーションで、読み取り可能な geo レプリカを最大 4 つ作成できる（同一または別リージョン）",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/service-tier-hyperscale-replicas?view=azuresql", "locator": "地理レプリカ", "retrievedAt": "2026-12-03T19:30:00Z" }]
+            },
+            {
+              "text": "作成時にプライマリの全データを別のページ サーバー群へコピーし、非同期レプリケーションで一貫性を保つ",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/service-tier-hyperscale-replicas?view=azuresql", "locator": "地理レプリカ", "retrievedAt": "2026-12-03T19:30:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "始め方", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "アクティブ geo レプリケーションで、別の論理サーバー上に geo レプリカを作成する（データベース名はプライマリと同じ）",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/service-tier-hyperscale-replicas?view=azuresql", "locator": "地理レプリカ", "retrievedAt": "2026-12-03T19:30:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "geo レプリカのポイントインタイム リストアと、geo レプリカのチェーン作成は未サポート",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/service-tier-hyperscale-replicas?view=azuresql", "locator": "地理レプリカ", "retrievedAt": "2026-12-03T19:30:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "似た機能との違い", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "HA レプリカ: プライマリとページ サーバーを共有（0〜4 個）。geo レプリカは別のページ サーバー群を使う",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/service-tier-hyperscale-replicas?view=azuresql", "locator": "高可用性レプリカ", "retrievedAt": "2026-12-03T19:30:00Z" }]
+            },
+            {
+              "text": "名前付きレプリカ: 独自のサービス レベル目標を持ち、プライマリ 1 つにつき最大 30 個",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/service-tier-hyperscale-replicas?view=azuresql", "locator": "名前付きレプリカ", "retrievedAt": "2026-12-03T19:30:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "別リージョンの geo レプリカを、プライマリ リージョンの災害・障害時のディザスター リカバリーに使う",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/service-tier-hyperscale-replicas?view=azuresql", "locator": "地理レプリカ", "retrievedAt": "2026-12-03T19:30:00Z" }]
+            },
+            {
+              "text": "geo レプリカを地理的な読み取りスケールアウトにも使える",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/service-tier-hyperscale-replicas?view=azuresql", "locator": "地理レプリカ", "retrievedAt": "2026-12-03T19:30:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "termKey": "hyperscale", "term": "Hyperscale", "type": "feature",
+          "oneLine": { "text": "読み取り/書き込みのプライマリと、読み取り専用のセカンダリ レプリカで構成される Azure SQL Database のサービス レベル。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/service-tier-hyperscale-replicas?view=azuresql", "locator": "冒頭", "retrievedAt": "2026-12-03T19:30:00Z" }] }
+        },
+        {
+          "termKey": "geo-replica", "term": "geo レプリカ", "type": "term",
+          "oneLine": { "text": "非同期レプリケーションで、プライマリのトランザクション上一貫性のあるコピーを保つ読み取り専用レプリカ。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/service-tier-hyperscale-replicas?view=azuresql", "locator": "地理レプリカ", "retrievedAt": "2026-12-03T19:30:00Z" }] }
+        },
+        {
+          "termKey": "active-geo-replication", "term": "アクティブ geo レプリケーション", "type": "feature",
+          "oneLine": { "text": "プライマリから読み取り可能なセカンダリ データベースへ、データを継続的にレプリケートする機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/active-geo-replication-overview?view=azuresql", "locator": "冒頭", "retrievedAt": "2026-12-03T19:30:00Z" }] }
+        },
+        {
+          "termKey": "ha-replica", "term": "HA レプリカ", "type": "term",
+          "oneLine": { "text": "プライマリと同じページ サーバーを使い、フェールオーバー用のホット スタンバイとして機能するレプリカ。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/service-tier-hyperscale-replicas?view=azuresql", "locator": "高可用性レプリカ", "retrievedAt": "2026-12-03T19:30:00Z" }] }
+        },
+        {
+          "termKey": "label-ga", "term": "GA（一般提供）", "type": "label",
+          "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-03T19:30:00Z" }] }
+        }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "Azure SQL Database は全リージョンで提供される基盤サービス。GA 機能はサービスの提供状況を引き継ぐ",
+        "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/reliability/availability-service-by-category", "locator": "Foundational services", "retrievedAt": "2026-12-03T19:30:00Z" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "geo レプリカはいくつまで作れますか？",
+            "a": "プライマリ Hyperscale データベースに対し、同一または別のリージョンに最大 4 つの読み取り可能な geo レプリカを作成できます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/service-tier-hyperscale-replicas?view=azuresql" }]
+          },
+          {
+            "q": "制限事項はありますか？",
+            "a": "geo レプリカのポイントインタイム リストアと、geo レプリカの geo レプリカ（チェーン）の作成はサポートされていません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/service-tier-hyperscale-replicas?view=azuresql" }]
+          },
+          {
+            "q": "日本リージョンで使えますか？",
+            "a": "Azure SQL Database は基盤サービスとして、リージョンの GA 時に全リージョンで提供されます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/reliability/availability-service-by-category" }]
+          }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=582195",
+        "learn": [
+          { "title": "Hyperscale セカンダリ レプリカ", "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/service-tier-hyperscale-replicas?view=azuresql", "locale": "ja-jp" },
+          { "title": "アクティブな地理的レプリケーション", "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/active-geo-replication-overview?view=azuresql", "locale": "ja-jp" }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
