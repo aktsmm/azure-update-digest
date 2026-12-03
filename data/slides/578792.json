@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578792"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-04T00:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "578792",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "VNet フロー ログが Private Link Service のログ強化に対応",
+        "subtitleJa": "元のクライアントからバックエンドまでの接続を追跡できます（パブリック プレビュー）",
+        "en": "Public Preview: Network Watcher Private Link support"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure Private Link", "Network Watcher"],
+        "categories": ["networking", "ops-governance"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "**Private Link Service で公開するサービスの提供者**（フロー ログで接続を追跡したい方）", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "元の送信元・変換後アドレス・接続 ID をフロー ログから追跡できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "Private Link Service の調査・追跡に必要なら評価", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "pricing": {
+        "kind": "paid",
+        "text": "VNet フロー ログは収集ログの GB 単位で課金（1 サブスクリプションあたり月 5 GB まで無料）。Traffic Analytics は無料ではない",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/vnet-flow-logs-overview", "locator": "Pricing", "retrievedAt": "2026-12-04T00:00:00Z" }]
+      },
+      "beforeAfter": {
+        "before": {
+          "text": "バックエンドで見える送信元は通常 Private Link Service の SNAT アドレスで、元のクライアントを特定しにくい",
+          "origin": "learn", "assertion": "fact", "verification": "verified",
+          "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/vnet-flow-logs-overview", "locator": "Private Link Service のサポート", "retrievedAt": "2026-12-04T00:00:00Z" }]
+        },
+        "after": {
+          "text": "バックエンドのフロー詳細に加え、元の送信元・変換後 PLS アドレス・Private Link 接続 ID が記録される",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "VNet フロー ログに Private Link Service の強化情報を追加", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "Traffic Analytics でも強化されたトラフィックを分析できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "対象はバックエンドで収集された PLS トラフィックのみ",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/vnet-flow-logs-overview", "locator": "Important", "retrievedAt": "2026-12-04T00:00:00Z" }]
+            },
+            {
+              "text": "プライベート エンドポイント NIC でのキャプチャは現在未対応",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/vnet-flow-logs-overview", "locator": "Important", "retrievedAt": "2026-12-04T00:00:00Z" }]
+            },
+            {
+              "text": "フロー ログ バージョン 5 は現在 米国中西部・東アジア・カナリアでサポート",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/vnet-flow-logs-overview", "locator": "フロー ログ バージョン 5", "retrievedAt": "2026-12-04T00:00:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "アドレス空間の重複、複数のプライベート エンドポイント、共有バックエンドの環境で有用",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/vnet-flow-logs-overview", "locator": "Private Link Service のサポート", "retrievedAt": "2026-12-04T00:00:00Z" }]
+            },
+            { "text": "対応リージョンと費用を確認し、検証環境で試す", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "vnet-flow-logs", "term": "VNet フロー ログ", "type": "feature", "oneLine": { "text": "仮想ネットワークを通過する IP トラフィックの情報を記録する Network Watcher の機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/vnet-flow-logs-overview", "locator": "冒頭", "retrievedAt": "2026-12-04T00:00:00Z" }] } },
+        { "termKey": "private-link-service", "term": "Private Link Service", "type": "product", "oneLine": { "text": "Private Link 経由で公開されるサービスの接続を、バックエンドへ中継する仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/vnet-flow-logs-overview", "locator": "Private Link Service のサポート", "retrievedAt": "2026-12-04T00:00:00Z" }] } },
+        { "termKey": "traffic-analytics", "term": "Traffic Analytics", "type": "feature", "oneLine": { "text": "フロー ログのデータを処理し、トラフィックの傾向を分析する機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/vnet-flow-logs-overview", "locator": "Pricing", "retrievedAt": "2026-12-04T00:00:00Z" }] } },
+        { "termKey": "snat", "term": "SNAT", "type": "term", "oneLine": { "text": "送信元ネットワーク アドレス変換。PLS ではバックエンドで見える送信元が変換される。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/vnet-flow-logs-overview", "locator": "Private Link Service のサポート", "retrievedAt": "2026-12-04T00:00:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-04T00:00:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-none",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "必要なフロー ログ バージョン 5 は、現在 米国中西部・東アジア・カナリアでサポート",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/vnet-flow-logs-overview", "locator": "フロー ログ バージョン 5", "retrievedAt": "2026-12-04T00:00:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578792",
+        "learn": [{ "title": "仮想ネットワーク フロー ログには、次の利点があります", "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/vnet-flow-logs-overview", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          { "q": "日本リージョンで使えますか？", "a": "バージョン 5 は現在 米国中西部・東アジア・カナリアでサポートと記載されており、日本リージョンは含まれていません。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/vnet-flow-logs-overview" }] },
+          { "q": "費用はかかりますか？", "a": "VNet フロー ログは収集 GB 単位で課金され、月 5 GB まで無料です。Traffic Analytics は無料ではありません。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/vnet-flow-logs-overview" }] },
+          { "q": "プライベート エンドポイント側でも取得できますか？", "a": "いいえ。Private Link のコンテキストはバックエンドで収集された PLS トラフィックのみが対象です。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/vnet-flow-logs-overview" }] }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
