@@ -1,0 +1,158 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578797"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-03T20:15:00Z"
+  },
+  "slides": [
+    {
+      "key": "578797",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Network Watcher の「ルール推奨」が登場（パブリック プレビュー）",
+        "subtitleJa": "観測したトラフィックから、過度に許可的・不要なセキュリティ ルールの見直し案を提示",
+        "en": "Public Preview: Network Watcher rule recommendation"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Network Watcher"],
+        "categories": ["networking", "ops-governance"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "Traffic Analytics を使い、**NSG ルールを運用しているネットワーク管理者**", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "実際のトラフィックを根拠に、NSG ルールの整理と最小権限化を進められる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "NSG ルールの棚卸しを検討するときに試す", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": { "text": "Traffic Analytics の洞察から、過度に許可的／不要な可能性のあるルールを特定し、根拠のトラフィックを確認しながら見直せる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "指定した期間・サブネットの観測トラフィックを分析し、NSG ルールの推奨を生成",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/traffic-analytics-rule-recommendation", "locator": "分析範囲の構成", "retrievedAt": "2026-12-03T20:15:00Z" }]
+            },
+            {
+              "text": "推奨は NSG と対象サブネットごとに表示。方向・送信元・宛先・ポート・アクションを確認",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/traffic-analytics-rule-recommendation", "locator": "推奨事項を確認する", "retrievedAt": "2026-12-03T20:15:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "設定の流れ（Azure portal）", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "Network Watcher → Traffic Analytics → Open Rule Recommendation → 分析範囲の設定",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/traffic-analytics-rule-recommendation", "locator": "分析範囲の構成", "retrievedAt": "2026-12-03T20:15:00Z" }]
+            },
+            {
+              "text": "推奨を確認し、[NSG を作成] で適用。[ルールの再生成] で再実行も可能",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/traffic-analytics-rule-recommendation", "locator": "推奨事項から NSG を作成する", "retrievedAt": "2026-12-03T20:15:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "トラフィック分析と、フローログの高度な分析の有効化が必須。適用には NSG の作成・更新権限も必要",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/traffic-analytics-rule-recommendation", "locator": "Prerequisites", "retrievedAt": "2026-12-03T20:15:00Z" }]
+            },
+            {
+              "text": "GatewaySubnet・AzureFirewallSubnet・AzureBastionSubnet・AKS 挿入サブネットなどは評価対象外",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/traffic-analytics-rule-recommendation", "locator": "分析範囲の構成", "retrievedAt": "2026-12-03T20:15:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "似た機能との違い", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "Traffic Analytics: フローログを分析してトラフィックの洞察を提供。ルール推奨はその洞察を活用",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/traffic-analytics", "locator": "概要", "retrievedAt": "2026-12-03T20:15:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "蓄積したレガシー／未使用ルールの整理と、最小権限セグメンテーションへの移行",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/traffic-analytics-rule-recommendation", "locator": "冒頭", "retrievedAt": "2026-12-03T20:15:00Z" }]
+            },
+            {
+              "text": "観測期間に発生しなかった通信は反映されない場合があるため、適用前に確認",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/traffic-analytics-rule-recommendation", "locator": "Important", "retrievedAt": "2026-12-03T20:15:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "network-watcher", "term": "Network Watcher", "type": "product", "oneLine": { "text": "Azure のネットワーク シナリオ レベルでの状態の監視と診断に使う、リージョン サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/traffic-analytics", "locator": "主なコンポーネント", "retrievedAt": "2026-12-03T20:15:00Z" }] } },
+        { "termKey": "traffic-analytics", "term": "Traffic Analytics", "type": "feature", "oneLine": { "text": "フローログを分析し、クラウド ネットワークのトラフィックに関する洞察を提供するソリューション。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/traffic-analytics", "locator": "冒頭", "retrievedAt": "2026-12-03T20:15:00Z" }] } },
+        { "termKey": "nsg", "term": "NSG", "type": "term", "oneLine": { "text": "ネットワーク トラフィックを許可または拒否するセキュリティ規則を持つリソース。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/traffic-analytics", "locator": "主なコンポーネント", "retrievedAt": "2026-12-03T20:15:00Z" }] } },
+        { "termKey": "flow-log", "term": "フローログ", "type": "term", "oneLine": { "text": "仮想ネットワークや NSG を通過する IP トラフィックの記録情報。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/traffic-analytics", "locator": "主なコンポーネント", "retrievedAt": "2026-12-03T20:15:00Z" }] } },
+        { "termKey": "rule-recommendation", "term": "ルール推奨", "type": "feature", "oneLine": { "text": "観測トラフィックに基づき、NSG ルールの整理や強化の出発点を示す機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/traffic-analytics-rule-recommendation", "locator": "冒頭", "retrievedAt": "2026-12-03T20:15:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-03T20:15:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "前提となる Traffic Analytics のサポート リージョン表に東日本・西日本が掲載",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/traffic-analytics", "locator": "Availability（オーストラリア / アジア / 太平洋）", "retrievedAt": "2026-12-03T20:15:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578797",
+        "learn": [
+          { "title": "Traffic Analytics でルールの推奨を取得する", "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/traffic-analytics-rule-recommendation", "locale": "ja-jp" },
+          { "title": "トラフィック分析の概要", "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/traffic-analytics", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "利用の前提条件は？",
+            "a": "トラフィック分析と、フローログの高度な分析の有効化が必要です。推奨の適用には NSG とセキュリティ ルールの作成・更新権限も必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/traffic-analytics-rule-recommendation" }]
+          },
+          {
+            "q": "すべてのサブネットが対象ですか？",
+            "a": "いいえ。GatewaySubnet、AzureFirewallSubnet、AzureBastionSubnet、AKS 挿入サブネットなどは評価から除外されます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/traffic-analytics-rule-recommendation" }]
+          },
+          {
+            "q": "推奨はそのまま適用して問題ないですか？",
+            "a": "適用前の確認が必要です。推奨は観測期間のトラフィックに基づくため、期間中に発生しなかった通信は反映されない場合があります。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/traffic-analytics-rule-recommendation" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
