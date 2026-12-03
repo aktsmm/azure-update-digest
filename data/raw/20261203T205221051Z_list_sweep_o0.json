@@ -1,0 +1,124 @@
+{
+  "args": {
+    "filter": "modified ge 2026-12-01T16:34:59Z and modified lt 2026-12-03T20:52:21Z",
+    "skip": 0
+  },
+  "fetchedAt": "2026-12-03T20:52:21.051Z",
+  "ok": true,
+  "response": {
+    "hasMore": false,
+    "items": [
+      {
+        "availabilities": [
+          {
+            "month": "November",
+            "ring": "General Availability",
+            "year": 2026
+          }
+        ],
+        "baseId": "582081",
+        "created": "2026-12-01T17:26:20.3382983Z",
+        "description": "Azure Database for MySQL Flexible Server is now generally available in the new India South Central Azure region. Customers in India get a new in-country region to place managed MySQL workloads closer ...",
+        "generalAvailabilityDate": "2026-11",
+        "id": "582081",
+        "modified": "2026-12-01T17:26:20.3382983Z",
+        "productCategories": [
+          "Databases"
+        ],
+        "products": [
+          "Azure Database for MySQL"
+        ],
+        "status": "Launched",
+        "tags": [
+          "Feature"
+        ],
+        "title": "Generally Available: Azure Database for MySQL Flexible Server in India South Central"
+      },
+      {
+        "availabilities": [
+          {
+            "month": "November",
+            "ring": "Preview",
+            "year": 2026
+          }
+        ],
+        "baseId": "582395",
+        "created": "2026-12-02T17:19:07.5490462Z",
+        "description": "Shared capacity\nfor Azure Virtual Network routing appliance is now available in public\npreview, enabling customers to share provisioned network bandwidth across\nmultiple routing appliances within the ...",
+        "id": "582395",
+        "modified": "2026-12-02T17:19:07.5490462Z",
+        "previewAvailabilityDate": "2026-11",
+        "productCategories": [
+          "Networking"
+        ],
+        "products": [
+          "Virtual Network"
+        ],
+        "status": "In preview",
+        "tags": [
+          "Features"
+        ],
+        "title": "Public Preview: Shared capacity in Azure Virtual Network routing appliance "
+      },
+      {
+        "availabilities": [
+          {
+            "month": "November",
+            "ring": "Preview",
+            "year": 2026
+          }
+        ],
+        "baseId": "582683",
+        "created": "2026-12-03T17:00:34.3366848Z",
+        "description": "Managed collection of OpenTelemetry (OTel) data at scale is now available in public preview in Azure Monitor pipeline. OpenTelemetry gives teams a common standard for instrumentation, but collecting t...",
+        "id": "582683",
+        "modified": "2026-12-03T17:00:34.3366848Z",
+        "previewAvailabilityDate": "2026-11",
+        "productCategories": [
+          "DevOps",
+          "Management and governance"
+        ],
+        "products": [
+          "Azure Monitor"
+        ],
+        "status": "In preview",
+        "tags": [
+          "Management",
+          "Open Source",
+          "SDK and Tools",
+          "Feature"
+        ],
+        "title": "Public Preview: Managed At-Scale OpenTelemetry Data Collection using Azure Monitor pipeline"
+      },
+      {
+        "availabilities": [
+          {
+            "month": "December",
+            "ring": "General Availability",
+            "year": 2026
+          }
+        ],
+        "baseId": "582734",
+        "created": "2026-12-03T19:21:32.3282316Z",
+        "description": "Azure Application Gateway now\nlets you disable gateway-identifying information in the Server HTTP response\nheader and default error pages. This capability gives customers\ngreater control over the infr...",
+        "generalAvailabilityDate": "2026-12",
+        "id": "582734",
+        "modified": "2026-12-03T19:21:32.3282316Z",
+        "productCategories": [],
+        "products": [],
+        "status": "Launched",
+        "tags": [
+          "Features"
+        ],
+        "title": "Generally Available: Configure server information exposure in Azure Application Gateway"
+      }
+    ],
+    "limit": 50,
+    "offset": 0,
+    "returnedCount": 4,
+    "totalCount": 4
+  },
+  "scan": "sweep",
+  "schema": 1,
+  "tool": "get_recent_azure_updates"
+}

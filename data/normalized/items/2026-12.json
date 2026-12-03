@@ -433,6 +433,216 @@
         "Announcement"
       ],
       "title": "Announcing: Azure File Sync in Australia Central, Australia Central 2, Austria East, Chile Central, Denmark East and Mexico Central"
+    },
+    {
+      "availabilities": [
+        {
+          "month": "November",
+          "ring": "Preview",
+          "year": 2026
+        }
+      ],
+      "availabilityDates": {
+        "general": null,
+        "preview": "2026-11",
+        "privatePreview": null
+      },
+      "canonicalKey": "582395",
+      "categories": [
+        "networking"
+      ],
+      "created": "2026-12-02T17:19:07.5490462Z",
+      "createdJst": "2026-12-03",
+      "description": "Shared capacity\nfor Azure Virtual Network routing appliance is now available in public\npreview, enabling customers to share provisioned network bandwidth across\nmultiple routing appliances within the same Azure region. Instead of reserving\ndedicated bandwidth for each appliance, customers can configure a shared\ncapacity provider and associate multiple consumer appliances with it. Shared capacity\nhelps customers scale large networking deployments more efficiently by\nimproving bandwidth utilization, reducing unused capacity reservations, and\nsimplifying regional capacity management. A single capacity provider supports\nup to 200 Gbps of shared bandwidth across multiple consumer appliances,\nenabling customers to expand connectivity across virtual networks without\nrequiring a separate bandwidth reservation for every appliance. Each consumer\noperates as an independent routing appliance, preserving existing traffic\nrouting patterns. This capability\nis particularly valuable for large-scale AI infrastructure, private\nconnectivity, and enterprise networking environments where traffic demands vary\nacross workloads. Learn\nmore.",
+      "descriptionSource": "detail",
+      "detailState": "ok",
+      "fingerprint": "d536a4ca6a559b5798fb3ec9bdfb24409bf611730a9ec3ddcf7ad594bbf0e595",
+      "history": [
+        {
+          "changedFields": [
+            "initial"
+          ],
+          "fetchedAt": "2026-12-03T20:52:21.051Z",
+          "fingerprint": "70f3cbdd378e71bc03df837809be3bdb22a6ad64f9d6093ab132a01614154c86",
+          "modifiedAfter": "2026-12-02T17:19:07.5490462Z",
+          "modifiedBefore": null,
+          "rawRef": "20261203T205221051Z_list_sweep_o0.json#582395"
+        },
+        {
+          "changedFields": [],
+          "fetchedAt": "2026-12-03T20:52:32.022Z",
+          "fingerprint": "d536a4ca6a559b5798fb3ec9bdfb24409bf611730a9ec3ddcf7ad594bbf0e595",
+          "modifiedAfter": "2026-12-02T17:19:07.5490462Z",
+          "modifiedBefore": "2026-12-02T17:19:07.5490462Z",
+          "rawRef": "20261203T205232022Z_detail_582395.json#582395"
+        }
+      ],
+      "ids": [
+        "582395"
+      ],
+      "importance": {
+        "level": "normal",
+        "reasons": [],
+        "score": 0,
+        "topics": []
+      },
+      "latestId": "582395",
+      "modified": "2026-12-02T17:19:07.5490462Z",
+      "modifiedJst": "2026-12-03",
+      "productCategories": [
+        "Networking"
+      ],
+      "products": [
+        "Virtual Network"
+      ],
+      "sourceUrl": "https://azure.microsoft.com/updates?id=582395",
+      "status": "In preview",
+      "tags": [
+        "Features"
+      ],
+      "title": "Public Preview: Shared capacity in Azure Virtual Network routing appliance "
+    },
+    {
+      "availabilities": [
+        {
+          "month": "November",
+          "ring": "Preview",
+          "year": 2026
+        }
+      ],
+      "availabilityDates": {
+        "general": null,
+        "preview": "2026-11",
+        "privatePreview": null
+      },
+      "canonicalKey": "582683",
+      "categories": [
+        "ops-governance",
+        "devtools"
+      ],
+      "created": "2026-12-03T17:00:34.3366848Z",
+      "createdJst": "2026-12-04",
+      "description": "Managed collection of OpenTelemetry (OTel) data at scale is now available in public preview in Azure Monitor pipeline. OpenTelemetry gives teams a common standard for instrumentation, but collecting that telemetry at scale has typically meant running and maintaining the open-source OpenTelemetry Collector or a third-party collector. Azure Monitor pipeline provides a Microsoft-managed path from OTel instrumentation, to at-scale data collection, to analysis in Azure Monitor.With this preview, you can:1) Collect OTel logs, metrics and traces at scale through Azure Monitor pipeline and send them to Azure Monitor. Logs and traces go to OTel tables in a Log Analytics workspace, and metrics go to an Azure Monitor workspace.2) Process OTel logs on the client side before ingestion, with schematization, filtering and aggregation.3) Keep collecting during network interruptions, with persistent storage that holds telemetry until it can be sent.Learn more:Announcement blogAzure documentation",
+      "descriptionSource": "detail",
+      "detailState": "ok",
+      "fingerprint": "297ce172b7e1f146a2f3bf68b29770d51f267941256ca3f35b4d9543c3566249",
+      "history": [
+        {
+          "changedFields": [
+            "initial"
+          ],
+          "fetchedAt": "2026-12-03T20:52:21.051Z",
+          "fingerprint": "014165237d8c8dd8f728ae3aeeeaaeca2f0657d6a69da95a7180e83d650bcc32",
+          "modifiedAfter": "2026-12-03T17:00:34.3366848Z",
+          "modifiedBefore": null,
+          "rawRef": "20261203T205221051Z_list_sweep_o0.json#582683"
+        },
+        {
+          "changedFields": [],
+          "fetchedAt": "2026-12-03T20:52:27.545Z",
+          "fingerprint": "297ce172b7e1f146a2f3bf68b29770d51f267941256ca3f35b4d9543c3566249",
+          "modifiedAfter": "2026-12-03T17:00:34.3366848Z",
+          "modifiedBefore": "2026-12-03T17:00:34.3366848Z",
+          "rawRef": "20261203T205227545Z_detail_582683.json#582683"
+        }
+      ],
+      "ids": [
+        "582683"
+      ],
+      "importance": {
+        "level": "normal",
+        "reasons": [],
+        "score": 0,
+        "topics": []
+      },
+      "latestId": "582683",
+      "modified": "2026-12-03T17:00:34.3366848Z",
+      "modifiedJst": "2026-12-04",
+      "productCategories": [
+        "DevOps",
+        "Management and governance"
+      ],
+      "products": [
+        "Azure Monitor"
+      ],
+      "sourceUrl": "https://azure.microsoft.com/updates?id=582683",
+      "status": "In preview",
+      "tags": [
+        "Feature",
+        "Management",
+        "Open Source",
+        "SDK and Tools"
+      ],
+      "title": "Public Preview: Managed At-Scale OpenTelemetry Data Collection using Azure Monitor pipeline"
+    },
+    {
+      "availabilities": [
+        {
+          "month": "December",
+          "ring": "General Availability",
+          "year": 2026
+        }
+      ],
+      "availabilityDates": {
+        "general": "2026-12",
+        "preview": null,
+        "privatePreview": null
+      },
+      "canonicalKey": "582734",
+      "categories": [
+        "other"
+      ],
+      "created": "2026-12-03T19:21:32.3282316Z",
+      "createdJst": "2026-12-04",
+      "description": "Azure Application Gateway now\nlets you disable gateway-identifying information in the Server HTTP response\nheader and default error pages. This capability gives customers\ngreater control over the infrastructure details exposed to clients, helping\nalign Application Gateway configurations with their security requirements. You can manage this setting\nthrough the Azure portal, Azure PowerShell, or REST API. Learn\nmore.",
+      "descriptionSource": "detail",
+      "detailState": "ok",
+      "fingerprint": "c1c725ef2c85ce14b5e62e667910c94051aadcf2deab1bddb83a0e0201769951",
+      "history": [
+        {
+          "changedFields": [
+            "initial"
+          ],
+          "fetchedAt": "2026-12-03T20:52:21.051Z",
+          "fingerprint": "fedc938b587539e0ce4b8b923422cb80c25a10b34483e8f431b1193d420e223e",
+          "modifiedAfter": "2026-12-03T19:21:32.3282316Z",
+          "modifiedBefore": null,
+          "rawRef": "20261203T205221051Z_list_sweep_o0.json#582734"
+        },
+        {
+          "changedFields": [],
+          "fetchedAt": "2026-12-03T20:52:24.822Z",
+          "fingerprint": "c1c725ef2c85ce14b5e62e667910c94051aadcf2deab1bddb83a0e0201769951",
+          "modifiedAfter": "2026-12-03T19:21:32.3282316Z",
+          "modifiedBefore": "2026-12-03T19:21:32.3282316Z",
+          "rawRef": "20261203T205224822Z_detail_582734.json#582734"
+        }
+      ],
+      "ids": [
+        "582734"
+      ],
+      "importance": {
+        "level": "notable",
+        "reasons": [
+          "ga-ring",
+          "ga-title"
+        ],
+        "score": 5,
+        "topics": [
+          "ga"
+        ]
+      },
+      "latestId": "582734",
+      "modified": "2026-12-03T19:21:32.3282316Z",
+      "modifiedJst": "2026-12-04",
+      "productCategories": [],
+      "products": [],
+      "sourceUrl": "https://azure.microsoft.com/updates?id=582734",
+      "status": "Launched",
+      "tags": [
+        "Features"
+      ],
+      "title": "Generally Available: Configure server information exposure in Azure Application Gateway"
     }
   ],
   "month": "2026-12",

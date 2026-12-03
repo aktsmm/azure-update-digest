@@ -1,0 +1,35 @@
+{
+  "args": {
+    "id": "582395"
+  },
+  "fetchedAt": "2026-12-03T20:52:32.022Z",
+  "ok": true,
+  "response": {
+    "availabilities": [
+      {
+        "month": "November",
+        "ring": "Preview",
+        "year": 2026
+      }
+    ],
+    "baseId": "582395",
+    "created": "2026-12-02T17:19:07.5490462Z",
+    "description": "Shared capacity\nfor Azure Virtual Network routing appliance is now available in public\npreview, enabling customers to share provisioned network bandwidth across\nmultiple routing appliances within the same Azure region. Instead of reserving\ndedicated bandwidth for each appliance, customers can configure a shared\ncapacity provider and associate multiple consumer appliances with it. Shared capacity\nhelps customers scale large networking deployments more efficiently by\nimproving bandwidth utilization, reducing unused capacity reservations, and\nsimplifying regional capacity management. A single capacity provider supports\nup to 200 Gbps of shared bandwidth across multiple consumer appliances,\nenabling customers to expand connectivity across virtual networks without\nrequiring a separate bandwidth reservation for every appliance. Each consumer\noperates as an independent routing appliance, preserving existing traffic\nrouting patterns. This capability\nis particularly valuable for large-scale AI infrastructure, private\nconnectivity, and enterprise networking environments where traffic demands vary\nacross workloads. Learn\nmore.",
+    "id": "582395",
+    "modified": "2026-12-02T17:19:07.5490462Z",
+    "previewAvailabilityDate": "2026-11",
+    "productCategories": [
+      "Networking"
+    ],
+    "products": [
+      "Virtual Network"
+    ],
+    "status": "In preview",
+    "tags": [
+      "Features"
+    ],
+    "title": "Public Preview: Shared capacity in Azure Virtual Network routing appliance "
+  },
+  "schema": 1,
+  "tool": "get_azure_update_by_id"
+}
