@@ -1,0 +1,158 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578817"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-03T20:40:00Z"
+  },
+  "slides": [
+    {
+      "key": "578817",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Azure App Service Builder がパブリック プレビューに",
+        "subtitleJa": "GitHub リポジトリを接続して、ビルドからホスティングまでをまとめてデプロイ",
+        "en": "Public Preview: Azure App Service Builder"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [
+          { "rawRing": "Private Preview", "year": 2026, "month": "October" },
+          { "rawRing": "Preview", "year": 2026, "month": "November" }
+        ],
+        "status": "In preview",
+        "products": ["App Service"],
+        "categories": ["compute", "web-mobile"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "ソース コードから **Web アプリを素早くデプロイしたい開発者や AI コーディング エージェント** の利用者", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "ビルドやホスティング基盤の構成を任せて、リポジトリからデプロイできる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": {
+          "text": "開発・テスト用途のみ。本番ワークロードはデプロイしない",
+          "origin": "learn", "assertion": "fact", "verification": "verified",
+          "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/app-service-builder-overview", "locator": "Important", "retrievedAt": "2026-12-03T20:35:00Z" }]
+        }
+      },
+      "pricing": {
+        "kind": "free",
+        "text": "初回プレビュー期間中はサービス制限の範囲で無料（別途プロビジョニングしたリソースには料金が発生する場合あり）",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/app-service-builder-overview", "locator": "評価を計画しましょう", "retrievedAt": "2026-12-03T20:35:00Z" }]
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "GitHub リポジトリを接続し、静的サイト・バックエンド Web アプリ・フロントエンド + API をデプロイできる。基盤はサービスが管理する",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "対象: ソース定義の静的 Web サイト、Web アプリ、HTTP API（静的フロントエンドと HTTP バックエンドの組み合わせも可）",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/app-service-builder-overview", "locator": "対象者", "retrievedAt": "2026-12-03T20:35:00Z" }]
+            },
+            {
+              "text": "操作方法: ポータル、Builder CLI、エージェント支援ツール",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/app-service-builder-overview", "locator": "冒頭", "retrievedAt": "2026-12-03T20:35:00Z" }]
+            },
+            {
+              "text": "builder.yaml マニフェストに、何をビルドし何を提供するかを記述する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/app-service-builder-overview", "locator": "アプリ モデルについて", "retrievedAt": "2026-12-03T20:35:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "本番ワークロードは非推奨。金銭的保証付きの SLA はなく、機能や提供が変更・廃止される可能性がある",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/app-service-builder-overview", "locator": "Important", "retrievedAt": "2026-12-03T20:35:00Z" }]
+            },
+            {
+              "text": "標準の App Service 機能やサービス保証は、Builder には自動的に適用されない",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/app-service-builder-overview", "locator": "対象者", "retrievedAt": "2026-12-03T20:35:00Z" }]
+            },
+            {
+              "text": "ビルドが成功しても、アプリが実行中とは限らない（デプロイでバージョンを有効化する）",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/app-service-builder-overview", "locator": "アプリ モデルについて", "retrievedAt": "2026-12-03T20:35:00Z" }]
+            }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "導入前に、費用・対応リージョン・クォータと制限のページを確認する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/app-service-builder-overview", "locator": "評価を計画しましょう", "retrievedAt": "2026-12-03T20:35:00Z" }]
+            },
+            { "text": "検証環境で builder.yaml とデプロイの流れを試し、現行の構成と比較する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "termKey": "app-service-builder", "term": "App Service Builder", "type": "product",
+          "oneLine": { "text": "アプリを builder.yaml で記述し、ソースからビルドしてデプロイする仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/app-service-builder-overview", "locator": "冒頭", "retrievedAt": "2026-12-03T20:35:00Z" }] }
+        },
+        {
+          "termKey": "builder-yaml", "term": "builder.yaml", "type": "term",
+          "oneLine": { "text": "何をビルドし、何を提供するかを記したマニフェスト ファイル。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/app-service-builder-overview", "locator": "アプリ モデルについて", "retrievedAt": "2026-12-03T20:35:00Z" }] }
+        },
+        {
+          "termKey": "builder-component", "term": "コンポーネント", "type": "term",
+          "oneLine": { "text": "アプリを構成する静的コンテンツまたは HTTP プロセスの記述。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/app-service-builder-overview", "locator": "アプリ モデルについて", "retrievedAt": "2026-12-03T20:35:00Z" }] }
+        },
+        {
+          "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label",
+          "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-03T20:35:00Z" }] }
+        }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578817",
+        "learn": [
+          { "title": "App Service Builderの概要(プレビュー)", "url": "https://learn.microsoft.com/ja-jp/azure/app-service/app-service-builder-overview", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "本番環境で使えますか？",
+            "a": "プレビューは開発・テスト専用です。本番ワークロードはデプロイしないよう案内されており、金銭的保証付きの SLA もありません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/app-service-builder-overview", "locator": "Important" }]
+          },
+          {
+            "q": "費用はかかりますか？",
+            "a": "初回プレビュー期間中はサービス制限の範囲で無料です。別途プロビジョニングしたリソースには、それぞれ料金が発生する場合があります。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/app-service-builder-overview", "locator": "評価を計画しましょう" }]
+          },
+          {
+            "q": "どのようなアプリが対象ですか？",
+            "a": "ソース定義の静的 Web サイト、Web アプリ、HTTP API が対象で、静的フロントエンドと HTTP バックエンドの組み合わせも可能です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/app-service-builder-overview", "locator": "対象者" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
