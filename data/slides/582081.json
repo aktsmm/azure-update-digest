@@ -1,0 +1,127 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["582081"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-03T19:20:00Z"
+  },
+  "slides": [
+    {
+      "key": "582081",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Azure Database for MySQL が India South Central リージョンで GA に",
+        "subtitleJa": "インド国内の新リージョンで、マネージドな MySQL をユーザーの近くに配置できます",
+        "en": "Generally Available: Azure Database for MySQL Flexible Server in India South Central"
+      },
+      "meta": {
+        "publishedJst": "2026-12-02",
+        "modifiedJst": "2026-12-02",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure Database for MySQL"],
+        "categories": ["databases"],
+        "importance": "high"
+      },
+      "audience": {
+        "who": { "text": "インドのユーザー向けに **MySQL を Azure で運用したい方**", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "インド国内で、データ所在地や耐障害性の選択肢が広がる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "インド国内への配置を検討している場合に確認", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "新しい India South Central リージョンで、MySQL Flexible Server を一般提供として利用できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "リージョンの構築、構築後のセットアップ、機能の承認を経て、開始時から機能が動作する", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            {
+              "text": "India South Central は、ローカル冗長 HA・ゾーン冗長 HA・geo 冗長バックアップのいずれも「Yes」",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/mysql/flexible-server/overview", "locator": "Azure regions", "retrievedAt": "2026-12-03T19:20:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "始め方", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "サーバーの作成時に、リージョンとして India South Central を選択する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "ゾーン冗長 HA はゾーン容量により変わる場合があるため、Azure portal で最新の対応状況を確認する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/mysql/flexible-server/overview", "locator": "Azure リージョン", "retrievedAt": "2026-12-03T19:20:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "他のインド リージョンとの違い", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "Central India は India South Central と同じく HA・geo 冗長バックアップが Yes。South India はゾーン冗長 HA が No",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/mysql/flexible-server/overview", "locator": "Azure regions", "retrievedAt": "2026-12-03T19:20:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "インド国内のユーザーの近くに MySQL ワークロードを配置し、データ所在地の要件にも対応する", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-database-for-mysql", "term": "Azure Database for MySQL", "type": "product", "oneLine": { "text": "Microsoft Cloud 上のフル マネージドな MySQL リレーショナル データベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/mysql/flexible-server/overview", "locator": "冒頭", "retrievedAt": "2026-12-03T19:20:00Z" }] } },
+        { "termKey": "ha", "term": "高可用性（HA）", "type": "feature", "oneLine": { "text": "スタンバイ レプリカを自動で用意し、障害時に自動フェールオーバーする仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/mysql/flexible-server/overview", "locator": "高可用性", "retrievedAt": "2026-12-03T19:20:00Z" }] } },
+        { "termKey": "zone-redundant-ha", "term": "ゾーン冗長 HA", "type": "feature", "oneLine": { "text": "複数の可用性ゾーンにインフラを冗長化する高可用性のオプション。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/mysql/flexible-server/overview", "locator": "高可用性", "retrievedAt": "2026-12-03T19:20:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-03T19:20:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "サービスの提供リージョン一覧に Japan East / Japan West が含まれる（今回の新リージョンは India South Central）",
+        "evidence": [
+          { "url": "https://learn.microsoft.com/azure/mysql/flexible-server/overview", "locator": "Azure regions", "retrievedAt": "2026-12-03T19:20:00Z" }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=582081",
+        "learn": [{ "title": "フレキシブル サーバー Azure Database for MySQLとは", "url": "https://learn.microsoft.com/ja-jp/azure/mysql/flexible-server/overview", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "日本リージョンでも使えますか？",
+            "a": "はい。提供リージョン一覧で Japan East と Japan West が利用可能で、ゾーン冗長 HA も Yes と記載されています。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/mysql/flexible-server/overview" }]
+          },
+          {
+            "q": "India South Central で高可用性は使えますか？",
+            "a": "一覧ではローカル冗長 HA とゾーン冗長 HA の両方が Yes です。ゾーン冗長は容量により変わるため、portal で最新状況を確認してください。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/mysql/flexible-server/overview" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
