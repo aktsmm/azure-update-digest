@@ -1,0 +1,107 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["581328"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-03T19:50:00Z"
+  },
+  "slides": [
+    {
+      "key": "581328",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Foundry のホステッドエージェントの送信先を Azure Policy で一元管理",
+        "subtitleJa": "egress ポリシーの要件を管理者が強制できる（パブリック プレビュー）",
+        "en": "Public Preview: Central governance of hosted-agent outbound domains in Foundry Agent Service"
+      },
+      "meta": {
+        "publishedJst": "2026-11-25",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Microsoft Foundry"],
+        "categories": ["ai"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "Foundry Agent Service のホステッドエージェントを運用する**管理者・エージェント作成者**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "送信先の要件を Azure Policy で組織全体に統一できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "ホステッドエージェントを使う場合のみ。まず Audit で評価する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/govern-hosted-agent-egress-azure-policy", "locator": "冒頭", "retrievedAt": "2026-12-03T19:50:00Z" }] }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "管理者が Azure Policy で送信先を管理し、作成者は準拠する egress ポリシーを関連付けてからエージェント バージョンを作成する",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "対象はホストされるエージェントのみ。プロンプト エージェントは対象外", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/govern-hosted-agent-egress-azure-policy", "locator": "Important", "retrievedAt": "2026-12-03T19:50:00Z" }] },
+            { "text": "ポリシーは新規バージョンの作成時と既存バージョンのコンプライアンス報告で評価される", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/govern-hosted-agent-egress-azure-policy", "locator": "新しいバージョンと既存のバージョンの評価", "retrievedAt": "2026-12-03T19:50:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "割り当て変更の反映に 30～60 分かかる。反映前は旧要件で評価される", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/govern-hosted-agent-egress-azure-policy", "locator": "ポリシーの反映に時間を確保する", "retrievedAt": "2026-12-03T19:50:00Z" }] },
+            { "text": "割り当ては RAI ポリシーを作成・関連付けしない。実行中のセッションも停止しない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/govern-hosted-agent-egress-azure-policy", "locator": "適用するコントロールを選択する", "retrievedAt": "2026-12-03T19:50:00Z" }] },
+            { "text": "送信先の一覧は 1 リストあたり最大 100 エントリ", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/govern-hosted-agent-egress-azure-policy", "locator": "宛先とアクションの要件を設定する", "retrievedAt": "2026-12-03T19:50:00Z" }] }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "ホステッドエージェントの利用有無と、許可する送信先を確認し、Audit で影響を見てから Deny を検討する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-policy", "term": "Azure Policy", "type": "product", "oneLine": { "text": "構成が組織の要件を満たしているかを定義で確認できるサービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/govern-hosted-agent-egress-azure-policy", "locator": "冒頭", "retrievedAt": "2026-12-03T19:50:00Z" }] } },
+        { "termKey": "rai-policy", "term": "RAI ポリシー", "type": "term", "oneLine": { "text": "ホストされるエージェントが使用するエグレス ルールを格納するポリシー。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/govern-hosted-agent-egress-azure-policy", "locator": "冒頭", "retrievedAt": "2026-12-03T19:50:00Z" }] } },
+        { "termKey": "effect", "term": "effect（効果）", "type": "term", "oneLine": { "text": "定義の動作を指定する設定で、Audit、Deny、Disabled から選ぶ。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/govern-hosted-agent-egress-azure-policy", "locator": "宛先とアクションの要件を設定する", "retrievedAt": "2026-12-03T19:50:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-03T19:50:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-west",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "Azure Policy ガバナンスのプレビュー提供リージョンに西日本が含まれ、東日本は含まれない",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/govern-hosted-agent-egress-azure-policy", "locator": "Important", "retrievedAt": "2026-12-03T19:50:00Z" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "日本リージョンで使えますか？",
+            "a": "Azure Policy ガバナンスのプレビューは西日本が対象です。東日本は一覧に含まれていません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/govern-hosted-agent-egress-azure-policy" }]
+          },
+          {
+            "q": "設定後すぐに有効になりますか？",
+            "a": "データ プレーンの割り当て変更が反映されるまで 30～60 分を見込みます。反映後に許可・拒否の両方を検証してください。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/govern-hosted-agent-egress-azure-policy" }]
+          },
+          {
+            "q": "プロンプト エージェントも対象ですか？",
+            "a": "対象はホストされるエージェントのみです。プロンプト エージェントは実行時のエグレス制御には対応しますが、この Azure Policy ガバナンスは対象外です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/govern-hosted-agent-egress-azure-policy" }]
+          }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=581328",
+        "learn": [{ "title": "Azure Policy を使用して Microsoft Foundry でホストされるエージェントのエグレスを管理する (プレビュー)", "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/govern-hosted-agent-egress-azure-policy", "locale": "ja-jp" }]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
