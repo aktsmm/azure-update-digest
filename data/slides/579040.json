@@ -1,0 +1,155 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579040"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-03T21:44:00Z"
+  },
+  "slides": [
+    {
+      "key": "579040",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Blob / Data Lake の「スマート層」が Azure Government・China で GA",
+        "subtitleJa": "アクセス状況に応じて hot / cool / cold を自動で切り替え、層の手動管理を不要に",
+        "en": "Generally Available: Smart Tier (Azure Blob and Data Lake Storage) in Azure Government and China regions"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure Blob Storage", "Azure Data Lake Storage"],
+        "categories": ["storage", "databases"],
+        "importance": "high"
+      },
+      "audience": {
+        "who": { "text": "Azure Government / China リージョンで Blob・Data Lake を使っている**ストレージ管理者**", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "アクセス層の配置を手動で考えずに、コスト最適化を自動化できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "アクセス パターンが不明なデータがあれば検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "pricing": {
+        "kind": "paid",
+        "text": "スマート層専用の容量料金はなく、基になる hot / cool / cold の容量料金で課金。128 KiB を超えるオブジェクトには月次の監視料金がかかる",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/access-tiers-smart", "locator": "課金の詳細", "retrievedAt": "2026-12-03T21:40:00Z" }]
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "Azure Government と China リージョンでもスマート層が GA。使用状況に応じて hot / cool / cold 間でデータが自動的に移動する",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "新しいデータは hot に格納。30 日アクセスがなければ cool、90 日で cold へ",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/access-tiers-smart", "locator": "冒頭", "retrievedAt": "2026-12-03T21:40:00Z" }]
+            },
+            {
+              "text": "アクセスされると自動的に hot に戻り、階層化サイクルを再開",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/access-tiers-smart", "locator": "冒頭", "retrievedAt": "2026-12-03T21:40:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "有効化の流れ", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "ストレージ アカウントの既定のアクセス層を「スマート」に設定（ポータル・PowerShell・CLI 対応）",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/access-tiers-smart", "locator": "スマート層の有効化", "retrievedAt": "2026-12-03T21:40:00Z" }]
+            },
+            {
+              "text": "明示的な層を設定済みの BLOB はスマート層に移動しない",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/access-tiers-smart", "locator": "スマート層の有効化", "retrievedAt": "2026-12-03T21:40:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "Standard GPv2 かつゾーン冗長（ZRS / GZRS / RA-GZRS）のアカウントで、ブロック BLOB のみ",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/access-tiers-smart", "locator": "前提条件", "retrievedAt": "2026-12-03T21:40:00Z" }]
+            },
+            {
+              "text": "アーカイブ層は非対応。128 KiB 未満のオブジェクトは hot にとどまる",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/access-tiers-smart", "locator": "スマートレイヤーとの取り扱い", "retrievedAt": "2026-12-03T21:40:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "似た機能との違い", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "BLOB ライフサイクル管理は、スマート層の階層化には影響せず削除操作にのみ作用する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/access-tiers-smart", "locator": "スマートレイヤーとの取り扱い", "retrievedAt": "2026-12-03T21:40:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "アクセス パターンが不明で、層の移行を管理したくない Standard オンライン層のデータ向け",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/access-tiers-smart", "locator": "冒頭", "retrievedAt": "2026-12-03T21:40:00Z" }]
+            },
+            {
+              "text": "有効化から 30 日後に最初の階層化が発生する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/access-tiers-smart", "locator": "既知の問題と考慮事項", "retrievedAt": "2026-12-03T21:40:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "blob-storage", "term": "Azure Blob Storage", "type": "product", "oneLine": { "text": "ブロック BLOB などの非構造化データを大規模に格納するオブジェクト ストレージ。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/access-tiers-smart", "locator": "前提条件", "retrievedAt": "2026-12-03T21:40:00Z" }] } },
+        { "termKey": "smart-tier", "term": "スマート層", "type": "feature", "oneLine": { "text": "使用パターンに基づき hot / cool / cold 間でデータを自動移動してコストを最適化する機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/access-tiers-smart", "locator": "冒頭", "retrievedAt": "2026-12-03T21:40:00Z" }] } },
+        { "termKey": "zrs", "term": "ゾーン冗長ストレージ（ZRS）", "type": "term", "oneLine": { "text": "スマート層の利用に必要な、ゾーン冗長性を備えたストレージの冗長構成。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/access-tiers-smart", "locator": "前提条件", "retrievedAt": "2026-12-03T21:40:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-03T21:40:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579040",
+        "learn": [{ "title": "スマート層を使用して Azure Blob Storage コストを最適化する", "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/access-tiers-smart", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "スマート層を使うための前提条件は？",
+            "a": "Standard GPv2 のゾーン冗長（ZRS / GZRS / RA-GZRS）アカウントで、ブロック BLOB が対象です。GPv1 や Premium は非対応です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/access-tiers-smart" }]
+          },
+          {
+            "q": "追加費用はかかる？",
+            "a": "スマート層専用の容量料金はなく、基になる層の料金です。128 KiB を超えるオブジェクトには月次の監視料金がかかり、階層遷移や早期削除は課金されません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/access-tiers-smart" }]
+          },
+          {
+            "q": "既存アカウントで有効にすると何が起きる？",
+            "a": "明示的な層が設定されていない BLOB がスマート層に移動します。最初の階層化は有効化の 30 日後です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/access-tiers-smart" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
