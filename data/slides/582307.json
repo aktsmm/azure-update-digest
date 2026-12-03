@@ -1,0 +1,76 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": { "mode": "ids", "basis": "created", "ids": ["582307"], "coverage": "complete", "snapshotAt": "2026-12-03T19:45:00Z" },
+  "slides": [
+    {
+      "key": "582307",
+      "kind": "announcement",
+      "kindSource": "tags",
+      "label": "アナウンス",
+      "title": {
+        "ja": "Azure File Sync が新たに 6 リージョンで利用可能に",
+        "subtitleJa": "オーストラリア中部・オーストリア東部・チリ中部・デンマーク東部・メキシコ中部など",
+        "en": "Announcing: Azure File Sync in Australia Central, Australia Central 2, Austria East, Chile Central, Denmark East and Mexico Central"
+      },
+      "meta": {
+        "publishedJst": "2026-12-01",
+        "modifiedJst": "2026-12-01",
+        "availability": [{ "rawRing": "Effective", "year": 2026, "month": "November" }],
+        "status": null,
+        "products": ["Azure Files"],
+        "categories": ["storage"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "**これらのリージョン**で Azure File Sync を使いたい組織", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "低遅延・性能向上と、データ所在地要件への対応が期待できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "対象リージョンで利用したい場合のみ検討。未提供リージョンは元の発表のアンケートで要望を伝えられる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "適用範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Australia Central、Australia Central 2、Austria East、Chile Central、Denmark East、Mexico Central の 6 リージョン", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "オンプレミスの Windows Server と Azure Files を連携し、ハイブリッド用途や移行を簡素化するサービス", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "permissions", "heading": "知っておくべき点", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "希望のリージョンで未提供の場合は、元の発表にあるアンケートから関心を伝えられる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "提供状況は「リージョン別の利用可能な製品」でストレージ アカウントを検索して確認する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/file-sync/file-sync-planning", "locator": "Azure File Sync の利用可能なリージョン", "retrievedAt": "2026-12-03T19:45:00Z" }] }
+          ]
+        },
+        {
+          "id": "impact-check", "heading": "影響・アクション", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "対象リージョンで運用したい場合は、同期サーバー・同期グループ・ネットワーク構成を展開計画で整理する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-file-sync", "term": "Azure File Sync", "type": "product", "oneLine": { "text": "オンプレミスの Windows Server と Azure Files の間でデータを階層化・同期するサービス。", "origin": "mrc", "assertion": "fact", "verification": "source-only" } },
+        { "termKey": "azure-files", "term": "Azure Files", "type": "product", "oneLine": { "text": "Azure File Sync の同期先となる、クラウド上のファイル共有サービス。", "origin": "mrc", "assertion": "fact", "verification": "source-only" } },
+        { "termKey": "cloud-tiering", "term": "クラウド階層化", "type": "feature", "oneLine": { "text": "ホット ファイルだけをローカルにキャッシュしてディスク容量を節約するか、完全なコピーを保持するかを選べる機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/file-sync/file-sync-planning", "locator": "主な決定事項", "retrievedAt": "2026-12-03T19:45:00Z" }] } },
+        { "termKey": "data-residency", "term": "データ所在地", "type": "term", "oneLine": { "text": "データを保存する場所に関する要件。リージョン拡大で対応しやすくなる。", "origin": "mrc", "assertion": "fact", "verification": "source-only" } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=582307",
+        "learn": [{ "title": "Azure File Syncのデプロイメントを計画してください", "url": "https://learn.microsoft.com/ja-jp/azure/storage/file-sync/file-sync-planning", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          { "q": "今回の対象リージョンはどこですか？", "a": "Australia Central、Australia Central 2、Austria East、Chile Central、Denmark East、Mexico Central の 6 リージョンです。", "evidence": [{ "url": "https://azure.microsoft.com/updates?id=582307" }] },
+          { "q": "未提供のリージョンで使いたい場合は？", "a": "元の発表にあるアンケートから関心を伝えられます。提供状況は「リージョン別の利用可能な製品」でも確認できます。", "evidence": [{ "url": "https://azure.microsoft.com/updates?id=582307" }, { "url": "https://learn.microsoft.com/ja-jp/azure/storage/file-sync/file-sync-planning" }] },
+          { "q": "アクセス申請が必要なリージョンはありますか？", "a": "Learn では、フランス南部・南アフリカ西部・アラブ首長国連邦中部で事前に Azure Storage へのアクセス権の申請が必要と案内されています。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/file-sync/file-sync-planning" }] }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
