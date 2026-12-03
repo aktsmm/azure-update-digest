@@ -1,0 +1,343 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578829"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-03T20:45:00Z"
+  },
+  "slides": [
+    {
+      "key": "578829",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Microsoft Agent Framework の Durable Task 拡張機能が GA に",
+        "subtitleJa": "C# と Python で、障害後も自動再開する長時間エージェントを構築できます",
+        "en": "Generally Available: Durable Task extension for Microsoft Agent Framework"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure Functions"],
+        "categories": ["compute", "ai", "containers", "iot"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": {
+          "text": "**Microsoft Agent Framework** で AI エージェントを構築・運用する方",
+          "origin": "mrc",
+          "assertion": "fact",
+          "verification": "source-only"
+        },
+        "change": {
+          "text": "長時間のエージェントやワークフローを、独自の復旧処理なしで永続化できる",
+          "origin": "mrc",
+          "assertion": "fact",
+          "verification": "source-only"
+        },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": {
+          "text": "長時間・複数エージェントの処理を作るなら検討",
+          "origin": "editorial",
+          "assertion": "recommendation",
+          "verification": "unverified"
+        }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "C# / Python で GA。セッションと進行状況を永続化し、レート制限・タイムアウト・再起動・障害後に自動で再開できる",
+          "origin": "mrc",
+          "assertion": "fact",
+          "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works",
+          "heading": "仕組み",
+          "availability": "present",
+          "priority": "core",
+          "items": [
+            {
+              "text": "エージェント セッションを永続化し、オーケストレーションとワークフローの進行状況をチェックポイント化する",
+              "origin": "mrc",
+              "assertion": "fact",
+              "verification": "source-only"
+            },
+            {
+              "text": "完了済みの作業は保持され、別のワーカーで会話の文脈を失わず再開できる",
+              "origin": "mrc",
+              "assertion": "fact",
+              "verification": "source-only"
+            },
+            {
+              "text": "ホスティングは Azure Functions か、コンテナー等の独自コンピューティングを選べる",
+              "origin": "learn",
+              "assertion": "fact",
+              "verification": "verified",
+              "evidence": [
+                {
+                  "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-agents-microsoft-agent-framework",
+                  "locator": "アーキテクチャ",
+                  "retrievedAt": "2026-12-03T20:45:00Z"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "how-to-start",
+          "heading": "始め方",
+          "availability": "present",
+          "priority": "core",
+          "items": [
+            {
+              "text": "エージェントを拡張機能に登録すると、ロジックを変えずに永続化できる",
+              "origin": "learn",
+              "assertion": "fact",
+              "verification": "verified",
+              "evidence": [
+                {
+                  "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-agents-microsoft-agent-framework",
+                  "locator": "冒頭",
+                  "retrievedAt": "2026-12-03T20:45:00Z"
+                }
+              ]
+            },
+            {
+              "text": "Functions では HTTP エンドポイントが生成され、セルフホストでは独自 API を公開・保護する",
+              "origin": "learn",
+              "assertion": "fact",
+              "verification": "verified",
+              "evidence": [
+                {
+                  "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-agents-microsoft-agent-framework",
+                  "locator": "アーキテクチャ",
+                  "retrievedAt": "2026-12-03T20:45:00Z"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits",
+          "heading": "前提・制限",
+          "availability": "present",
+          "priority": "detail",
+          "items": [
+            {
+              "text": "Python は Functions ホスティングで 3.13 以降、スタンドアロンで 3.10 以降が必要",
+              "origin": "learn",
+              "assertion": "fact",
+              "verification": "verified",
+              "evidence": [
+                {
+                  "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-agents-microsoft-agent-framework",
+                  "locator": "エージェントのホスティング",
+                  "retrievedAt": "2026-12-03T20:45:00Z"
+                }
+              ]
+            },
+            {
+              "text": "既存の共有タスク ハブには、アップグレード計画なしに isolated_v2 モードを適用しない",
+              "origin": "learn",
+              "assertion": "fact",
+              "verification": "verified",
+              "evidence": [
+                {
+                  "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-agents-microsoft-agent-framework",
+                  "locator": "エージェントのホスティング",
+                  "retrievedAt": "2026-12-03T20:45:00Z"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "related-features",
+          "heading": "似た機能との違い",
+          "availability": "present",
+          "priority": "detail",
+          "items": [
+            {
+              "text": "永続的な状態やマルチエージェント調整が不要なら、拡張機能なしの標準エージェントで足りる場合がある",
+              "origin": "learn",
+              "assertion": "fact",
+              "verification": "verified",
+              "evidence": [
+                {
+                  "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-agents-microsoft-agent-framework",
+                  "locator": "耐久性のあるエージェントを使用する時",
+                  "retrievedAt": "2026-12-03T20:45:00Z"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "use-case",
+          "heading": "使いどころ・注意",
+          "availability": "present",
+          "priority": "detail",
+          "items": [
+            {
+              "text": "クラッシュや再起動をまたぐ会話状態、長期ワークフロー、承認待ちに向く",
+              "origin": "learn",
+              "assertion": "fact",
+              "verification": "verified",
+              "evidence": [
+                {
+                  "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-agents-microsoft-agent-framework",
+                  "locator": "耐久性のあるエージェントを使用する時",
+                  "retrievedAt": "2026-12-03T20:45:00Z"
+                }
+              ]
+            },
+            {
+              "text": "Durable Task Scheduler ダッシュボードで会話履歴やオーケストレーションを確認できる",
+              "origin": "learn",
+              "assertion": "fact",
+              "verification": "verified",
+              "evidence": [
+                {
+                  "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-agents-microsoft-agent-framework",
+                  "locator": "デュラブルタスクスケジューラーのダッシュボード",
+                  "retrievedAt": "2026-12-03T20:45:00Z"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "termKey": "agent-framework",
+          "term": "Microsoft Agent Framework",
+          "type": "product",
+          "oneLine": {
+            "text": "AI エージェントを構築するためのフレームワーク。",
+            "origin": "learn",
+            "assertion": "fact",
+            "verification": "verified",
+            "evidence": [
+              {
+                "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-agents-microsoft-agent-framework",
+                "locator": "冒頭",
+                "retrievedAt": "2026-12-03T20:45:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "termKey": "durable-task-ext",
+          "term": "Durable Task 拡張機能",
+          "type": "feature",
+          "oneLine": {
+            "text": "エージェントに永続的なセッションと分散スケーリングを加える拡張機能。",
+            "origin": "learn",
+            "assertion": "fact",
+            "verification": "verified",
+            "evidence": [
+              {
+                "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-agents-microsoft-agent-framework",
+                "locator": "冒頭",
+                "retrievedAt": "2026-12-03T20:45:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "termKey": "durable-task-scheduler",
+          "term": "Durable Task Scheduler",
+          "type": "product",
+          "oneLine": {
+            "text": "永続的なエージェントやワークフローのバックエンドとなり、ダッシュボードで可視化できる。",
+            "origin": "learn",
+            "assertion": "fact",
+            "verification": "verified",
+            "evidence": [
+              {
+                "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-agents-microsoft-agent-framework",
+                "locator": "デュラブルタスクスケジューラーのダッシュボード",
+                "retrievedAt": "2026-12-03T20:45:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "termKey": "hitl",
+          "term": "Human-in-the-loop",
+          "type": "term",
+          "oneLine": {
+            "text": "ワークフローを途中で一時停止し、外部入力を待ってから続行する方式。",
+            "origin": "learn",
+            "assertion": "fact",
+            "verification": "verified",
+            "evidence": [
+              {
+                "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-agents-microsoft-agent-framework",
+                "locator": "Human-in-the-loop (HITL) ワークフロー",
+                "retrievedAt": "2026-12-03T20:45:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "termKey": "label-ga",
+          "term": "GA（一般提供）",
+          "type": "label",
+          "oneLine": {
+            "text": "機能が完全にリリースされ、本番利用でサポートされる段階。",
+            "origin": "learn",
+            "assertion": "fact",
+            "verification": "verified",
+            "evidence": [
+              {
+                "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure",
+                "locator": "General availability (GA)",
+                "retrievedAt": "2026-12-03T20:45:00Z"
+              }
+            ]
+          }
+        }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578829",
+        "learn": [
+          {
+            "title": "Microsoft Agent Framework の Durable Task 拡張機能",
+            "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-agents-microsoft-agent-framework",
+            "locale": "ja-jp"
+          }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "どのホスティング方法を選べますか？",
+            "a": "Azure Functions か、コンテナー等の独自コンピューティングを選べます。",
+            "evidence": [
+              { "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-agents-microsoft-agent-framework" }
+            ]
+          },
+          {
+            "q": "Python のバージョン要件は？",
+            "a": "Functions ホスティングは Python 3.13 以降、スタンドアロンは 3.10 以降が必要です。",
+            "evidence": [
+              { "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/sdks/durable-agents-microsoft-agent-framework" }
+            ]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
