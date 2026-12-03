@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579147"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-03T21:50:00Z"
+  },
+  "slides": [
+    {
+      "key": "579147",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Azure Backup for Azure Cosmos DB が一般提供（GA）に",
+        "subtitleJa": "不変・隔離されたバックアップ コンテナーで、最大 10 年の長期保持ができます",
+        "en": "Generally Available: Azure Backup for Azure Cosmos DB"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "modifiedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure Backup", "Azure Cosmos DB"],
+        "categories": ["storage", "databases", "ops-governance", "iot"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "**Cosmos DB（NoSQL / MongoDB RU）**で長期保持やランサムウェア対策が必要な方", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "ネイティブ バックアップ（最大 35 日）を超え、最大 10 年の不変バックアップを持てる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "コンプライアンスや監査で長期保持が必要なら導入を検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "pricing": {
+        "kind": "paid",
+        "text": "2026 年 7 月 1 日から、保護されたインスタンス料金・バックアップ ストレージ料金・復元料金が発生",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview", "locator": "バックアップのコスト", "retrievedAt": "2026-12-03T21:50:00Z" }]
+      },
+      "beforeAfter": {
+        "after": { "text": "保管済み（vaulted）バックアップで、WORM 不変・論理的にエアギャップされたコンテナーに最大 10 年保持できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "ポリシーに従い、整合性のあるバックアップをバックアップ コンテナーへ転送する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview", "locator": "Cosmos DB のAzure Backupのしくみ", "retrievedAt": "2026-12-03T21:50:00Z" }] },
+            { "text": "週 1 回の完全バックアップと日次の増分バックアップで、RPO 1 日を実現できる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview", "locator": "支援済みバックアップタイプ", "retrievedAt": "2026-12-03T21:50:00Z" }] },
+            { "text": "一時的な問題でスケジュールが失敗しても、自動で再試行される", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview", "locator": "バックアップ信頼性", "retrievedAt": "2026-12-03T21:50:00Z" }] }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "始め方", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Azure portal の Resiliency、または Azure CLI から開始できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "バックアップ コンテナー作成 → ポリシー定義 → バックアップ構成の流れ", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview", "locator": "Cosmos DB のAzure Backupのしくみ", "retrievedAt": "2026-12-03T21:50:00Z" }] }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "継続的バックアップ（PITR）の有効化が必須。NSP や PPAF 有効のアカウントは非対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-support-matrix", "locator": "制限事項", "retrievedAt": "2026-12-03T21:50:00Z" }] },
+            { "text": "国内クラウドとソブリン リージョンは現在非対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-support-matrix", "locator": "サポートされているリージョン", "retrievedAt": "2026-12-03T21:50:00Z" }] }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "ネイティブ バックアップとの違い", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "ネイティブ: 最大 35 日の運用復旧 / Azure Backup: 長期・不変のコンテナー保管", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview", "locator": "Azure Backupとネイティブ Cosmos DB バックアップ機能の関係", "retrievedAt": "2026-12-03T21:50:00Z" }] },
+            { "text": "ネイティブ機能を置き換えず、並列で動作する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview", "locator": "Azure Backupとネイティブ Cosmos DB バックアップ機能の関係", "retrievedAt": "2026-12-03T21:50:00Z" }] }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "長期保持、ソースからの分離、一元ガバナンス、ランサムウェア対策", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview", "locator": "冒頭", "retrievedAt": "2026-12-03T21:50:00Z" }] },
+            { "text": "ペア リージョンやクロスサブスクリプションへ復元できる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-support-matrix", "locator": "サポート シナリオ", "retrievedAt": "2026-12-03T21:50:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-backup", "term": "Azure Backup", "type": "product", "oneLine": { "text": "Azure 上のデータを保護する、集中管理型のバックアップ サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview", "locator": "冒頭", "retrievedAt": "2026-12-03T21:50:00Z" }] } },
+        { "termKey": "cosmos-db", "term": "Azure Cosmos DB", "type": "product", "oneLine": { "text": "Azure のデータベース サービス（NoSQL / MongoDB API など）。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-support-matrix", "locator": "サポート シナリオ", "retrievedAt": "2026-12-03T21:50:00Z" }] } },
+        { "termKey": "vaulted-backup", "term": "保管済みバックアップ", "type": "feature", "oneLine": { "text": "ソースから分離したバックアップ コンテナーに、不変の長期バックアップを保存する方式。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview", "locator": "冒頭", "retrievedAt": "2026-12-03T21:50:00Z" }] } },
+        { "termKey": "worm", "term": "WORM 不変性", "type": "term", "oneLine": { "text": "承認されていないユーザーがバックアップを変更・削除できないようにする仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview", "locator": "セキュリティとコンプライアンス", "retrievedAt": "2026-12-03T21:50:00Z" }] } },
+        { "termKey": "rpo", "term": "RPO", "type": "term", "oneLine": { "text": "障害時に許容できるデータ損失の時間幅（回復ポイント目標）。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview", "locator": "支援済みバックアップタイプ", "retrievedAt": "2026-12-03T21:50:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-03T21:50:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "すべての Azure パブリック クラウド リージョンで利用可能",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-support-matrix", "locator": "サポートされているリージョン", "retrievedAt": "2026-12-03T21:50:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579147",
+        "learn": [
+          { "title": "Azure Cosmos DB のコンテナー型バックアップについて", "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview", "locale": "ja-jp" },
+          { "title": "Azure Cosmos DB のボールト バックアップのサポート マトリックス", "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-support-matrix", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          { "q": "日本リージョンで使えますか？", "a": "すべての Azure パブリック クラウド リージョンで利用できます。国内クラウドとソブリン リージョンは非対応です。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-support-matrix" }] },
+          { "q": "利用の前提条件は？", "a": "Cosmos DB アカウントで継続的バックアップ（PITR）の有効化が必要です。対象は NoSQL と MongoDB（RU）です。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview" }, { "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-support-matrix" }] },
+          { "q": "費用はかかりますか？", "a": "2026 年 7 月 1 日から、保護インスタンス、バックアップ ストレージ、復元の料金が発生します。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/backup/backup-azure-cosmos-db-overview" }] }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
