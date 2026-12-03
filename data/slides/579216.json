@@ -1,0 +1,113 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579216"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-03T21:50:00Z"
+  },
+  "slides": [
+    {
+      "key": "579216",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Fabric の Database Hub が一般提供（GA）に",
+        "subtitleJa": "SQL Server・Azure SQL・PostgreSQL・Cosmos DB を一つの画面で探索・監視・最適化",
+        "en": "Generally Available: Database Hub in Microsoft Fabric"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure SQL Database"],
+        "categories": ["databases", "ops-governance"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "SQL Server / Azure SQL / PostgreSQL / Cosmos DB を運用する**データベース管理者・運用チーム**", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "複数エンジンのデータベースを単一のコントロール プレーンで把握・運用できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "運用の一元化に関心があれば試用を検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "pricing": {
+        "kind": "free",
+        "text": "Fabric Free ライセンスで利用可能。Fabric 容量や別途 Database Hub のライセンスは不要",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/fabric/database/hub/overview", "locator": "無料で開始する", "retrievedAt": "2026-12-03T21:50:00Z" }]
+      },
+      "beforeAfter": {
+        "after": { "text": "SQL Server、Azure SQL、PostgreSQL、Azure Cosmos DB、Fabric SQL を横断して、AI による洞察とエージェントで探索・管理・監視・最適化できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Azure・Fabric・オンプレミス等で既にアクセス可能なデータベースを発見し、検出結果を優先度付け", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/fabric/database/hub/overview", "locator": "データベースハブを使って", "retrievedAt": "2026-12-03T21:50:00Z" }] },
+            { "text": "リアルタイムと過去のテレメトリを、複数のポータルを移動せず調査できる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/fabric/database/hub/overview", "locator": "データベースハブを使って", "retrievedAt": "2026-12-03T21:50:00Z" }] },
+            { "text": "既存の Entra ID と Azure RBAC の権限を使用。発見だけでは追加の権限は付与されない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/fabric/database/hub/overview", "locator": "冒頭", "retrievedAt": "2026-12-03T21:50:00Z" }] }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "始め方", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Fabric のナビゲーションから Database Hub を選択、または直接 URL・Azure のデータベース画面から開く", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/fabric/database/hub/overview", "locator": "Microsoft Fabric から Open Database Hub を開く", "retrievedAt": "2026-12-03T21:50:00Z" }] },
+            { "text": "Fabric Free に登録すれば、既にアクセス権のある対応リソースが表示される", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/fabric/database/hub/overview", "locator": "無料で開始する", "retrievedAt": "2026-12-03T21:50:00Z" }] }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "監視対象の各サブスクリプションで Reader 以上のロールが必要。リソースプロバイダーの登録も必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/fabric/database/hub/overview", "locator": "Prerequisites", "retrievedAt": "2026-12-03T21:50:00Z" }] },
+            { "text": "Fabric の Cosmos DB、ミラーリング データベース、Data Warehouse は現在未対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/fabric/database/hub/overview", "locator": "サポートされている項目", "retrievedAt": "2026-12-03T21:50:00Z" }] }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "対応するデータベース", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "Azure SQL Database / Managed Instance、Arc 対応 SQL Server、VM 上の SQL Server、PostgreSQL フレキシブル サーバー、Cosmos DB、Fabric SQL", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/fabric/database/hub/overview", "locator": "サポートされている項目", "retrievedAt": "2026-12-03T21:50:00Z" }] }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "PostgreSQL の監視は Azure Monitor メトリクスを利用し、対話的なクエリ診断は提供されない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/fabric/database/hub/overview", "locator": "サポートされている項目", "retrievedAt": "2026-12-03T21:50:00Z" }] },
+            { "text": "表示内容はテナント設定・リージョン・権限により異なる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/fabric/database/hub/overview", "locator": "サポートされている項目", "retrievedAt": "2026-12-03T21:50:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "database-hub", "term": "Database Hub", "type": "feature", "oneLine": { "text": "データベース資産全体の問題や機会を検出・調査・対応・自動化するための一つの場所。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/fabric/database/hub/overview", "locator": "冒頭", "retrievedAt": "2026-12-03T21:50:00Z" }] } },
+        { "termKey": "fabric", "term": "Microsoft Fabric", "type": "product", "oneLine": { "text": "Database Hub を開くことができる Fabric ポータルを備えたプラットフォーム。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/fabric/database/hub/overview", "locator": "Microsoft Fabric から Open Database Hub を開く", "retrievedAt": "2026-12-03T21:50:00Z" }] } },
+        { "termKey": "azure-sql", "term": "Azure SQL Database", "type": "product", "oneLine": { "text": "Database Hub で表示できる対応データベースの一つ。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/fabric/database/hub/overview", "locator": "サポートされている項目", "retrievedAt": "2026-12-03T21:50:00Z" }] } },
+        { "termKey": "rbac", "term": "Azure RBAC", "type": "term", "oneLine": { "text": "役割ベースのアクセス制御。Database Hub はこの既存の権限を使用する。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/fabric/database/hub/overview", "locator": "冒頭", "retrievedAt": "2026-12-03T21:50:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-03T21:50:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "Fabric の全ワークロードは東日本・西日本で提供。Database Hub の表示内容はテナントとリージョンにより異なる",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/fabric/admin/region-availability", "locator": "リージョン Fabric と Power BI ワークロードの可用性", "retrievedAt": "2026-12-03T21:50:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579216",
+        "learn": [{ "title": "データベースハブとは何ですか?", "url": "https://learn.microsoft.com/ja-jp/fabric/database/hub/overview", "locale": "ja-jp" }]
+      },
+      "render": { "continuationRequired": false },
+      "speakerNotes": {
+        "qa": [
+          { "q": "追加費用や Fabric 容量は必要ですか？", "a": "Fabric Free ライセンスで利用でき、Fabric 容量や別途 Database Hub のライセンスは不要です。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/fabric/database/hub/overview" }] },
+          { "q": "利用に必要な権限は？", "a": "監視対象の各サブスクリプションで Reader 以上のロールが必要です。既存の Entra ID と Azure RBAC 権限が使われます。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/fabric/database/hub/overview" }] },
+          { "q": "日本リージョンで使えますか？", "a": "Fabric の全ワークロードは東日本・西日本で提供されます。表示内容はテナントやリージョン設定に依存します。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/fabric/admin/region-availability" }] }
+        ]
+      }
+    }
+  ]
+}
