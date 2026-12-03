@@ -1,0 +1,98 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579031"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-03T21:40:00Z"
+  },
+  "slides": [
+    {
+      "key": "579031",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Blob Storage の turbo tier がパブリック プレビューに",
+        "subtitleJa": "同じストレージ アカウントで、性能が必要なデータに SSD ベースの性能を適用できます",
+        "en": "Public Preview: Azure Blob Storage turbo tier"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure Blob Storage", "Azure Data Lake Storage"],
+        "categories": ["storage", "databases"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "AI のトレーニング・推論や分析で **Blob Storage の高スループット・低遅延** を求める方", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "性能が必要なデータだけ SSD ベースで扱え、別アカウントへの移動が不要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/access-tiers-overview", "locator": "ターボ ティア (プレビュー)", "retrievedAt": "2026-12-03T21:41:00Z" }] },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "対象の LRS アカウントがあれば、プレビューでの評価を検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "対象アカウントで、性能が必要なデータに SSD ベースの高スループット・低遅延を提供し、アクセス頻度の低いデータは HDD ベースの層に残せる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "対象: 対象となる Blob Storage の LRS アカウント（一部リージョン）", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "スマート配置が、アクセス パターンに応じてアクティブなデータを管理", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "データ・名前空間・Blob API は単一のストレージ アカウントのまま", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "利用はリージョンの容量と適格性に依存する", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            {
+              "text": "対象のプレビュー顧客は追加ドキュメントとオンボーディング ガイダンスを利用できる（申込みが必要）",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/access-tiers-overview", "locator": "ターボ ティア (プレビュー)", "retrievedAt": "2026-12-03T21:41:00Z" }]
+            }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "性能が必要なデータの範囲と、既存アカウントが対象になるかを確認してから検証する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "termKey": "blob-storage", "term": "Azure Blob Storage", "type": "product",
+          "oneLine": { "text": "Azure Storage に非構造化データを BLOB として格納するサービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/access-tiers-overview", "locator": "冒頭", "retrievedAt": "2026-12-03T21:41:00Z" }] }
+        },
+        {
+          "termKey": "access-tier", "term": "アクセス層", "type": "term",
+          "oneLine": { "text": "アクセス頻度と保持期間に応じて、BLOB データを低コストで格納するための区分。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/access-tiers-overview", "locator": "冒頭", "retrievedAt": "2026-12-03T21:41:00Z" }] }
+        },
+        {
+          "termKey": "turbo-tier", "term": "ターボ ティア", "type": "feature",
+          "oneLine": { "text": "低遅延・高スループットが必要なデータに SSD ベースの性能を提供するアクセス層（プレビュー）。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/access-tiers-overview", "locator": "ターボ ティア (プレビュー)", "retrievedAt": "2026-12-03T21:41:00Z" }] }
+        },
+        {
+          "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label",
+          "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-03T21:41:00Z" }] }
+        }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579031",
+        "learn": [{ "title": "BLOB データに関するアクセス層", "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/access-tiers-overview", "locale": "ja-jp" }]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
