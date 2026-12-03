@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578980"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-03T21:10:00Z"
+  },
+  "slides": [
+    {
+      "key": "578980",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Azure Functions Network Troubleshooter v2 がパブリック プレビューに",
+        "subtitleJa": "Storage・Service Bus・Azure Files への依存関係を一覧し、接続状態とマネージド ID を確認",
+        "en": "Public Preview: Azure Functions Network Troubleshooter v2"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure Functions"],
+        "categories": ["compute", "containers", "iot"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "Azure Functions の**関数アプリでネットワーク接続の問題を調査する方**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "依存関係の発見と接続・マネージド ID の確認を、1 つの画面で行える", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "接続トラブル時に試す。プレビューのため評価向け", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "関数アプリの依存関係（Storage・Service Bus・Azure Files）を上から俯瞰でき、各依存関係の接続状態とマネージド ID の構成を確認できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "対象の依存関係: Storage / Service Bus / Azure Files", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "依存関係ごとに、接続状態の確認とマネージド ID の構成チェックが可能", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "依存関係の発見とチェックを 1 つの体験に統合し、別々に調べる手間を減らす", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "前提・制限", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "プラン、リージョン、マネージド ID に関する前提条件や制限はない", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "接続エラーが出ている関数アプリで試し、依存関係の状態とマネージド ID の構成を確認する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "termKey": "azure-functions", "term": "Azure Functions", "type": "product",
+          "oneLine": { "text": "サーバーの管理なしでコードを実行できる、サーバーレスのソリューション。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-overview", "locator": "冒頭", "retrievedAt": "2026-12-03T21:10:00Z" }] }
+        },
+        {
+          "termKey": "managed-identity", "term": "マネージド ID", "type": "feature",
+          "oneLine": { "text": "資格情報を自分で管理せずに、Microsoft Entra トークンを取得できる ID。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/overview", "locator": "冒頭", "retrievedAt": "2026-12-03T21:10:00Z" }] }
+        },
+        {
+          "termKey": "vnet-integration", "term": "仮想ネットワーク統合", "type": "feature",
+          "oneLine": { "text": "関数アプリから、プライベート エンドポイントなどネットワーク制限付きの依存関係へ接続する機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-networking-options", "locator": "冒頭", "retrievedAt": "2026-12-03T21:10:00Z" }] }
+        },
+        {
+          "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label",
+          "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-03T21:10:00Z" }] }
+        }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578980",
+        "learn": [
+          { "title": "Azure Functions ネットワーク オプション", "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-networking-options", "locale": "ja-jp" },
+          { "title": "Azure Functions アプリが停止している場合やエラーを報告している場合のトラブルシューティング", "url": "https://learn.microsoft.com/ja-jp/troubleshoot/azure/azure-functions/availability/functions-troubleshoot-issues", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "どのプランやリージョンが対象ですか？",
+            "a": "発表では、プラン、リージョン、マネージド ID に関する前提条件や制限はないとされています。",
+            "evidence": [{ "url": "https://azure.microsoft.com/updates?id=578980" }]
+          },
+          {
+            "q": "何を確認できますか？",
+            "a": "Storage、Service Bus、Azure Files への依存関係を一覧し、各依存関係の接続状態とマネージド ID の構成を確認できます。",
+            "evidence": [{ "url": "https://azure.microsoft.com/updates?id=578980" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
