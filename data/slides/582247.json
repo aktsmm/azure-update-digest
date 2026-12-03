@@ -1,0 +1,115 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["582247"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-03T19:40:00Z"
+  },
+  "slides": [
+    {
+      "key": "582247",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Azure Storage が IPv6 エンドポイントに対応",
+        "subtitleJa": "IPv4 はそのまま、IPv6 専用のパブリック エンドポイントを追加（パブリック プレビュー）",
+        "en": "Public Preview: IPv6 support for Azure Storage"
+      },
+      "meta": {
+        "publishedJst": "2026-12-01",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure Blob Storage", "Azure Files"],
+        "categories": ["storage"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "IPv6 対応のアプリやデバイスから Azure Storage に接続する**ストレージ アカウントの管理者**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "変換ゲートウェイやプロキシなしで IPv6 から直接接続できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "IPv6 接続が必要な場合のみ。サブスクリプションのプレビュー登録が前提", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/common/storage-ipv6-endpoints", "locator": "ステップ1:プレビューに登録する", "retrievedAt": "2026-12-03T19:36:00Z" }] }
+      },
+      "pricing": {
+        "kind": "free",
+        "text": "有効化の追加費用なし。ストレージ アカウントの種類の標準トランザクション料金が適用",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/common/storage-ipv6-endpoints", "locator": "価格と可用性", "retrievedAt": "2026-12-03T19:36:00Z" }]
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "IPv6 対応のアプリやデバイスが、変換ゲートウェイやプロキシなしでストレージ アカウントにネイティブ接続できる。既存の IPv4 エンドポイントは変わらない",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "対象は Blob・Files・Table・Queue（REST API または SDK 経由）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/common/storage-ipv6-endpoints", "locator": "サポートされているものは何ですか", "retrievedAt": "2026-12-03T19:36:00Z" }] },
+            { "text": "エンドポイント名はアカウント名に -ipv6 を付加（例: myaccount-ipv6.blob.core.windows.net）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/common/storage-ipv6-endpoints", "locator": "IPv6 パブリック エンドポイントの仕組み", "retrievedAt": "2026-12-03T19:36:00Z" }] },
+            { "text": "有効化: 事前にプレビュー登録し、publishIpv6Endpoint を true に設定", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/common/storage-ipv6-endpoints", "locator": "ステップ 2", "retrievedAt": "2026-12-03T19:36:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "汎用 v2（StorageV2）アカウントのみ対象。ソブリン クラウドは対象外", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/common/storage-ipv6-endpoints", "locator": "Limitations", "retrievedAt": "2026-12-03T19:36:00Z" }] },
+            { "text": "Files の SMB / NFS 4.1、Blob の NFS 3.0 / SFTP では IPv6 非対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/common/storage-ipv6-endpoints", "locator": "Limitations", "retrievedAt": "2026-12-03T19:36:00Z" }] },
+            { "text": "サービス エンドポイント非対応。仮想ネットワーク規則があると IPv6 クライアントは接続不可", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/common/storage-ipv6-endpoints", "locator": "Limitations", "retrievedAt": "2026-12-03T19:36:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "対象アカウントの種類・プロトコル・ネットワーク規則が条件に合うかを確認し、まず検証用アカウントで試す", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "ipv6-endpoint", "term": "IPv6 パブリック エンドポイント", "type": "feature", "oneLine": { "text": "IPv4 とは別に公開される、IPv6 でネイティブにアクセスできる 2 セット目の公開エンドポイント。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/common/storage-ipv6-endpoints", "locator": "冒頭", "retrievedAt": "2026-12-03T19:36:00Z" }] } },
+        { "termKey": "storage-account-v2", "term": "汎用 v2 アカウント", "type": "term", "oneLine": { "text": "StorageV2 と呼ばれるストレージ アカウントの種類。プレビューではこの種類のみ IPv6 に対応。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/common/storage-ipv6-endpoints", "locator": "Limitations", "retrievedAt": "2026-12-03T19:36:00Z" }] } },
+        { "termKey": "service-endpoint", "term": "サービス エンドポイント", "type": "term", "oneLine": { "text": "仮想ネットワークから Azure サービスへの接続を制限・保護する仕組み。IPv6 は未対応。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/common/storage-ipv6-endpoints", "locator": "Limitations", "retrievedAt": "2026-12-03T19:36:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-03T19:36:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "Learn に「すべての公開 Azure リージョンでパブリック プレビュー」と記載（ソブリン クラウドは対象外）",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/common/storage-ipv6-endpoints", "locator": "価格と可用性", "retrievedAt": "2026-12-03T19:36:00Z" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "日本リージョンで使えますか？",
+            "a": "すべての公開 Azure リージョンでパブリック プレビューとして提供されます。ソブリン クラウドは対象外です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/common/storage-ipv6-endpoints" }]
+          },
+          {
+            "q": "費用は増えますか？",
+            "a": "有効化に費用はかからず、ストレージ アカウントの種類の標準トランザクション料金が適用されます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/common/storage-ipv6-endpoints" }]
+          },
+          {
+            "q": "有効化の手順と前提は？",
+            "a": "サブスクリプションをプレビューに登録後、ポータルや CLI で IPv6 を有効化します。対象は汎用 v2 アカウントです。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/common/storage-ipv6-endpoints" }]
+          }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=582247",
+        "learn": [{ "title": "Azure Storage の IPv6 エンドポイントを有効にする(プレビュー版)", "url": "https://learn.microsoft.com/ja-jp/azure/storage/common/storage-ipv6-endpoints", "locale": "ja-jp" }]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
