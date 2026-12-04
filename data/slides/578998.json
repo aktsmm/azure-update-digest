@@ -1,0 +1,162 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578998"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-03T21:20:00Z"
+  },
+  "slides": [
+    {
+      "key": "578998",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "あいまい文字列一致が Microsoft SQL 製品全体で GA に",
+        "subtitleJa": "完全一致ではなく「どれだけ似ているか」で文字列を比較し、名寄せやクレンジングに使えます",
+        "en": "Generally Available: Fuzzy string match is available across Microsoft SQL offerings"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure SQL Database", "Azure SQL Managed Instance"],
+        "categories": ["databases", "ops-governance"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "**Azure SQL Database / Managed Instance** や SQL Server 2025 でデータを扱う方", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "表記ゆれのあるデータを、T-SQL だけで類似度比較できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "表記ゆれの名寄せ・重複排除が必要なら検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "文字列の距離や類似度を複数のアルゴリズムで評価でき、完全一致に頼らずデータの照合・クレンジング・重複排除ができる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "スペルミス・文字の入れ替え・欠落・省略形などで異なる文字列を、アルゴリズムで検出する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/relational-databases/fuzzy-string-match/overview", "locator": "冒頭", "retrievedAt": "2026-12-03T21:18:00Z" }]
+            },
+            {
+              "text": "関数は 4 種類: EDIT_DISTANCE / EDIT_DISTANCE_SIMILARITY / JARO_WINKLER_DISTANCE / JARO_WINKLER_SIMILARITY",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/relational-databases/fuzzy-string-match/overview", "locator": "あいまい関数", "retrievedAt": "2026-12-03T21:18:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "使い始め方", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "T-SQL のクエリで関数を呼び出し、WHERE 句でしきい値を指定して絞り込む（例: EDIT_DISTANCE(a, b) <= 2）",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/relational-databases/fuzzy-string-match/overview", "locator": "B. 編集距離のしきい値内で単語ペアを見つける", "retrievedAt": "2026-12-03T21:18:00Z" }]
+            },
+            {
+              "text": "Managed Instance は SQL Server 2025 または Always-up-to-date 更新ポリシーで利用できる",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/relational-databases/fuzzy-string-match/overview", "locator": "Note", "retrievedAt": "2026-12-03T21:18:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "Windows コレーションとバイナリ コレーション（BIN / BIN2）に対応。非バイナリの SQL_* コレーションは非対応",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/relational-databases/fuzzy-string-match/overview", "locator": "Note（コレーション）", "retrievedAt": "2026-12-03T21:18:00Z" }]
+            },
+            {
+              "text": "引数に varchar(max) / nvarchar(max) は使えない（EDIT_DISTANCE）",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/t-sql/functions/edit-distance-transact-sql", "locator": "Arguments", "retrievedAt": "2026-12-03T21:19:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "関数の違い", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "EDIT_DISTANCE は変換に必要な操作数、*_SIMILARITY は 0（不一致）〜100（完全一致）の値を返す",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/relational-databases/fuzzy-string-match/overview", "locator": "あいまい関数", "retrievedAt": "2026-12-03T21:18:00Z" }]
+            },
+            {
+              "text": "JARO_WINKLER は、先頭から一致する文字列を優先して距離を計算する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/relational-databases/fuzzy-string-match/overview", "locator": "あいまい関数", "retrievedAt": "2026-12-03T21:18:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "データの照合、クレンジング、重複排除、あいまい検索",
+              "origin": "mrc", "assertion": "fact", "verification": "source-only"
+            },
+            { "text": "しきい値は実データで試して調整する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-sql-database", "term": "Azure SQL Database", "type": "product", "oneLine": { "text": "Azure 上で提供される、SQL Server ベースのマネージド データベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/relational-databases/fuzzy-string-match/overview", "locator": "対象", "retrievedAt": "2026-12-03T21:18:00Z" }] } },
+        { "termKey": "azure-sql-mi", "term": "Azure SQL Managed Instance", "type": "product", "oneLine": { "text": "SQL Server との高い互換性を持つ、Azure のマネージド インスタンス サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/relational-databases/fuzzy-string-match/overview", "locator": "対象", "retrievedAt": "2026-12-03T21:18:00Z" }] } },
+        { "termKey": "fuzzy-string-match", "term": "あいまい文字列一致", "type": "feature", "oneLine": { "text": "2 つの文字列が類似しているかを確認し、その差を計算する機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/relational-databases/fuzzy-string-match/overview", "locator": "冒頭", "retrievedAt": "2026-12-03T21:18:00Z" }] } },
+        { "termKey": "edit-distance", "term": "編集距離", "type": "term", "oneLine": { "text": "一方の文字列を他方に変換するために必要な挿入・削除・置換・転置の最小回数。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/t-sql/functions/edit-distance-transact-sql", "locator": "冒頭", "retrievedAt": "2026-12-03T21:19:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-03T21:19:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "Azure SQL Database / Managed Instance は全リージョンで提供される基盤サービス。機能固有のリージョン制限は確認できない",
+        "evidence": [
+          { "url": "https://learn.microsoft.com/en-us/azure/reliability/availability-service-by-category", "locator": "Foundational services", "retrievedAt": "2026-12-03T21:19:00Z" }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578998",
+        "learn": [
+          { "title": "あいまい文字列一致とは", "url": "https://learn.microsoft.com/ja-jp/sql/relational-databases/fuzzy-string-match/overview", "locale": "ja-jp" },
+          { "title": "EDIT_DISTANCE (Transact-SQL)", "url": "https://learn.microsoft.com/ja-jp/sql/t-sql/functions/edit-distance-transact-sql", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "Managed Instance で使うための条件は？",
+            "a": "SQL Server 2025 または Always-up-to-date 更新ポリシーを使う Managed Instance で利用できます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/relational-databases/fuzzy-string-match/overview", "locator": "Note", "retrievedAt": "2026-12-03T21:18:00Z" }]
+          },
+          {
+            "q": "どの照合順序で使えますか？",
+            "a": "Windows コレーションとバイナリ コレーションに対応します。非バイナリの SQL_* は非対応で、COLLATE 句で Windows コレーションを指定できます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/relational-databases/fuzzy-string-match/overview", "locator": "Note（コレーション）", "retrievedAt": "2026-12-03T21:18:00Z" }]
+          },
+          {
+            "q": "SQL Server 2025 のオンプレミス版でも GA ですか？",
+            "a": "SQL Server 2025 CU11 から一般提供です。それ以前のビルドではプレビュー扱いで、PREVIEW_FEATURES を ON にする必要があります。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/relational-databases/fuzzy-string-match/overview", "locator": "Note", "retrievedAt": "2026-12-03T21:18:00Z" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
