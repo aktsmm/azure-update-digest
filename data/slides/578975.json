@@ -1,0 +1,107 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578975"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-03T21:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "578975",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Functions Flex Consumption がコンテナーで OS 依存関係に対応",
+        "subtitleJa": "ネイティブ実行ファイルやシステム ライブラリを同梱可能（パブリック プレビュー）",
+        "en": "Public Preview: OS-level dependency support via containers for Azure Functions Flex Consumption"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure Functions"],
+        "categories": ["compute", "containers", "iot"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "ネイティブ ライブラリや OS パッケージが必要な **Flex Consumption の利用者**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "OS レベルの依存関係を含むイメージで Flex Consumption を使える", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "評価向け。プレビュー機能は変更される場合がある", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/flex-consumption-os-level-dependencies", "locator": "冒頭の Important", "retrievedAt": "2026-12-03T21:00:00Z" }] }
+      },
+      "pricing": {
+        "kind": "paid",
+        "text": "標準の Flex Consumption の課金が適用される",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/flex-consumption-os-level-dependencies", "locator": "コンテナホスティングの選択肢を比較する", "retrievedAt": "2026-12-03T21:00:00Z" }]
+      },
+      "beforeAfter": {
+        "before": { "text": "Microsoft 管理のワーカー環境は、ネイティブ実行ファイルやシステム ライブラリで拡張できなかった", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "after": { "text": "関数コード、言語ワーカー、依存関係、OS ソフトウェアを含む Linux ワーカー イメージをビルドして使える", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "対応言語: .NET 分離、Python、Go、Node.js（他言語は今後数週間で追加予定）", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "イメージにアプリ、言語ワーカー 1 つ、依存関係、OS パッケージを含める", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/flex-consumption-os-level-dependencies", "locator": "コンテナホスティングの選択肢を比較する", "retrievedAt": "2026-12-03T21:00:00Z" }] },
+            { "text": "Functions ホスト、トリガー統合、ルーティング、スケーリングは Azure が提供", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/flex-consumption-os-level-dependencies", "locator": "冒頭", "retrievedAt": "2026-12-03T21:00:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Linux amd64 イメージのみ対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/flex-consumption-os-level-dependencies", "locator": "Prerequisites", "retrievedAt": "2026-12-03T21:00:00Z" }] },
+            { "text": "言語ワーカーの独自開発版やカスタム ハンドラーへの置き換えは非対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/flex-consumption-os-level-dependencies", "locator": "アーキテクチャと責任の境界", "retrievedAt": "2026-12-03T21:00:00Z" }] },
+            { "text": "ローカルでイメージを実行・テストする開発者体験は未提供", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/flex-consumption-os-level-dependencies", "locator": "ローカルでの開発とテスト", "retrievedAt": "2026-12-03T21:00:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "完全な Function App イメージは不要。ワーカー専用イメージで Flex の課金とスケーリングを維持", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/flex-consumption-os-level-dependencies", "locator": "コンテナホスティングの選択肢を比較する", "retrievedAt": "2026-12-03T21:00:00Z" }] },
+            { "text": "タグまたはダイジェストで参照可能。確定的なデプロイとロールバックにはダイジェストを推奨", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/flex-consumption-os-level-dependencies", "locator": "イメージをビルドする", "retrievedAt": "2026-12-03T21:00:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "flex-consumption", "term": "Flex Consumption", "type": "product", "oneLine": { "text": "Azure Functions のサーバーレス ホスティング プラン。Azure がスケーリングを管理する。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/flex-consumption-os-level-dependencies", "locator": "コンテナホスティングの選択肢を比較する", "retrievedAt": "2026-12-03T21:00:00Z" }] } },
+        { "termKey": "worker-image", "term": "ワーカー イメージ", "type": "term", "oneLine": { "text": "アプリ、言語ワーカー、依存関係、OS パッケージを含む Linux コンテナー イメージ。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/flex-consumption-os-level-dependencies", "locator": "Overview", "retrievedAt": "2026-12-03T21:00:00Z" }] } },
+        { "termKey": "image-digest", "term": "イメージ ダイジェスト", "type": "term", "oneLine": { "text": "イメージを一意に参照する識別子。確定的なデプロイとロールバックに推奨される。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/flex-consumption-os-level-dependencies", "locator": "イメージをビルドする", "retrievedAt": "2026-12-03T21:00:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために全顧客へ提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-03T21:00:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578975",
+        "learn": [{ "title": "Azure Functions Flex Consumption でコンテナーを使用して OS レベルの依存関係を利用する", "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/flex-consumption-os-level-dependencies", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "どの言語で使えますか？",
+            "a": "プレビューでは .NET 分離、Python、Go、Node.js に対応します。他の言語ワーカーはプレビュー中は非対応です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/flex-consumption-os-level-dependencies" }]
+          },
+          {
+            "q": "費用はどうなりますか？",
+            "a": "標準の Flex Consumption の課金が適用されます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/flex-consumption-os-level-dependencies" }]
+          },
+          {
+            "q": "本番で使えますか？",
+            "a": "プレビュー機能は変更される場合があり、一般に SLA が保証されず、本番ワークロード向けではありません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/flex-consumption-os-level-dependencies" }, { "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
