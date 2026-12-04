@@ -1,0 +1,129 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578839"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-03T20:50:00Z"
+  },
+  "slides": [
+    {
+      "key": "578839",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "App Service のジオ冗長性がパブリック プレビューに",
+        "subtitleJa": "リージョンごとのレプリカを App Service が管理し、フェイルオーバーや分散に対応",
+        "en": "Public Preview: Geo-redundancy on Azure App Service"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["App Service"],
+        "categories": ["compute", "web-mobile"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "複数リージョンで Web アプリを運用したい **App Service の利用者**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "リージョンごとの個別デプロイを管理せず、リージョン障害に備えられる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/overview-geo-redundancy", "locator": "冒頭", "retrievedAt": "2026-12-03T20:49:00Z" }] },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "プレビューの制限を確認し、非運用の Web アプリで評価", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/overview-geo-redundancy", "locator": "ジオ冗長性を使用する場合", "retrievedAt": "2026-12-03T20:49:00Z" }] }
+      },
+      "pricing": {
+        "kind": "paid",
+        "text": "プライマリ、リージョナル サイロの各インスタンスと、ジオ冗長を有効にした各 Web アプリごとに追加の月額料金が発生",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/overview-geo-redundancy", "locator": "コスト", "retrievedAt": "2026-12-03T20:49:00Z" }]
+      },
+      "beforeAfter": {
+        "before": {
+          "text": "リージョンごとに別々の App Service 展開をプロビジョニングし、各デプロイを自分で同期していた",
+          "origin": "learn", "assertion": "fact", "verification": "verified",
+          "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/overview-geo-redundancy", "locator": "冒頭", "retrievedAt": "2026-12-03T20:49:00Z" }]
+        },
+        "after": {
+          "text": "プライマリ アプリを管理すれば、App Service がレプリカの維持と対応コンテンツ・構成の同期、グローバル エンドポイントを提供する",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Passive モード: リージョン フェイルオーバー。Active モード: 正常なリージョンへトラフィックを分散", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "対応する公開コンテンツと構成を同期。既定は自動、特定リビジョンへの固定も可能", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/overview-geo-redundancy", "locator": "アプリケーションバージョンとトラフィックルーティング", "retrievedAt": "2026-12-03T20:49:00Z" }] },
+            { "text": "単一のエンドポイントは App Service 管理の Traffic Manager プロファイルで提供", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/overview-geo-redundancy", "locator": "トラフィックルーティングと地域フェイルオーバー", "retrievedAt": "2026-12-03T20:49:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Windows のみ、Pv3/PMv3/Pv4/PMv4 のみ。ASE、Functions、Logic Apps は対象外", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/overview-geo-redundancy", "locator": "プレビュー範囲と現在の制限", "retrievedAt": "2026-12-03T20:49:00Z" }] },
+            { "text": "対象リージョンは東アジア、米国西中央部、北ヨーロッパ、米国西部 2。App Service 認証は利用不可", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/overview-geo-redundancy", "locator": "プレビュー範囲と現在の制限", "retrievedAt": "2026-12-03T20:49:00Z" }] },
+            { "text": "データベース等のバックエンドのデータはレプリケートされない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/overview-geo-redundancy", "locator": "Important", "retrievedAt": "2026-12-03T20:49:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "選択した全リージョンで依存関係をテストできる非運用の Web アプリから評価する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/overview-geo-redundancy", "locator": "ジオ冗長性を使用する場合", "retrievedAt": "2026-12-03T20:49:00Z" }] },
+            { "text": "ゾーン冗長性やバックアップとは役割が異なり、置き換えにはならない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/overview-geo-redundancy", "locator": "ジオ冗長性を使用する場合", "retrievedAt": "2026-12-03T20:49:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "geo-redundancy", "term": "ジオ冗長性", "type": "feature", "oneLine": { "text": "リージョン停止時も Web アプリを使えるよう、リージョナル サイロ（レプリカ）を維持する機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/overview-geo-redundancy", "locator": "冒頭", "retrievedAt": "2026-12-03T20:49:00Z" }] } },
+        { "termKey": "regional-silo", "term": "リージョナル サイロ", "type": "term", "oneLine": { "text": "別のリージョンにある、アプリのプラットフォーム管理コピーと対応する App Service プラン。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/overview-geo-redundancy", "locator": "地理的冗長性の仕組み", "retrievedAt": "2026-12-03T20:49:00Z" }] } },
+        { "termKey": "site-revision", "term": "サイト リビジョン", "type": "term", "oneLine": { "text": "対応する公開コンテンツと構成のスナップショット。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/overview-geo-redundancy", "locator": "地理的冗長性の仕組み", "retrievedAt": "2026-12-03T20:49:00Z" }] } },
+        { "termKey": "traffic-manager", "term": "Traffic Manager", "type": "product", "oneLine": { "text": "DNS でクライアントをリージョンのエンドポイントへ誘導するサービス（HTTP プロキシではない）。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/overview-geo-redundancy", "locator": "トラフィックルーティングと地域フェイルオーバー", "retrievedAt": "2026-12-03T20:49:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-03T20:49:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-none",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "プレビューの対象リージョンは東アジア、米国西中央部、北ヨーロッパ、米国西部 2",
+        "evidence": [
+          { "url": "https://learn.microsoft.com/ja-jp/azure/app-service/overview-geo-redundancy", "locator": "プレビュー範囲と現在の制限（Regions）", "retrievedAt": "2026-12-03T20:49:00Z" }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578839",
+        "learn": [{ "title": "Azure App Service (preview)におけるgeo-redundancyの概要", "url": "https://learn.microsoft.com/ja-jp/azure/app-service/overview-geo-redundancy", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "日本リージョンで使えますか？",
+            "a": "プレビューの対象リージョンは東アジア、米国西中央部、北ヨーロッパ、米国西部 2 で、日本リージョンは含まれていません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/overview-geo-redundancy" }]
+          },
+          {
+            "q": "費用はかかりますか？",
+            "a": "プライマリとリージョナル サイロの各インスタンス、ジオ冗長を有効にした各 Web アプリごとに追加の月額料金が発生します。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/overview-geo-redundancy" }]
+          },
+          {
+            "q": "データベースも複製されますか？",
+            "a": "されません。App Service のインフラとアプリのプロパティを複製するもので、SQL Database などのデータは対象外です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/overview-geo-redundancy" }]
+          },
+          {
+            "q": "自分のアプリは対象ですか？",
+            "a": "Windows の Web Apps で、SKU は Pv3/PMv3/Pv4/PMv4 のみです。ASE、Functions、Logic Apps は対象外です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/app-service/overview-geo-redundancy" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
