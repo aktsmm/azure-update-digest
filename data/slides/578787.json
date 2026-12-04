@@ -1,0 +1,98 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578787"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-03T20:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "578787",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "VNet フロー ログに networkInterfaceIP フィールドを追加",
+        "subtitleJa": "フローを取得した NIC の IP アドレスを記録し、リソースの特定や経路追跡を容易に（パブリック プレビュー）",
+        "en": "Public Preview: Network Watcher VNet Flow Logs enriched with networkInterfaceIP field"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Network Watcher"],
+        "categories": ["networking", "ops-governance"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "**Network Watcher の VNet フロー ログ**で通信を監視・分析している方", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "フロー ログのレコードから、取得した NIC の IP アドレスを把握できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "ログを分析・取り込む仕組みがあれば、新フィールドの扱いを検証", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "pricing": {
+        "kind": "paid",
+        "text": "VNet フロー ログは、収集されたログ量（GB）ごとに課金（1 サブスクリプションあたり月 5 GB まで無料）。ストレージは別課金",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/vnet-flow-logs-overview", "locator": "Pricing", "retrievedAt": "2026-12-03T20:00:00Z" }]
+      },
+      "beforeAfter": {
+        "after": { "text": "フローを取得した NIC の IP アドレスをレコードに記録。IPv4 やデュアル スタックの NIC でも、リソースの特定と次ホップの把握がしやすくなる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "フローをキャプチャした NIC 上の 1 つ以上の IP アドレスを記録するフィールド", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/vnet-flow-logs-overview", "locator": "フローログにおけるnetworkInterfaceIP", "retrievedAt": "2026-12-03T20:00:00Z" }] },
+            { "text": "用途: リソース属性の割り当て、キャプチャ ポイント識別、次ホップのトレース", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/vnet-flow-logs-overview", "locator": "フローログにおけるnetworkInterfaceIP", "retrievedAt": "2026-12-03T20:00:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "レコード レベルの IP アドレス文字列の配列。値は常に配列で、空の場合もある", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/vnet-flow-logs-overview", "locator": "フィールドスキーマと例", "retrievedAt": "2026-12-03T20:00:00Z" }] },
+            { "text": "下流の処理が IPv4 と IPv6 の両方のアドレス文字列に対応しているか確認する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/vnet-flow-logs-overview", "locator": "フローログにおけるnetworkInterfaceIP", "retrievedAt": "2026-12-03T20:00:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "既存の取り込みスキーマや分析クエリが配列フィールドの追加に対応できるか、検証環境で確認する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "network-watcher", "term": "Network Watcher", "type": "product", "oneLine": { "text": "仮想ネットワークを監視・診断するための Azure のサービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/vnet-flow-logs-overview", "locator": "冒頭", "retrievedAt": "2026-12-03T20:00:00Z" }] } },
+        { "termKey": "vnet-flow-logs", "term": "VNet フロー ログ", "type": "feature", "oneLine": { "text": "仮想ネットワークを通過する IP トラフィックの情報を記録する機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/vnet-flow-logs-overview", "locator": "冒頭", "retrievedAt": "2026-12-03T20:00:00Z" }] } },
+        { "termKey": "networkinterfaceip", "term": "networkInterfaceIP", "type": "term", "oneLine": { "text": "フローがキャプチャされた NIC 上の IP アドレスを記録するフィールド。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/vnet-flow-logs-overview", "locator": "フローログにおけるnetworkInterfaceIP", "retrievedAt": "2026-12-03T20:00:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-03T20:00:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "VNet フロー ログの機能ページのリージョン一覧に東日本・西日本が含まれる",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/vnet-flow-logs-overview", "locator": "サポートされているリージョン", "retrievedAt": "2026-12-03T20:00:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578787",
+        "learn": [{ "title": "仮想ネットワーク フロー ログの概要", "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/vnet-flow-logs-overview", "locale": "ja-jp" }]
+      },
+      "render": { "continuationRequired": false },
+      "speakerNotes": {
+        "qa": [
+          { "q": "日本リージョンで VNet フロー ログは使えますか？", "a": "機能ページのリージョン一覧で、東日本・西日本とも VNet フロー ログが対象です。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/vnet-flow-logs-overview" }] },
+          { "q": "費用はかかりますか？", "a": "収集されたログ量（GB）ごとに課金され、1 サブスクリプションあたり月 5 GB までは無料です。ストレージは別課金です。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/vnet-flow-logs-overview" }] },
+          { "q": "フィールドの値はどんな形式ですか？", "a": "IP アドレス文字列の配列で、デュアル スタックなら IPv4 と IPv6 の両方を含み、特定できない場合は空になります。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/network-watcher/vnet-flow-logs-overview" }] }
+        ]
+      }
+    }
+  ]
+}
