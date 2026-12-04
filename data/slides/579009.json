@@ -1,0 +1,154 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579009"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-03T21:30:00Z"
+  },
+  "slides": [
+    {
+      "key": "579009",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "VS Code の MSSQL 拡張機能で Azure SQL Database コンテナーを作成",
+        "subtitleJa": "クラウドに近いローカル データベースをワンクリックで構築（パブリック プレビュー）",
+        "en": "Public Preview: MSSQL extension for Visual Studio Code- Azure SQL Database container provisioning"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure SQL Database"],
+        "categories": ["databases", "ops-governance"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "**Azure SQL Database 向けアプリを VS Code で開発・テストする方**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "コンテナー コマンドなしで、ローカルに Azure SQL Database エンジンを用意できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "ローカル開発・テストで試したい場合に検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "pricing": {
+        "kind": "free",
+        "text": "ローカルでの開発とテストは無料（Azure サブスクリプションやクレジット カードは不要）",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-container", "locator": "冒頭 / 開発データベースを選択する", "retrievedAt": "2026-12-03T21:30:00Z" }]
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "Docker・WSL・Podman などのランタイムを自動検出し、シンプルな構成とワンクリックでローカル環境を作成・管理できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope",
+          "heading": "プレビューの範囲",
+          "availability": "present",
+          "priority": "core",
+          "items": [
+            {
+              "text": "Azure SQL Database エンジンを実行し、T-SQL と TDS プロトコルに対応",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-container", "locator": "Azure SQL Database コンテナーとは", "retrievedAt": "2026-12-03T21:30:00Z" }]
+            },
+            {
+              "text": "x64 と ARM の両デバイスに対応。ネイティブ ベクター、ベクター検索、JSON を利用可能",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-container", "locator": "注 / Azure SQL Database コンテナーとは", "retrievedAt": "2026-12-03T21:30:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "constraints",
+          "heading": "制約・注意",
+          "availability": "present",
+          "priority": "core",
+          "items": [
+            {
+              "text": "開発・テスト・CI・デモ向け。運用環境では Azure 上の Azure SQL Database を使う",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-container", "locator": "開発データベースを選択する", "retrievedAt": "2026-12-03T21:30:00Z" }]
+            },
+            {
+              "text": "マネージド バックアップ・高可用性・エラスティック プールなどのクラウド機能は含まれない",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-container", "locator": "Azure SQL Database コンテナーとは", "retrievedAt": "2026-12-03T21:30:00Z" }]
+            }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate",
+          "heading": "評価ポイント",
+          "availability": "present",
+          "priority": "detail",
+          "items": [
+            {
+              "text": "最低 4GB メモリ・2 CPU コア・10GB の空きディスクと、Linux コンテナーを実行できるランタイムが必要",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-container", "locator": "Prerequisites", "retrievedAt": "2026-12-03T21:30:00Z" }]
+            },
+            { "text": "まず検証環境で、既知の制限とクラウド版との差を確認する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "termKey": "azure-sql-database", "term": "Azure SQL Database", "type": "product",
+          "oneLine": { "text": "Azure 上で提供される、マネージドなリレーショナル データベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-container", "locator": "開発データベースを選択する", "retrievedAt": "2026-12-03T21:30:00Z" }] }
+        },
+        {
+          "termKey": "mssql-extension", "term": "MSSQL 拡張機能", "type": "feature",
+          "oneLine": { "text": "VS Code からデータベースへの接続やローカル コンテナーの作成・管理ができる拡張機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-container", "locator": "冒頭", "retrievedAt": "2026-12-03T21:30:00Z" }] }
+        },
+        {
+          "termKey": "container", "term": "コンテナー", "type": "term",
+          "oneLine": { "text": "データベース エンジンをパッケージ化し、コンテナー ランタイム上で実行する仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-container", "locator": "Azure SQL Database コンテナーとは", "retrievedAt": "2026-12-03T21:30:00Z" }] }
+        },
+        {
+          "termKey": "tds", "term": "TDS", "type": "term",
+          "oneLine": { "text": "SQL ドライバーが使う表形式データ ストリーム プロトコル。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-container", "locator": "Azure SQL Database コンテナーとは", "retrievedAt": "2026-12-03T21:30:00Z" }] }
+        },
+        {
+          "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label",
+          "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-03T21:30:00Z" }] }
+        }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579009",
+        "learn": [
+          { "title": "Azure SQL Database コンテナと SQL Server コンテナを使用してローカルに構築する", "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-container", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "本番環境でも使えますか？",
+            "a": "いいえ。開発・テスト・CI・デモ向けで、運用環境では Azure 上の Azure SQL Database を使います。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-container" }]
+          },
+          {
+            "q": "費用や Azure サブスクリプションは必要ですか？",
+            "a": "ローカルでの開発とテストは無料で、Azure サブスクリプションやクレジット カードは不要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-container" }]
+          },
+          {
+            "q": "どのような前提条件がありますか？",
+            "a": "VS Code と MSSQL 拡張機能、Linux コンテナーを実行できるランタイム、4GB メモリ・2 CPU コア・10GB の空きディスクが必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-container" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
