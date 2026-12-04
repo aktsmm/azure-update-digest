@@ -1,0 +1,117 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579004"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-03T21:22:41Z"
+  },
+  "slides": [
+    {
+      "key": "579004",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "VS Code の MSSQL 拡張機能にパフォーマンス ダッシュボード",
+        "subtitleJa": "Query Store のデータでクエリの傾向と実行プランを調査（パブリック プレビュー）",
+        "en": "Public Preview: MSSQL extension for Visual Studio Code performance dashboard"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure SQL Database"],
+        "categories": ["databases", "ops-governance"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "VS Code の MSSQL 拡張機能で **SQL のクエリ性能を調査する開発者・DBA**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "エディターを離れずに高負荷クエリや実行プランを調査できる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-query-performance-dashboard", "locator": "冒頭", "retrievedAt": "2026-12-03T21:22:41Z" }] },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "プレビュー段階。対象データベースで Query Store を有効にして試せる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-query-performance-dashboard", "locator": "Prerequisites", "retrievedAt": "2026-12-03T21:22:41Z" }] }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "Query Store のデータをもとに、概要から個別クエリ・実行プランまで VS Code 内で調査し、GitHub Copilot でクエリ最適化にもつなげられる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "できること", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "概要: CPU・メモリ・実行時間・実行回数・読み取り数でクエリをランク付け", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-query-performance-dashboard", "locator": "クエリ概要を確認する", "retrievedAt": "2026-12-03T21:22:41Z" }] },
+            { "text": "クエリ詳細: 実行履歴・待機・比較・プランの 4 タブで推移を確認", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-query-performance-dashboard", "locator": "クエリを調査する", "retrievedAt": "2026-12-03T21:22:41Z" }] },
+            { "text": "2 つのプランを並べて比較し、変更の影響を確認", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-query-performance-dashboard", "locator": "クエリプランのレビューと比較", "retrievedAt": "2026-12-03T21:22:41Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "前提・制約", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "対象データベースで Query Store を有効にし、データの読み取り権限が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-query-performance-dashboard", "locator": "Prerequisites", "retrievedAt": "2026-12-03T21:22:41Z" }] },
+            { "text": "見られる履歴は Query Store が取得・保持したデータの範囲に依存", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-query-performance-dashboard", "locator": "冒頭", "retrievedAt": "2026-12-03T21:22:41Z" }] },
+            { "text": "待機統計は、対応するデータベースで収集を有効にした場合のみ利用可能", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-query-performance-dashboard", "locator": "待機", "retrievedAt": "2026-12-03T21:22:41Z" }] }
+          ]
+        },
+        {
+          "id": "copilot", "heading": "Copilot との連携", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "「チャット」から GitHub Copilot Chat をエージェント モードで開き、選択クエリの調査を継続できる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-query-performance-dashboard", "locator": "チャットで調査を続ける", "retrievedAt": "2026-12-03T21:22:41Z" }] },
+            { "text": "Query Store の診断読み取りでは、データベースは変更されない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-query-performance-dashboard", "locator": "チャットで調査を続ける", "retrievedAt": "2026-12-03T21:22:41Z" }] }
+          ]
+        },
+        {
+          "id": "compare", "heading": "期間の比較", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "直近の期間を、同じ長さの前期間・7 日前・30 日前のベースラインと CPU やメモリ付与で比較", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-query-performance-dashboard", "locator": "最近のパフォーマンスとベースラインのパフォーマンスを比較する", "retrievedAt": "2026-12-03T21:22:41Z" }] }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "プレビューのため、まず開発・検証用データベースで Query Store を有効にして使い勝手を確認する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "mssql-extension", "term": "MSSQL 拡張機能", "type": "product", "oneLine": { "text": "VS Code から SQL データベースへの接続、T-SQL の実行、実行プランの表示などを行える拡張機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-extension-visual-studio-code", "locator": "冒頭", "retrievedAt": "2026-12-03T21:22:41Z" }] } },
+        { "termKey": "query-store", "term": "クエリ ストア", "type": "feature", "oneLine": { "text": "データベースのクエリ テキスト、実行プラン、実行時の統計情報を記録する機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-query-performance-dashboard", "locator": "冒頭", "retrievedAt": "2026-12-03T21:22:41Z" }] } },
+        { "termKey": "execution-plan", "term": "実行プラン", "type": "term", "oneLine": { "text": "クエリがどのように実行されるかを示す情報。プランの比較で違いを調べられる。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-query-performance-dashboard", "locator": "クエリプランのレビューと比較", "retrievedAt": "2026-12-03T21:22:41Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために全 Azure 顧客へ提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-03T21:22:41Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579004",
+        "learn": [
+          { "title": "クエリパフォーマンスダッシュボード(プレビュー)", "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-query-performance-dashboard", "locale": "ja-jp" },
+          { "title": "Visual Studio Code のための MSSQL 拡張機能", "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-extension-visual-studio-code", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "利用するための前提条件は何ですか？",
+            "a": "Query Store に対応したデータベースに接続し、Query Store を有効にして、そのデータの読み取り権限のあるアカウントを使います。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-query-performance-dashboard", "locator": "Prerequisites", "retrievedAt": "2026-12-03T21:22:41Z" }]
+          },
+          {
+            "q": "どのくらい過去のデータまで見られますか？",
+            "a": "期間は 1 時間〜30 日またはカスタム範囲を選べます。ただし履歴は Query Store が保持するデータに依存します。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-query-performance-dashboard", "locator": "クエリ概要を確認する", "retrievedAt": "2026-12-03T21:22:41Z" }]
+          },
+          {
+            "q": "Copilot の調査でデータベースが変更されますか？",
+            "a": "Query Store の診断読み取りでは確認を求めたりデータベースを変更したりしません。プランの強制・解除は別作業です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-query-performance-dashboard", "locator": "チャットで調査を続ける", "retrievedAt": "2026-12-03T21:22:41Z" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
