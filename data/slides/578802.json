@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578802"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-03T20:20:00Z"
+  },
+  "slides": [
+    {
+      "key": "578802",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Azure Functions が Python 3.15 をサポート（パブリック プレビュー）",
+        "subtitleJa": "既存の v1 / v2 プログラミング モデルで、アプリや依存関係を評価できます",
+        "en": "Public Preview: Azure Functions support for Python 3.15"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure Functions"],
+        "categories": ["compute", "containers", "iot"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "Azure Functions で **Python** を使っている／検討している開発者", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "Python 3.15 のアプリ・依存関係・ネイティブ拡張を事前に評価できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "Python 3.15 への移行を検討するなら、検証環境で評価", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "既存の v1 / v2 プログラミング モデルのまま Python 3.15 を評価できる。新しい Rust ベースのトランスポートで grpcio / protobuf との依存関係の重複を抑える",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "予定範囲: Linux x64（Flex Consumption / Elastic Premium / Dedicated）", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "Python 3.15 は Learn の対応言語表で「Preview」", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/supported-languages", "locator": "Python の表", "retrievedAt": "2026-12-03T20:20:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "新トランスポートのポイント", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Rust ベースでホスト メッセージ処理と CPython 組み込みを担当。Python の grpcio / protobuf に依存しない", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "アプリは引き続き両パッケージを利用可能。コードは Python のまま書く", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "依存関係・ネイティブ拡張・デプロイ ワークフローが 3.15 で動くか検証環境で確認", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "Linux 従量課金プランの最後の対応 Python は 3.12。3.15 は Flex 従量課金への移行が前提", "origin": "learn", "assertion": "inference", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/supported-languages", "locator": "Python の注", "retrievedAt": "2026-12-03T20:20:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-functions", "term": "Azure Functions", "type": "product", "oneLine": { "text": "インフラの管理なしでイベント ドリブンのコードを実行できるサーバーレス コンピューティング サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-reference-python", "locator": "冒頭", "retrievedAt": "2026-12-03T20:20:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "まだサポート対象外で、今後 GA になると想定される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/supported-languages", "locator": "冒頭", "retrievedAt": "2026-12-03T20:20:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "完全にサポートされ、運用環境用に承認されている段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/supported-languages", "locator": "冒頭", "retrievedAt": "2026-12-03T20:20:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578802",
+        "learn": [
+          { "title": "Azure Functionsでサポートされている言語", "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/supported-languages", "locale": "ja-jp" },
+          { "title": "Python アプリ Azure Functions 開発者向けリファレンス ガイド", "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-reference-python", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          { "q": "Python 3.15 の現在のサポート状況は？", "a": "Learn の対応言語表では Preview で、サポート終了予定は 2030 年 4 月です。プレビューは今後 GA になると想定される段階です。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/supported-languages" }] },
+          { "q": "Linux 従量課金プランでも使えますか？", "a": "Python 3.12 が Linux 従量課金プランで対応する最後のバージョンで、新しい Python は追加されません。Flex 従量課金への移行が必要です。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/supported-languages" }] }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
