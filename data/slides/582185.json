@@ -1,0 +1,86 @@
+{
+  "$schema": "../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["582185"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-04T15:30:00Z"
+  },
+  "slides": [
+    {
+      "key": "582185",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "PostgreSQL の PITR バックアップを削除不可にする不変性",
+        "subtitleJa": "保持期間中はバックアップを削除・変更できない（パブリック プレビュー）",
+        "en": "Public Preview: PITR Immutability"
+      },
+      "meta": {
+        "publishedJst": "2026-12-01",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure Database for PostgreSQL"],
+        "categories": ["databases", "ops-governance"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "**Azure Database for PostgreSQL フレキシブル サーバー**のバックアップ保護を強化したい方", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "保持期間中、PITR バックアップの削除・変更を防げる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "保護強化が必要なら検証。有効化後は無効化不可", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/backup-restore/concepts-backup-restore", "locator": "バックアップ不変性 (プレビュー)", "retrievedAt": "2026-12-04T15:30:00Z" }] }
+      },
+      "beforeAfter": {
+        "after": { "text": "構成した保持期間中、ポイントインタイム リカバリー（PITR）のバックアップが削除・変更されないよう保護される", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "サーバーを削除しても、保持期間が切れるまでバックアップは削除できない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/backup-restore/concepts-backup-restore", "locator": "バックアップ不変性 (プレビュー)", "retrievedAt": "2026-12-04T15:30:00Z" }] },
+            { "text": "バックアップはサーバーのライフサイクルとは無関係に保持される", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/backup-restore/concepts-backup-restore", "locator": "バックアップ不変性 (プレビュー)", "retrievedAt": "2026-12-04T15:30:00Z" }] },
+            { "text": "サーバー作成時にバックアップの不変性を有効にできる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/backup-restore/concepts-backup-restore", "locator": "バックアップ不変性 (プレビュー)", "retrievedAt": "2026-12-04T15:30:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "有効化後は無効にできない。保持期間は短縮不可、最大 3 倍まで延長可", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/backup-restore/concepts-backup-restore", "locator": "バックアップ不変性 (プレビュー)", "retrievedAt": "2026-12-04T15:30:00Z" }] },
+            { "text": "現在、エラスティック クラスターは不変性に未対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/backup-restore/concepts-backup-restore", "locator": "制限事項", "retrievedAt": "2026-12-04T15:30:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "取り消せない設定のため、保持期間と要件を決めてから検証環境で試す", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "pitr", "term": "PITR（ポイントインタイム リカバリー）", "type": "feature", "oneLine": { "text": "保持期間内の任意の時点にサーバーを復元できる機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/backup-restore/concepts-backup-restore", "locator": "冒頭", "retrievedAt": "2026-12-04T15:30:00Z" }] } },
+        { "termKey": "immutability", "term": "バックアップの不変性", "type": "feature", "oneLine": { "text": "誤った削除や悪意のある削除からバックアップを保護する機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/backup-restore/concepts-backup-restore", "locator": "バックアップ不変性 (プレビュー)", "retrievedAt": "2026-12-04T15:30:00Z" }] } },
+        { "termKey": "retention", "term": "保持期間", "type": "term", "oneLine": { "text": "バックアップを保持し、PITR で復元できる期間（7～35 日）。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/postgresql/backup-restore/concepts-backup-restore", "locator": "Backup frequency and retention", "retrievedAt": "2026-12-04T15:30:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-04T15:30:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=582185",
+        "learn": [{ "title": "Azure Database for PostgreSQL フレキシブル サーバーでのバックアップと復元", "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/backup-restore/concepts-backup-restore", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          { "q": "有効化したあとで無効にできますか？", "a": "できません。有効化後は無効にできず、保持期間の短縮もできません。最大 3 倍までの延長は可能です。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/backup-restore/concepts-backup-restore" }] },
+          { "q": "サーバーを削除したらバックアップはどうなりますか？", "a": "不変性が有効なら、サーバーを削除しても保持期間が切れるまでバックアップは削除できず、保持されます。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/backup-restore/concepts-backup-restore" }] },
+          { "q": "いつ有効にでき、対象外の構成はありますか？", "a": "サーバー作成時に有効にできます。現在、エラスティック クラスターは未対応です。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/backup-restore/concepts-backup-restore" }] }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
