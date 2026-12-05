@@ -1,0 +1,72 @@
+{
+  "args": {
+    "filter": "modified ge 2026-12-03T10:31:24Z and modified lt 2026-12-05T02:46:25Z",
+    "skip": 0
+  },
+  "fetchedAt": "2026-12-05T02:46:25.502Z",
+  "ok": true,
+  "response": {
+    "hasMore": false,
+    "items": [
+      {
+        "availabilities": [
+          {
+            "month": "November",
+            "ring": "Preview",
+            "year": 2026
+          }
+        ],
+        "baseId": "582683",
+        "created": "2026-12-03T17:00:34.3366848Z",
+        "description": "Managed collection of OpenTelemetry (OTel) data at scale is now available in public preview in Azure Monitor pipeline. OpenTelemetry gives teams a common standard for instrumentation, but collecting t...",
+        "id": "582683",
+        "modified": "2026-12-03T17:00:34.3366848Z",
+        "previewAvailabilityDate": "2026-11",
+        "productCategories": [
+          "DevOps",
+          "Management and governance"
+        ],
+        "products": [
+          "Azure Monitor"
+        ],
+        "status": "In preview",
+        "tags": [
+          "Management",
+          "Open Source",
+          "SDK and Tools",
+          "Feature"
+        ],
+        "title": "Public Preview: Managed At-Scale OpenTelemetry Data Collection using Azure Monitor pipeline"
+      },
+      {
+        "availabilities": [
+          {
+            "month": "December",
+            "ring": "General Availability",
+            "year": 2026
+          }
+        ],
+        "baseId": "582734",
+        "created": "2026-12-03T19:21:32.3282316Z",
+        "description": "Azure Application Gateway now\nlets you disable gateway-identifying information in the Server HTTP response\nheader and default error pages. This capability gives customers\ngreater control over the infr...",
+        "generalAvailabilityDate": "2026-12",
+        "id": "582734",
+        "modified": "2026-12-03T19:21:32.3282316Z",
+        "productCategories": [],
+        "products": [],
+        "status": "Launched",
+        "tags": [
+          "Features"
+        ],
+        "title": "Generally Available: Configure server information exposure in Azure Application Gateway"
+      }
+    ],
+    "limit": 50,
+    "offset": 0,
+    "returnedCount": 2,
+    "totalCount": 2
+  },
+  "scan": "sweep",
+  "schema": 1,
+  "tool": "get_recent_azure_updates"
+}
