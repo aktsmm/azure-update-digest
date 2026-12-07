@@ -1,0 +1,99 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578807"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-07T00:15:00Z"
+  },
+  "slides": [
+    {
+      "key": "578807",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Azure Functions が Node.js 26 をサポート（パブリック プレビュー）",
+        "subtitleJa": "Linux の Flex Consumption / Elastic Premium / Dedicated で新ランタイムを評価できます",
+        "en": "Public Preview: Azure Functions support for Node.js 26"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "modifiedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure Functions"],
+        "categories": ["compute", "containers", "iot"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "Azure Functions で **JavaScript / TypeScript** の関数アプリを Linux で動かしている方", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "新しい Node.js 26 ランタイムで関数アプリを評価できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "評価向け。GA 版の Node.js は 24 / 22 を利用できる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/supported-languages", "locator": "Node.js 関数アプリのサポート表", "retrievedAt": "2026-12-07T00:15:00Z" }] }
+      },
+      "beforeAfter": {
+        "after": { "text": "Azure Functions のプログラミング モデルのまま、Node.js 26 で JavaScript / TypeScript の関数アプリを評価できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの対象", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Linux の Flex Consumption / Elastic Premium / Dedicated (App Service) プランが対象", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "Node.js 26 のサポート レベルは「プレビュー（Linux のみ）」", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/supported-languages", "locator": "Node.js 関数アプリのサポート表", "retrievedAt": "2026-12-07T00:15:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Linux 従量課金（Consumption）プランは非対応", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "Windows は Node.js 24 または 22 を使用する（Windows ホスティング プランは今後対応予定）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/supported-languages", "locator": "Node.js 関数アプリのサポート表", "retrievedAt": "2026-12-07T00:15:00Z" }] }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "対象プランと Linux 構成か確認し、まず検証環境の関数アプリで動作を確認する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "まだサポート対象ではなく、今後 GA に達すると想定される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/supported-languages", "locator": "冒頭", "retrievedAt": "2026-12-07T00:15:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "完全にサポートされ、運用環境用に承認されている段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/supported-languages", "locator": "冒頭", "retrievedAt": "2026-12-07T00:15:00Z" }] } },
+        { "termKey": "typescript", "term": "TypeScript", "type": "term", "oneLine": { "text": "JavaScript にトランスパイルすることで Functions でサポートされる言語。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/supported-languages", "locator": "Node.js 関数アプリのサポート表", "retrievedAt": "2026-12-07T00:15:00Z" }] } },
+        { "termKey": "linux-consumption", "term": "Linux 従量課金プラン", "type": "term", "oneLine": { "text": "新機能や言語バージョンが追加されなくなり、2028 年 9 月 30 日に提供終了となるホスティング オプション。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/supported-languages", "locator": "言語サポートの詳細 / 重要", "retrievedAt": "2026-12-07T00:15:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578807",
+        "learn": [
+          { "title": "Azure Functionsでサポートされている言語", "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/supported-languages", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "Linux 従量課金プランでも使えますか？",
+            "a": "使えません。Linux Consumption は非対応で、Node.js 22 が同プランで最後にサポートされる Node.js バージョンです。",
+            "evidence": [{ "url": "https://azure.microsoft.com/updates?id=578807" }, { "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/supported-languages", "locator": "Node.js 注記" }]
+          },
+          {
+            "q": "Windows では Node.js 26 を使えますか？",
+            "a": "Node.js 26 のプレビューは Linux のみです。Windows では Node.js 24 または 22 を使用します。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/supported-languages", "locator": "Node.js 関数アプリのサポート表" }]
+          },
+          {
+            "q": "本番環境で使ってよいですか？",
+            "a": "プレビューはまだサポート対象ではなく評価向けです。GA の Node.js 24 / 22 は完全にサポートされています。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/supported-languages", "locator": "冒頭" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
