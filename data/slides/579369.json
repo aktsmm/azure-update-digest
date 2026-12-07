@@ -1,0 +1,98 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579369"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-07T00:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "579369",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Azure Files の NFS 共有が HDD で利用可能に",
+        "subtitleJa": "コスト重視の Linux ワークロード向け選択肢（パブリック プレビュー）",
+        "en": "Public Preview: Azure Files NFS shares on HDD"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure Files"],
+        "categories": ["storage"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "**Linux ワークロードで NFS ファイル共有を使う**、コストを重視する利用者", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "SSD に加え、汎用用途・共有データ・バックアップ向けの低コストな HDD を選べる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "評価向け。利用にはプレビュー アンケートでの登録が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/files/create-file-share", "locator": "HDD上のNFSプレビュー", "retrievedAt": "2026-12-07T00:00:00Z" }] }
+      },
+      "beforeAfter": {
+        "before": { "text": "NFS 共有のメディア層は SSD が提供されていた", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "after": { "text": "HDD 上の NFS 共有を、プロビジョニング済み v2 課金で容量・IOPS・スループットを個別に設定して利用できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Linux 向けの汎用アプリ、共有データセット、バックアップなどコスト優先の用途", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "HDD 上の NFS は Microsoft.Storage と Microsoft.FileShares の両方でプレビュー", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/files/create-file-share", "locator": "HDD上のNFSプレビュー", "retrievedAt": "2026-12-07T00:00:00Z" }] },
+            { "text": "容量・IOPS・スループットをプロビジョニング済み v2 で個別に設定", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/files/files-nfs-protocol", "locator": "NFS Azure ファイル共有のパフォーマンス", "retrievedAt": "2026-12-07T00:00:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "サインアップが必要。冗長性は LRS のみで変更不可（ZRS/GRS/GZRS 非対応）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/files/create-file-share", "locator": "HDD上のNFSプレビュー", "retrievedAt": "2026-12-07T00:00:00Z" }] },
+            { "text": "Azure ポータル非対応。PowerShell か CLI で作成し、API 2026-09-01 以降を使用", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/files/create-file-share", "locator": "HDD上のNFSプレビュー", "retrievedAt": "2026-12-07T00:00:00Z" }] },
+            { "text": "プレビュー期間中は米国東部 2 EUAP リージョンで利用可能", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/files/create-file-share", "locator": "NFS HDD ファイル共有を作成する(プレビュー)", "retrievedAt": "2026-12-07T00:00:00Z" }] }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "HDD に向くデータと SSD が必要なデータを切り分け、検証環境でコストと性能を確認する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-files", "term": "Azure Files", "type": "product", "oneLine": { "text": "SMB と NFS の業界標準プロトコルでマウントできる Azure のファイル共有サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/files/files-nfs-protocol", "locator": "冒頭", "retrievedAt": "2026-12-07T00:00:00Z" }] } },
+        { "termKey": "nfs", "term": "NFS", "type": "term", "oneLine": { "text": "Linux/UNIX で広く使われるネットワーク ファイル システム プロトコル。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/files/files-nfs-protocol", "locator": "NFS Azure ファイル共有の一般的なユース ケース", "retrievedAt": "2026-12-07T00:00:00Z" }] } },
+        { "termKey": "provisioned-v2", "term": "プロビジョニング済み v2", "type": "term", "oneLine": { "text": "容量・IOPS・スループットを個別に指定できる課金モデル。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/files/files-nfs-protocol", "locator": "NFS Azure ファイル共有のパフォーマンス", "retrievedAt": "2026-12-07T00:00:00Z" }] } },
+        { "termKey": "lrs", "term": "LRS", "type": "term", "oneLine": { "text": "ローカル冗長ストレージ。HDD 上の NFS 共有が対応する冗長性の種類。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/files/files-nfs-protocol", "locator": "NFS Azure ファイル共有機能", "retrievedAt": "2026-12-07T00:00:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-07T00:00:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-none",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "プレビュー期間中は米国東部 2 EUAP リージョンで提供",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/files/create-file-share", "locator": "NFS HDD ファイル共有を作成する(プレビュー)", "retrievedAt": "2026-12-07T00:00:00Z" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          { "q": "すぐに使えますか？", "a": "プレビュー アンケートで登録してアクセス権を取得する必要があります。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/files/create-file-share" }] },
+          { "q": "日本リージョンで使えますか？", "a": "プレビュー期間中は米国東部 2 EUAP リージョンで利用できると記載されています。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/files/create-file-share" }] },
+          { "q": "冗長性や作成方法の制約は？", "a": "LRS のみで変更不可です。作成は PowerShell か CLI で行い、ポータルは未対応です。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/files/create-file-share" }] }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579369",
+        "learn": [
+          { "title": "NFS Azure ファイル共有", "url": "https://learn.microsoft.com/ja-jp/azure/storage/files/files-nfs-protocol", "locale": "ja-jp" },
+          { "title": "Microsoft.FileShares を使用して Azure ファイル共有を作成する", "url": "https://learn.microsoft.com/ja-jp/azure/storage/files/create-file-share", "locale": "ja-jp" }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
