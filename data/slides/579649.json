@@ -1,0 +1,118 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579649"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-07T23:20:00Z"
+  },
+  "slides": [
+    {
+      "key": "579649",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Application Gateway が機密コンピューティングに対応",
+        "subtitleJa": "処理中の復号済みデータをハードウェアで保護（パブリック プレビュー）",
+        "en": "Public Preview: Azure Application Gateway confidential compute support"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Application Gateway"],
+        "categories": ["networking", "security"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "機密性の高いデータを扱う、**Application Gateway（Standard v2 / WAF v2）の利用者**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "ゲートウェイでの処理中も、データをハードウェアで保護できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "新規作成時にのみ有効化できる。要件があれば検証を検討", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/confidential-compute-overview", "locator": "Configurations", "retrievedAt": "2026-12-07T23:20:00Z" }] }
+      },
+      "pricing": {
+        "kind": "paid",
+        "text": "Confidential Compute アドオンに追加の時間単位料金が発生する",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/confidential-compute-overview", "locator": "Pricing", "retrievedAt": "2026-12-07T23:20:00Z" }]
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "Application Gateway のデータプレーンを機密コンピューティング環境で実行し、TLS 終端や WAF 検査中の復号済みデータをハードウェアで保護できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "対象 SKU: Standard v2 / WAF v2（アドオンとして提供）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/confidential-compute-overview", "locator": "Configurations", "retrievedAt": "2026-12-07T23:20:00Z" }] },
+            { "text": "TLS 終端・WAF 検査・ルーティングは機密環境内でも従来どおり動作", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/confidential-compute-overview", "locator": "特徴と機能", "retrievedAt": "2026-12-07T23:20:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "作成時に有効化が必要。既存のゲートウェイでは有効化できない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/confidential-compute-overview", "locator": "Configurations", "retrievedAt": "2026-12-07T23:20:00Z" }] },
+            { "text": "Standard / ネットワーク隔離ティアのみ。Accelerated（プレビュー）は非対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/confidential-compute-overview", "locator": "Configurations", "retrievedAt": "2026-12-07T23:20:00Z" }] },
+            { "text": "アプリコードの脆弱性や侵害されたバックエンドからは保護しない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/confidential-compute-overview", "locator": "Note", "retrievedAt": "2026-12-07T23:20:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "機密 VM など機密バックエンドを使う構成で、処理中データの保護を配信層へ広げたい場合に検討する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/confidential-compute-overview", "locator": "使用時期", "retrievedAt": "2026-12-07T23:20:00Z" }] },
+            { "text": "ポータルは「機密コンピュート」を選択、API は enableConfidentialCompute を true（API 2026-05-01 以降）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/confidential-compute-overview", "locator": "展開ガイド", "retrievedAt": "2026-12-07T23:20:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "application-gateway", "term": "Application Gateway", "type": "product", "oneLine": { "text": "Web アプリへの通信を管理する、Web トラフィック用のロード バランサー。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/application-gateway/overview", "locator": "冒頭", "retrievedAt": "2026-12-07T23:20:00Z" }] } },
+        { "termKey": "confidential-compute", "term": "機密コンピューティング", "type": "feature", "oneLine": { "text": "ハードウェアベースの信頼実行環境で、処理中のデータを保護する技術。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/confidential-compute-overview", "locator": "Overview", "retrievedAt": "2026-12-07T23:20:00Z" }] } },
+        { "termKey": "tee", "term": "信頼実行環境（TEE）", "type": "term", "oneLine": { "text": "ハードウェアで他の VM やホスト管理コードから隔離された実行環境。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/confidential-compute-overview", "locator": "Overview", "retrievedAt": "2026-12-07T23:20:00Z" }] } },
+        { "termKey": "data-plane", "term": "データプレーン", "type": "term", "oneLine": { "text": "ゲートウェイでアプリケーション トラフィックを実際に処理する部分。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/confidential-compute-overview", "locator": "Overview", "retrievedAt": "2026-12-07T23:20:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-07T23:20:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-east",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "東日本は対応リージョンに含まれる。西日本は一覧に含まれない",
+        "evidence": [
+          { "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/confidential-compute-overview", "locator": "リージョン", "retrievedAt": "2026-12-07T23:20:00Z" }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579649",
+        "learn": [{ "title": "Application Gateway Confidential Compute 概要(プレビュー)", "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/confidential-compute-overview", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "日本リージョンで使えますか？",
+            "a": "東日本は対応リージョンに含まれます。西日本は一覧に含まれていません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/confidential-compute-overview", "locator": "リージョン", "retrievedAt": "2026-12-07T23:20:00Z" }]
+          },
+          {
+            "q": "既存の Application Gateway で有効化できますか？",
+            "a": "できません。作成時に有効化する必要があり、対象は Standard v2 / WAF v2 SKU です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/confidential-compute-overview", "locator": "Configurations", "retrievedAt": "2026-12-07T23:20:00Z" }]
+          },
+          {
+            "q": "追加費用はかかりますか？",
+            "a": "固定料金と容量単位料金に加え、Confidential Compute アドオンの時間単位料金が発生します。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/confidential-compute-overview", "locator": "Pricing", "retrievedAt": "2026-12-07T23:20:00Z" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
