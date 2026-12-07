@@ -1,0 +1,133 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579014"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-07T00:35:00Z"
+  },
+  "slides": [
+    {
+      "key": "579014",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "VS Code の MSSQL 拡張機能にクラウド展開ウィザード",
+        "subtitleJa": "ローカルの SQL コンテナーから Azure SQL Database へ、エディター内で移行（パブリック プレビュー）",
+        "en": "Public Preview: MSSQL extension for Visual Studio Code - local-to-cloud deployment wizard"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure SQL Database"],
+        "categories": ["databases", "ops-governance"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "VS Code でローカルの SQL Server コンテナーを使って開発している**開発者**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "ローカル DB を Azure SQL Database へ、エディターを離れず展開できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "クラウドへ移したい開発用 DB があれば試す", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "pricing": {
+        "kind": "paid",
+        "text": "無料利用枠（月 100,000 vCore 秒）を超えた分は標準サーバーレス料金で請求される",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-to-cloud-deployment", "locator": "ステップ 3", "retrievedAt": "2026-12-07T00:35:00Z" }]
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "ガイド付きウィザードで、スキーマのみ／スキーマとデータを新規または既存の Azure SQL Database へ展開できる。事前に互換性も検証される",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "スキーマとデータ（BACPAC）／スキーマのみ（DACPAC）を選択可能", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-to-cloud-deployment", "locator": "ステップ 1", "retrievedAt": "2026-12-07T00:35:00Z" }] },
+            { "text": "パッケージは拡張機能が作成。手動エクスポートは不要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-to-cloud-deployment", "locator": "ステップ 1", "retrievedAt": "2026-12-07T00:35:00Z" }] },
+            { "text": "展開前に、未対応オブジェクトや未解決の依存関係を検出", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-to-cloud-deployment", "locator": "ステップ 2", "retrievedAt": "2026-12-07T00:35:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "一度きりのコピーで継続同期はされない。ローカルは変更・削除されない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-to-cloud-deployment", "locator": "ステップ 5", "retrievedAt": "2026-12-07T00:35:00Z" }] },
+            { "text": "互換性チェックに合格しても、アプリの動作保証ではない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-to-cloud-deployment", "locator": "ステップ 2 Important", "retrievedAt": "2026-12-07T00:35:00Z" }] },
+            { "text": "スキーマとデータの場合、エクスポート完了まで書き込みを停止", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-to-cloud-deployment", "locator": "ステップ 5", "retrievedAt": "2026-12-07T00:35:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "prerequisites", "heading": "前提条件", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "MSSQL 拡張機能に接続として保存したローカル DB（稼働中）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-to-cloud-deployment", "locator": "前提条件", "retrievedAt": "2026-12-07T00:35:00Z" }] },
+            { "text": "リソース作成権限のある Azure アカウントとサブスクリプション", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-to-cloud-deployment", "locator": "前提条件", "retrievedAt": "2026-12-07T00:35:00Z" }] }
+          ]
+        },
+        {
+          "id": "entry-points", "heading": "起動方法", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "接続ビューの「新規展開」、またはローカル DB の右クリック メニュー", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-to-cloud-deployment", "locator": "展開ワークフローを開く", "retrievedAt": "2026-12-07T00:35:00Z" }] }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "まず小さな開発用 DB で、互換性チェックの結果と展開後の動作を確認する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" },
+            { "text": "展開後はアプリを Azure SQL 接続でテストする", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-to-cloud-deployment", "locator": "ステップ 2 Important", "retrievedAt": "2026-12-07T00:35:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-sql-database", "term": "Azure SQL Database", "type": "product", "oneLine": { "text": "SQL Server と共通のエンジンを使う、完全管理のデータベース。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/free-offer", "locator": "冒頭", "retrievedAt": "2026-12-07T00:35:00Z" }] } },
+        { "termKey": "mssql-extension", "term": "MSSQL 拡張機能", "type": "feature", "oneLine": { "text": "VS Code から SQL Server 系のデータベースに接続して開発できる拡張機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-to-cloud-deployment", "locator": "冒頭", "retrievedAt": "2026-12-07T00:35:00Z" }] } },
+        { "termKey": "bacpac", "term": "BACPAC / DACPAC", "type": "term", "oneLine": { "text": "BACPAC はスキーマとデータ、DACPAC はスキーマのパッケージ ファイル。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-to-cloud-deployment", "locator": "ステップ 1", "retrievedAt": "2026-12-07T00:35:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-07T00:35:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "Azure SQL Database は Japan East / Japan West で提供されている",
+        "evidence": [
+          { "url": "https://learn.microsoft.com/azure/azure-sql/database/region-availability", "locator": "Serverless region availability（Asia Pacific）", "retrievedAt": "2026-12-07T00:35:00Z" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "元のローカル データベースは変更されますか？",
+            "a": "ローカルのデータベースやコンテナーは変更も削除もされず、Azure SQL Database に別のコピーが作成されます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-to-cloud-deployment" }]
+          },
+          {
+            "q": "費用はかかりますか？",
+            "a": "ウィザードは無料利用枠の Azure SQL Database を作成します。枠を超えた分は標準サーバーレス料金で請求され、無料枠に SLA はありません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-to-cloud-deployment" }]
+          },
+          {
+            "q": "展開後もローカルと同期されますか？",
+            "a": "いいえ。クラウド側は一度きりのコピーで、ローカルの後続の変更は自動では反映されません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-to-cloud-deployment" }]
+          }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579014",
+        "learn": [
+          { "title": "ローカルデータベースを Azure SQL に展開する(プレビュー版)", "url": "https://learn.microsoft.com/ja-jp/sql/tools/visual-studio-code-extensions/mssql/mssql-local-to-cloud-deployment", "locale": "ja-jp" }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
