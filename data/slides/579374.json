@@ -1,0 +1,310 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579374"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-07T01:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "579374",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Key Vault Premium の対称キー（AES）が一般提供（GA）に",
+        "subtitleJa": "oct-HSM キーで暗号化・復号・キーのラップ/アンラップが本番利用向けに",
+        "en": "Generally Available: Symmetric keys on Azure Key Vault Premium"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [
+          { "rawRing": "Preview", "year": 2026, "month": "July" },
+          { "rawRing": "General Availability", "year": 2026, "month": "November" }
+        ],
+        "status": "Launched",
+        "products": ["Key Vault"],
+        "categories": ["security"],
+        "importance": "high"
+      },
+      "audience": {
+        "who": {
+          "text": "Key Vault Premium で **AES 対称キーを使う／検討している開発者・セキュリティ担当**",
+          "origin": "mrc",
+          "assertion": "inference",
+          "verification": "source-only"
+        },
+        "change": {
+          "text": "HSM で保護された対称キーを本番ワークロードで利用できる",
+          "origin": "mrc",
+          "assertion": "fact",
+          "verification": "source-only"
+        },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": {
+          "text": "対称キーが必要な場合のみ、Premium ボールトで oct-HSM キーを作成して利用",
+          "origin": "editorial",
+          "assertion": "recommendation",
+          "verification": "unverified"
+        }
+      },
+      "beforeAfter": {
+        "before": {
+          "text": "2026 年 7 月からパブリック プレビューとして提供されていた",
+          "origin": "mrc",
+          "assertion": "fact",
+          "verification": "source-only"
+        },
+        "after": {
+          "text": "oct-HSM キーと AES アルゴリズムを本番ワークロードで利用でき、256 ビット キーは CNSA 2.0 の要件に沿う",
+          "origin": "mrc",
+          "assertion": "fact",
+          "verification": "source-only"
+        }
+      },
+      "region": {
+        "stamp": "japan-both",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "Key Vault は全リージョンで提供される基盤サービス。機能固有のリージョン制限の記載はない",
+        "evidence": [
+          {
+            "url": "https://learn.microsoft.com/en-us/azure/reliability/availability-service-by-category",
+            "locator": "Foundational services",
+            "retrievedAt": "2026-12-07T01:00:00Z"
+          }
+        ]
+      },
+      "panels": [
+        {
+          "id": "scope",
+          "heading": "GA の範囲",
+          "availability": "present",
+          "priority": "core",
+          "items": [
+            {
+              "text": "oct-HSM キー（128/192/256 ビット）で encrypt・decrypt・wrapKey・unwrapKey を利用可能",
+              "origin": "learn",
+              "assertion": "fact",
+              "verification": "verified",
+              "evidence": [
+                {
+                  "url": "https://learn.microsoft.com/azure/key-vault/keys/about-keys",
+                  "locator": "Symmetric keys (oct-HSM)",
+                  "retrievedAt": "2026-12-07T01:00:00Z"
+                }
+              ]
+            },
+            {
+              "text": "対応アルゴリズム: AES-KW / AES-GCM / AES-CBC（HMAC は HS256/384/512）",
+              "origin": "learn",
+              "assertion": "fact",
+              "verification": "verified",
+              "evidence": [
+                {
+                  "url": "https://learn.microsoft.com/azure/key-vault/keys/about-keys-details",
+                  "locator": "Symmetric key algorithms",
+                  "retrievedAt": "2026-12-07T01:00:00Z"
+                }
+              ]
+            },
+            {
+              "text": "256 ビット キーと AES の組み合わせは量子耐性（CNSA 2.0）",
+              "origin": "learn",
+              "assertion": "fact",
+              "verification": "verified",
+              "evidence": [
+                {
+                  "url": "https://learn.microsoft.com/azure/key-vault/keys/about-keys",
+                  "locator": "Quantum-resistant",
+                  "retrievedAt": "2026-12-07T01:00:00Z"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "constraints",
+          "heading": "制約・注意",
+          "availability": "present",
+          "priority": "core",
+          "items": [
+            {
+              "text": "Premium SKU のボールトが必須。ボールト内の対称キーは HSM バックアップのみ",
+              "origin": "learn",
+              "assertion": "fact",
+              "verification": "verified",
+              "evidence": [
+                {
+                  "url": "https://learn.microsoft.com/azure/key-vault/keys/about-keys",
+                  "locator": "Symmetric keys (oct-HSM)",
+                  "retrievedAt": "2026-12-07T01:00:00Z"
+                }
+              ]
+            },
+            {
+              "text": "入力は Base64 エンコード前で最大 4,096 バイト（アルゴリズムにより更に小さい場合あり）",
+              "origin": "learn",
+              "assertion": "fact",
+              "verification": "verified",
+              "evidence": [
+                {
+                  "url": "https://learn.microsoft.com/azure/key-vault/keys/about-keys-details",
+                  "locator": "Symmetric key algorithms",
+                  "retrievedAt": "2026-12-07T01:00:00Z"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "evaluate",
+          "heading": "評価ポイント",
+          "availability": "present",
+          "priority": "detail",
+          "items": [
+            {
+              "text": "既存の暗号化方式が対称キーを要求するか、Premium への切替コストを確認する",
+              "origin": "editorial",
+              "assertion": "recommendation",
+              "verification": "unverified"
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "termKey": "key-vault-premium",
+          "term": "Key Vault Premium",
+          "type": "product",
+          "oneLine": {
+            "text": "HSM で保護されたキーを扱える Key Vault の SKU。",
+            "origin": "learn",
+            "assertion": "fact",
+            "verification": "verified",
+            "evidence": [
+              {
+                "url": "https://learn.microsoft.com/azure/key-vault/keys/about-keys",
+                "locator": "Key types and protection methods",
+                "retrievedAt": "2026-12-07T01:00:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "termKey": "oct-hsm",
+          "term": "oct-HSM",
+          "type": "term",
+          "oneLine": {
+            "text": "Key Vault Premium で HSM 保護された対称（AES）キーを表すキーの種類。",
+            "origin": "learn",
+            "assertion": "fact",
+            "verification": "verified",
+            "evidence": [
+              {
+                "url": "https://learn.microsoft.com/azure/key-vault/keys/about-keys",
+                "locator": "Symmetric keys (oct-HSM)",
+                "retrievedAt": "2026-12-07T01:00:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "termKey": "aes",
+          "term": "AES",
+          "type": "term",
+          "oneLine": {
+            "text": "暗号化とキーのラップに使う対称暗号アルゴリズム（AES-KW / GCM / CBC）。",
+            "origin": "learn",
+            "assertion": "fact",
+            "verification": "verified",
+            "evidence": [
+              {
+                "url": "https://learn.microsoft.com/azure/key-vault/keys/about-keys-details",
+                "locator": "Symmetric key algorithms",
+                "retrievedAt": "2026-12-07T01:00:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "termKey": "cnsa2",
+          "term": "CNSA 2.0",
+          "type": "term",
+          "oneLine": {
+            "text": "256 ビット対称キーの量子耐性の根拠として Learn が参照する米国の暗号スイート。",
+            "origin": "learn",
+            "assertion": "fact",
+            "verification": "verified",
+            "evidence": [
+              {
+                "url": "https://learn.microsoft.com/azure/key-vault/keys/about-keys",
+                "locator": "Quantum-resistant",
+                "retrievedAt": "2026-12-07T01:00:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "termKey": "label-ga",
+          "term": "GA（一般提供）",
+          "type": "label",
+          "oneLine": {
+            "text": "すべての Azure 顧客が本番利用できる、完全にリリースされた段階。",
+            "origin": "learn",
+            "assertion": "fact",
+            "verification": "verified",
+            "evidence": [
+              {
+                "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure",
+                "locator": "General availability (GA)",
+                "retrievedAt": "2026-12-07T01:00:00Z"
+              }
+            ]
+          }
+        }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579374",
+        "learn": [
+          {
+            "title": "キーについて",
+            "url": "https://learn.microsoft.com/ja-jp/azure/key-vault/keys/about-keys",
+            "locale": "ja-jp"
+          },
+          {
+            "title": "キーの種類、アルゴリズム、および操作",
+            "url": "https://learn.microsoft.com/ja-jp/azure/key-vault/keys/about-keys-details",
+            "locale": "ja-jp"
+          }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "どの Key Vault で使えますか？",
+            "a": "Premium SKU のボールトで oct-HSM キーとして利用できます。ボールトの対称キーは Premium が必須です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/key-vault/keys/about-keys" }]
+          },
+          {
+            "q": "どの操作とアルゴリズムに対応しますか？",
+            "a": "encrypt・decrypt・wrapKey・unwrapKey に対応し、AES-KW・AES-GCM・AES-CBC が使えます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/key-vault/keys/about-keys-details" }]
+          },
+          {
+            "q": "入力データのサイズ制限はありますか？",
+            "a": "Base64 エンコード前で 4,096 バイトが上限です。アルゴリズム固有の制約でさらに小さくなる場合があります。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/key-vault/keys/about-keys-details" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
