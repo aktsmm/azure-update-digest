@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["582395"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-07T00:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "582395",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "VNet ルーティング アプライアンスで帯域幅の共有容量が利用可能に",
+        "subtitleJa": "同一リージョンの複数アプライアンスで帯域幅を共有（パブリック プレビュー）",
+        "en": "Public Preview: Shared capacity in Azure Virtual Network routing appliance"
+      },
+      "meta": {
+        "publishedJst": "2026-12-03",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Virtual Network"],
+        "categories": ["networking"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "**Virtual Network ルーティング アプライアンスを複数使う／検討している**大規模ネットワークの管理者", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "アプライアンスごとに帯域幅を確保せず、容量を共有して利用効率を高められる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "評価向け。トラフィック ピークが異なる複数アプライアンスがある場合に検討", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-network-routing-appliance-overview", "locator": "ルーティングアプライアンスの共有容量", "retrievedAt": "2026-12-07T00:00:00Z" }] }
+      },
+      "beforeAfter": {
+        "before": { "text": "アプライアンスごとに専用の帯域幅を確保する必要があった", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "after": { "text": "容量プロバイダーを構成し、複数のコンシューマー アプライアンスが共通の帯域幅を共有できる（最大 200 Gbps）", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "共有容量の仕組み", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "プロバイダーが帯域幅を持ち、コンシューマーは帯域幅 0 でプロバイダーのリソース ID を参照する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-network-routing-appliance-overview", "locator": "ルーティングアプライアンスの共有容量", "retrievedAt": "2026-12-07T00:00:00Z" }] },
+            { "text": "1 つのプロバイダーで最大 200 Gbps を複数のコンシューマーで共有", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "各コンシューマーは独立したルーティング アプライアンスとして動作", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "プロバイダーとコンシューマーは同一リージョン。コンシューマーは 1 つのプロバイダーのみ参照可", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-network-routing-appliance-overview", "locator": "制限事項", "retrievedAt": "2026-12-07T00:00:00Z" }] },
+            { "text": "200 Gbps のプロバイダーのみ対応。1 プロバイダーあたり最大 31 コンシューマー", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-network-routing-appliance-overview", "locator": "制限事項", "retrievedAt": "2026-12-07T00:00:00Z" }] },
+            { "text": "サブスクリプションあたりプロバイダーは 2 つまで", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-network-routing-appliance-overview", "locator": "制限事項", "retrievedAt": "2026-12-07T00:00:00Z" }] }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "コンシューマーを増やしても容量は増えない。同時ピークを見込み、余裕を持たせて見積もる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-network-routing-appliance-overview", "locator": "ルーティングアプライアンスの共有容量", "retrievedAt": "2026-12-07T00:00:00Z" }] },
+            { "text": "専用の容量予約が必要なアプライアンスには、専用アプライアンスを使う", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-network-routing-appliance-overview", "locator": "ルーティングアプライアンスの共有容量", "retrievedAt": "2026-12-07T00:00:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "routing-appliance", "term": "ルーティング アプライアンス", "type": "product", "oneLine": { "text": "仮想ネットワーク内にデプロイする、高帯域幅の転送レイヤーとして動く Azure マネージドのルーティング デバイス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-network-routing-appliance-overview", "locator": "冒頭", "retrievedAt": "2026-12-07T00:00:00Z" }] } },
+        { "termKey": "shared-capacity", "term": "共有容量", "type": "term", "oneLine": { "text": "複数のアプライアンスが同じリージョン内で共通の帯域幅を引き出す仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-network-routing-appliance-overview", "locator": "ルーティングアプライアンスの共有容量", "retrievedAt": "2026-12-07T00:00:00Z" }] } },
+        { "termKey": "capacity-provider", "term": "容量プロバイダー", "type": "term", "oneLine": { "text": "共有する帯域幅を持つルーティング アプライアンス。コンシューマーが参照する。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-network-routing-appliance-overview", "locator": "ルーティングアプライアンスの共有容量", "retrievedAt": "2026-12-07T00:00:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-07T00:00:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-none",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "ルーティング アプライアンスの提供リージョン一覧に日本は含まれない",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-network-routing-appliance-overview", "locator": "リージョンの可用性", "retrievedAt": "2026-12-07T00:00:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=582395",
+        "learn": [
+          { "title": "Azure Virtual Network ルーティング アプライアンスの概要", "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-network-routing-appliance-overview", "locale": "ja-jp" },
+          { "title": "Azure Virtual Network ルーティング アプライアンスを作成する", "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/how-to-create-virtual-network-routing-appliance", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "日本リージョンで使えますか？",
+            "a": "Learn のリージョン一覧に日本リージョンは含まれていません。今後は容量が増え次第、リージョンが追加されるとされています。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-network-routing-appliance-overview" }]
+          },
+          {
+            "q": "コンシューマーを増やせば帯域幅も増えますか？",
+            "a": "増えません。コンシューマーは同じ 200 Gbps を共有するため、同時ピークを想定して余裕を持たせます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-network-routing-appliance-overview" }]
+          },
+          {
+            "q": "共有容量の主な上限は？",
+            "a": "リージョンごとにプロバイダー 1 つあたり最大 31 コンシューマー、サブスクリプションあたり 2 プロバイダーまでです。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-network-routing-appliance-overview" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
