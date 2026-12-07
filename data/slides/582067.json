@@ -1,0 +1,156 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["582067"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-07T00:10:00Z"
+  },
+  "slides": [
+    {
+      "key": "582067",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "MySQL 8.0→8.4 のメジャー バージョン アップグレード検証が GA",
+        "subtitleJa": "アップグレード開始前に非互換の問題を検出し、重大度と対処を提示します",
+        "en": "Generally Available: Major Version Upgrade Validation for 8.0 to 8.4 – Azure Database for MySQL"
+      },
+      "meta": {
+        "publishedJst": "2026-12-01",
+        "modifiedJst": "2026-12-01",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure Database for MySQL"],
+        "categories": ["databases"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "MySQL 8.0 から 8.4 へのアップグレードを予定している **Azure Database for MySQL の利用者**", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "問題を事前に検出でき、アップグレードの失敗や計画外のダウンタイムを減らせる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "8.0 を利用中なら、アップグレード前に検証の実行を検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "pricing": {
+        "kind": "change",
+        "text": "MySQL 8.0 の延長サポートの課金は 2027年2月1日 に開始",
+        "origin": "mrc", "assertion": "fact", "verification": "source-only",
+        "evidence": [{ "url": "https://azure.microsoft.com/updates?id=582067", "locator": "説明", "retrievedAt": "2026-12-07T00:10:00Z" }]
+      },
+      "beforeAfter": {
+        "after": { "text": "8.4 で非対応となる項目（変更・削除されたサーバー パラメーター、mysql_native_password 認証、受け付けない暗号設定）を、開始前に検出できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "検出対象: 削除・変更されたサーバー パラメーター", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "検出対象: 8.4 で削除された mysql_native_password 認証方式", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "検出対象: 8.4 が受け付けない暗号設定。各結果に重大度と推奨対処が付く", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "実行の流れ（Azure portal）", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "サーバーの [概要] → [アップグレード] を選び、[検証] ボタンで互換性を確認",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/how-to-upgrade", "locator": "Perform pre-upgrade validation", "retrievedAt": "2026-12-07T00:10:00Z" }]
+            },
+            {
+              "text": "対象バージョンに 8.4 を確認し、問題を解消してから [アップグレード] を実行",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/how-to-upgrade", "locator": "Upgrade sidebar", "retrievedAt": "2026-12-07T00:10:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "検証はテーブルをロックするため、高負荷時はタイムアウトに注意。ピーク時間帯を避ける",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/how-to-upgrade", "locator": "Table locking during validation", "retrievedAt": "2026-12-07T00:10:00Z" }]
+            },
+            {
+              "text": "大規模スキーマではオンライン検証が長引くことがあり、Oracle のチェッカー併用が案内されている",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/how-to-upgrade", "locator": "Recommended use cases for online validation", "retrievedAt": "2026-12-07T00:10:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "似た機能との違い", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "MySQL Shell のアップグレード チェッカー: クライアント側で実行でき、大規模環境向けに推奨される",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/how-to-upgrade", "locator": "Potential for hanging due to large result sets", "retrievedAt": "2026-12-07T00:10:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "アップグレードは元に戻せない。復元したコピーで先に試すことが推奨されている",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/how-to-upgrade", "locator": "Important", "retrievedAt": "2026-12-07T00:10:00Z" }]
+            },
+            { "text": "8.0 延長サポート課金の開始前に、8.4 へ移行する準備に役立つ", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "termKey": "azure-database-for-mysql", "term": "Azure Database for MySQL", "type": "product",
+          "oneLine": { "text": "MySQL コミュニティ エディションを基盤にした、フル マネージドのデータベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-version-policy", "locator": "Supported MySQL versions", "retrievedAt": "2026-12-07T00:10:00Z" }] }
+        },
+        {
+          "termKey": "major-version-upgrade", "term": "メジャー バージョン アップグレード", "type": "feature",
+          "oneLine": { "text": "データの移動や接続文字列の変更なしに、MySQL のメジャー バージョン（例: 8.0 から 8.4）を上げる機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/how-to-upgrade", "locator": "冒頭", "retrievedAt": "2026-12-07T00:10:00Z" }] }
+        },
+        {
+          "termKey": "mysql-native-password", "term": "mysql_native_password", "type": "term",
+          "oneLine": { "text": "MySQL 8.4 で削除された認証方式。", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+        },
+        {
+          "termKey": "label-ga", "term": "GA（一般提供）", "type": "label",
+          "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-07T00:10:00Z" }] }
+        }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=582067",
+        "learn": [
+          { "title": "Azure Database for MySQL でのメジャー バージョンのアップグレード - フレキシブル サーバー", "url": "https://learn.microsoft.com/ja-jp/azure/mysql/flexible-server/how-to-upgrade", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "検証を実行すると本番に影響はありますか？",
+            "a": "検証はスキーマ確認のためテーブルをロックし、高負荷時はクエリがタイムアウトし得ます。低負荷の時間帯に実行してください。",
+            "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/how-to-upgrade", "locator": "Table locking during validation", "retrievedAt": "2026-12-07T00:10:00Z" }]
+          },
+          {
+            "q": "アップグレードは元に戻せますか？",
+            "a": "メジャー バージョンのアップグレードは元に戻せません。事前に復元したサーバー コピーで試すことが推奨されています。",
+            "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/how-to-upgrade", "locator": "Important", "retrievedAt": "2026-12-07T00:10:00Z" }]
+          },
+          {
+            "q": "8.0 のままだと費用はどうなりますか？",
+            "a": "発表では、MySQL 8.0 の延長サポートの課金が 2027年2月1日 に始まるとされています。",
+            "evidence": [{ "url": "https://azure.microsoft.com/updates?id=582067", "locator": "説明", "retrievedAt": "2026-12-07T00:10:00Z" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
