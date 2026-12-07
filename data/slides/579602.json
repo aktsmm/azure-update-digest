@@ -1,0 +1,113 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579602"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-07T01:45:00Z"
+  },
+  "slides": [
+    {
+      "key": "579602",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Azure HorizonDB の AI パイプラインでナレッジ グラフを構築",
+        "subtitleJa": "PostgreSQL のデータから AI でエンティティと関係を抽出し、グラフ化（パブリック プレビュー）",
+        "en": "Public Preview: Build Knowledge Graphs with AI pipeline in Azure HorizonDB "
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "modifiedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure Database for PostgreSQL", "Azure HorizonDB"],
+        "categories": ["databases", "ai", "ops-governance"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "**Azure HorizonDB** で PostgreSQL のデータを扱い、グラフ アプリを検討している方", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "抽出・変換・グラフ読み込みのカスタム コードを減らして始められる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "評価向け。プレビューの制限事項を確認してから検証", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/graph/knowledge-graph-ai-pipelines", "locator": "制限事項と既知の問題", "retrievedAt": "2026-12-07T01:45:00Z" }] }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "AI がソース データからエンティティ・関係・プロパティを特定し、クエリ可能なグラフを構築。ウォーターマークで新規データだけを増分処理できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "リレーショナル行・入れ子 JSON・文書を Apache AGE グラフに変換", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/graph/knowledge-graph-ai-pipelines", "locator": "冒頭", "retrievedAt": "2026-12-07T01:45:00Z" }] },
+            { "text": "非構造化文書はチャンク化と AI 抽出を経てグラフ化", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/graph/knowledge-graph-ai-pipelines", "locator": "コア コンポーネント", "retrievedAt": "2026-12-07T01:45:00Z" }] },
+            { "text": "手動実行、または行の挿入・更新時の自動実行（on_change）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/graph/knowledge-graph-ai-pipelines", "locator": "トリガーを選択", "retrievedAt": "2026-12-07T01:45:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "増分処理は追加指向。削除や縮小編集は既存グラフに反映されない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/graph/knowledge-graph-ai-pipelines", "locator": "制限事項と既知の問題", "retrievedAt": "2026-12-07T01:45:00Z" }] },
+            { "text": "ウォーターマークは単調増加が必要。過去日付の値はスキップされ得る", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/graph/knowledge-graph-ai-pipelines", "locator": "増分処理", "retrievedAt": "2026-12-07T01:45:00Z" }] },
+            { "text": "AI 抽出は誤分類や捏造の可能性あり。出力の検証が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/graph/knowledge-graph-ai-pipelines", "locator": "制限事項と既知の問題", "retrievedAt": "2026-12-07T01:45:00Z" }] }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "複数ホップの問い（顧客・取引・障害の関連など）に使えるか検証する", "origin": "mrc", "assertion": "recommendation", "verification": "unverified" },
+            { "text": "同一グラフへの書き込みは複数パイプラインで同時に行わず順次実行", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/graph/knowledge-graph-ai-pipelines", "locator": "アクセス許可とコンカレンシー", "retrievedAt": "2026-12-07T01:45:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-horizondb", "term": "Azure HorizonDB", "type": "product", "oneLine": { "text": "PostgreSQL をベースにした、フル マネージドのデータベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/reliability/reliability-horizondb", "locator": "冒頭", "retrievedAt": "2026-12-07T01:45:00Z" }] } },
+        { "termKey": "knowledge-graph", "term": "ナレッジ グラフ", "type": "feature", "oneLine": { "text": "エンティティとその関係をノードとエッジで表したグラフ。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/graph/knowledge-graph-ai-pipelines", "locator": "オントロジを 1 回定義する", "retrievedAt": "2026-12-07T01:45:00Z" }] } },
+        { "termKey": "ontology", "term": "オントロジ", "type": "term", "oneLine": { "text": "ノード ラベルやエッジ ラベルなど、グラフの構造を定める契約。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/graph/knowledge-graph-ai-pipelines", "locator": "オントロジを 1 回定義する", "retrievedAt": "2026-12-07T01:45:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-07T01:45:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-east",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "Azure HorizonDB の提供リージョンに Japan East が含まれる（提供リージョン一覧に Japan West はない）",
+        "evidence": [{ "url": "https://learn.microsoft.com/azure/horizondb/overview/overview", "locator": "Azure regions", "retrievedAt": "2026-12-07T01:45:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579602",
+        "learn": [
+          { "title": "Azure HorizonDB での AI パイプラインを使用したナレッジ グラフの構築", "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/graph/knowledge-graph-ai-pipelines", "locale": "ja-jp" },
+          { "title": "Azure HorizonDB で AI パイプラインを使用してナレッジ グラフを構築する", "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/graph/build-knowledge-graph-ai-pipelines", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "日本リージョンで使えますか？",
+            "a": "Azure HorizonDB の提供リージョンに Japan East が含まれます。提供リージョン一覧に Japan West はありません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/horizondb/overview/overview" }]
+          },
+          {
+            "q": "ソース データを削除したらグラフも更新されますか？",
+            "a": "増分処理は追加指向で、削除された行や関係は既存のグラフ状態を取り消しません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/graph/knowledge-graph-ai-pipelines" }]
+          },
+          {
+            "q": "AI 抽出の結果は信頼できますか？",
+            "a": "AI 抽出はエンティティや関係を省略・誤分類・捏造する可能性があるため、出力の検証が必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/graph/knowledge-graph-ai-pipelines" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
