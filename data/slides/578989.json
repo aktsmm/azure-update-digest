@@ -1,0 +1,105 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578989"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-07T00:30:00Z"
+  },
+  "slides": [
+    {
+      "key": "578989",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Durable Task Scheduler に「タスク キュー」（パブリック プレビュー）",
+        "subtitleJa": "タスク ハブ内に名前付きキューを作り、作業の払い出しレートをキューごとに設定できます",
+        "en": "Public Preview: Task Queues for Azure Functions durable task scheduler"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure Functions"],
+        "categories": ["compute", "containers", "iot"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "Durable Task Scheduler で**複数のワークロードが同じタスク ハブを共有**している方", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "タスク ハブを分けずに、ワークロードごとのペース配分ができる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-task-queues", "locator": "冒頭", "retrievedAt": "2026-12-07T00:28:00Z" }] },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "下流サービスのレート制限が気になる場合に評価", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "名前付きキューを作成し、オーケストレーションとアクティビティで共有する毎秒の払い出しレートを設定できる。関数名の変更は不要",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "タスク ハブ配下にキューを作成し、開始時に DTS_TaskQueue タグでキュー名を指定", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-task-queues", "locator": "冒頭", "retrievedAt": "2026-12-07T00:28:00Z" }] },
+            { "text": "actionsPerSecond で、同一キュー内の作業項目の払い出しレートを共有", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-task-queues", "locator": "タスクキューの仕組み", "retrievedAt": "2026-12-07T00:28:00Z" }] },
+            { "text": "アクティビティやサブオーケストレーションは親のキューを継承（タグで上書き可）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-task-queues", "locator": "タスクキューの仕組み", "retrievedAt": "2026-12-07T00:28:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "制御するのは払い出しレートで、実行の同時実行数ではない", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "ワーカーは作業項目フィルターなしで接続する必要がある", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-task-queues", "locator": "対象となる作業者を設定", "retrievedAt": "2026-12-07T00:28:00Z" }] },
+            { "text": "管理 API バージョン 2026-07-01-preview 以降が必要。エンティティは対象外", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-task-queues", "locator": "Note / タスクキューの仕組み", "retrievedAt": "2026-12-07T00:28:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "計算の予約・物理的な分離・キュー間の優先順位付けは行わない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-task-queues", "locator": "タスクキューの仕組み", "retrievedAt": "2026-12-07T00:28:00Z" }] },
+            { "text": "厳格な下流の制限は、アクティビティの呼び出し側でもレート制限を適用する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-task-queues", "locator": "タスクキューの仕組み", "retrievedAt": "2026-12-07T00:28:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "durable-task-scheduler", "term": "Durable Task Scheduler", "type": "product", "oneLine": { "text": "Azure で永続的な実行を提供するマネージドなバックエンド サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler", "locator": "冒頭", "retrievedAt": "2026-12-07T00:28:00Z" }] } },
+        { "termKey": "task-hub", "term": "タスク ハブ", "type": "term", "oneLine": { "text": "オーケストレーションとエンティティ インスタンスの論理コンテナー。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler", "locator": "複数のタスク ハブ", "retrievedAt": "2026-12-07T00:28:00Z" }] } },
+        { "termKey": "task-queue", "term": "タスク キュー", "type": "feature", "oneLine": { "text": "タスク ハブ内で作業をグループ化し、ワーカーへの配信速度を制御できる仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-task-queues", "locator": "冒頭", "retrievedAt": "2026-12-07T00:28:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-07T00:28:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578989",
+        "learn": [
+          { "title": "Durable Task Scheduler (プレビュー) でタスク キューを使用する", "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-task-queues", "locator": "ja-jp", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "設定したレートは、同時実行数の上限になりますか？",
+            "a": "いいえ。レートは作業項目の払い出し速度で、完了件数や下流 API の要求数を意味しません。短時間のバーストは超えることがあります。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-task-queues" }]
+          },
+          {
+            "q": "利用の前提条件は？",
+            "a": "既存のスケジューラとタスク ハブ、キュー管理の権限（共同作成者ロールなど）、フィルターなしで接続するワーカーが必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-task-queues" }]
+          },
+          {
+            "q": "キューを削除するとどうなりますか？",
+            "a": "レート制限が解除され、そのキュー名のタグが付いた作業は通常のタスク ハブ ルーティングで処理されます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-task-queues" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
