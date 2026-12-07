@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578824"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-07T00:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "578824",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Durable Task Scheduler のプライベート エンドポイントが GA",
+        "subtitleJa": "Dedicated / Consumption の両 SKU で、仮想ネットワーク内の閉じた経路から接続できます",
+        "en": "Generally Available: Private endpoints for Azure Functions durable task scheduler"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "modifiedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "September" }],
+        "status": "Launched",
+        "products": ["Azure Functions"],
+        "categories": ["compute", "containers", "iot"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "Durable Task Scheduler を使う **Azure Functions / Durable Task SDK の利用者**", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "パブリック インターネットを通さずにスケジューラへ接続できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "ネットワーク分離が要件なら検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "before": {
+          "text": "プライベート エンドポイントがない場合、アプリはパブリック インターネット経由でスケジューラのパブリック エンドポイントに gRPC で接続する",
+          "origin": "learn", "assertion": "fact", "verification": "verified",
+          "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-private-endpoints", "locator": "ネットワーク アーキテクチャ", "retrievedAt": "2026-12-07T00:20:00Z" }]
+        },
+        "after": {
+          "text": "Azure Private Link で仮想ネットワークのプライベート IP から接続でき、パブリック ネットワーク アクセスの無効化も可能。オーケストレーション コードの変更は不要",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "通信は Private Link 経由で Microsoft バックボーンを流れ、インターネットを通らない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-private-endpoints", "locator": "ネットワーク アーキテクチャ", "retrievedAt": "2026-12-07T00:20:00Z" }] },
+            { "text": "既存のエンドポイント アドレスとマネージド ID ベースの認証をそのまま使う", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-private-endpoints", "locator": "プライベート エンドポイント接続", "retrievedAt": "2026-12-07T00:20:00Z" }] },
+            { "text": "publicNetworkAccess を Disabled にすると、プライベート エンドポイント経由のみ許可", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-private-endpoints", "locator": "パブリック ネットワーク アクセス", "retrievedAt": "2026-12-07T00:20:00Z" }] }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "設定の流れ", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "リソースの種類 Microsoft.DurableTask/schedulers、サブリソース scheduler で作成", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-private-endpoints", "locator": "プライベート エンドポイントを構成する", "retrievedAt": "2026-12-07T00:20:00Z" }] },
+            { "text": "DNS ゾーン privatelink.durabletask.io を VNet にリンク（ポータルで DNS 統合を構成可能）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-private-endpoints", "locator": "DNS の構成", "retrievedAt": "2026-12-07T00:20:00Z" }] },
+            { "text": "接続と DNS 解決を確認後、必要なら az durabletask scheduler update で公開アクセスを無効化", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-private-endpoints", "locator": "パブリック ネットワーク アクセス", "retrievedAt": "2026-12-07T00:20:00Z" }] }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "エンドポイントは VNet と同じリージョンに配置。CLI / Bicep だけでは DNS リソースは作成されない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-private-endpoints", "locator": "考慮事項", "retrievedAt": "2026-12-07T00:20:00Z" }] },
+            { "text": "接続はスケジューラ単位で、タスク ハブ個別には作成不可。エミュレーターは非対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-private-endpoints", "locator": "考慮事項", "retrievedAt": "2026-12-07T00:20:00Z" }] }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "似た機能との違い", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "プライベート エンドポイントは経路を保護するもの。ID / RBAC によるアクセス制御は引き続き必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-private-endpoints", "locator": "考慮事項", "retrievedAt": "2026-12-07T00:20:00Z" }] }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "複数の VNet から同じスケジューラへ接続可能。VPN / ExpressRoute 経由のオンプレミスからも安全に接続", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-private-endpoints", "locator": "特典", "retrievedAt": "2026-12-07T00:20:00Z" }] },
+            { "text": "公開アクセスを無効にするとダッシュボードにも影響。VNet 内などプライベート経路が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-private-endpoints", "locator": "パブリック ネットワーク アクセス", "retrievedAt": "2026-12-07T00:20:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "durable-task-scheduler", "term": "Durable Task Scheduler", "type": "product", "oneLine": { "text": "Durable Functions や Durable Task SDK 向けに、耐久性のある実行を提供するマネージド サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/durable-task/scheduler/durable-task-scheduler", "locator": "冒頭", "retrievedAt": "2026-12-07T00:20:00Z" }] } },
+        { "termKey": "private-endpoint", "term": "プライベート エンドポイント", "type": "feature", "oneLine": { "text": "Private Link を使うサービスにプライベートかつ安全に接続するネットワーク インターフェイス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-private-endpoints", "locator": "冒頭", "retrievedAt": "2026-12-07T00:20:00Z" }] } },
+        { "termKey": "sku", "term": "Dedicated / Consumption SKU", "type": "term", "oneLine": { "text": "スケジューラが提供する 2 種類の課金 SKU。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/durable-task/scheduler/durable-task-scheduler", "locator": "Supported SKUs", "retrievedAt": "2026-12-07T00:20:00Z" }] } },
+        { "termKey": "task-hub", "term": "タスク ハブ", "type": "term", "oneLine": { "text": "オーケストレーションとエンティティのインスタンスを入れる論理コンテナー。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/durable-task/scheduler/durable-task-scheduler", "locator": "Multiple task hubs", "retrievedAt": "2026-12-07T00:20:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-07T00:20:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578824",
+        "learn": [{ "title": "Durable Task Scheduler のプライベート エンドポイント", "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-private-endpoints", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          { "q": "Dedicated と Consumption のどちらでも使えますか？", "a": "はい。両方の SKU のスケジューラでプライベート エンドポイントがサポートされています。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-private-endpoints" }] },
+          { "q": "アプリの認証方式は変わりますか？", "a": "いいえ。パブリック接続と同じエンドポイント アドレスと認証方式を使います。DNS の構成は必要です。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-private-endpoints" }] },
+          { "q": "公開アクセスは自動で無効になりますか？", "a": "いいえ。作成しても無効化されず、既定は Enabled です。接続確認後に Disabled へ変更します。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-private-endpoints" }] }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
