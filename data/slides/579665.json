@@ -1,0 +1,115 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579665"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-07T02:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "579665",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "SSMS から Azure SQL Database コンテナーを作成可能に",
+        "subtitleJa": "Azure サブスクリプション不要で、クラウドと同じエンジンをローカルで開発・テスト（パブリック プレビュー）",
+        "en": "Public Preview: Azure SQL Database container provisioning in SQL Server Management Studio"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure SQL Database"],
+        "categories": ["databases", "ops-governance"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "Windows 上で Azure SQL Database 向けのアプリを開発・テストする**開発者**", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/ssms/quickstarts/ssms-connect-query-azure-sql-database-container", "locator": "開発データベースを選択する", "retrievedAt": "2026-12-07T02:03:00Z" }] },
+        "change": { "text": "サブスクリプションやクレジット カードなしで、ローカルと CI で同じエンジンを試せる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "開発・テスト用途のみ。本番には Azure 上の Azure SQL Database を使用", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/azure-sql-database-container-quickstart", "locator": "Important", "retrievedAt": "2026-12-07T02:03:00Z" }] }
+      },
+      "pricing": {
+        "kind": "free",
+        "text": "ローカルでの開発とテストは無料（Azure サブスクリプション・クレジット カード不要）",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/ssms/quickstarts/ssms-connect-query-azure-sql-database-container", "locator": "開発データベースを選択する", "retrievedAt": "2026-12-07T02:03:00Z" }]
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "SSMS のウィザードで Azure SQL Database エンジンのコンテナーを数秒で用意し、ローカルや CI で開発・テストできる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "SSMS のオブジェクト エクスプローラーからウィザードでコンテナーを作成して接続", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/ssms/quickstarts/ssms-connect-query-azure-sql-database-container", "locator": "Azure SQL Database コンテナーを作成する", "retrievedAt": "2026-12-07T02:03:00Z" }] },
+            { "text": "Azure SQL Database の T-SQL と TDS をサポート。ネイティブ ベクター・JSON も利用可", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/ssms/quickstarts/ssms-connect-query-azure-sql-database-container", "locator": "Azure SQL Database コンテナーとは", "retrievedAt": "2026-12-07T02:03:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "前提・制約", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "SSMS 22（コンテナー作成機能を含むビルド）と Windows x64。この SSMS ワークフローは ARM 非対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/ssms/quickstarts/ssms-connect-query-azure-sql-database-container", "locator": "Prerequisites", "retrievedAt": "2026-12-07T02:03:00Z" }] },
+            { "text": "Linux コンテナーを実行できるランタイム（Docker Desktop の WSL 2 など）が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/ssms/quickstarts/ssms-connect-query-azure-sql-database-container", "locator": "Prerequisites", "retrievedAt": "2026-12-07T02:03:00Z" }] },
+            { "text": "自動バックアップ・高可用性・エラスティック プールなどの Azure 管理機能は含まれない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/azure-sql-database-container-quickstart", "locator": "Important", "retrievedAt": "2026-12-07T02:03:00Z" }] }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "ローカル開発や CI で Azure SQL Database と同じエンジンを使いたい場合に試す", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" },
+            {
+              "text": "コンテナーを削除するとデータベースも消えるため、必要なデータは事前に保存する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/ssms/quickstarts/ssms-connect-query-azure-sql-database-container", "locator": "Warning", "retrievedAt": "2026-12-07T02:03:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-sql-database", "term": "Azure SQL Database", "type": "product", "oneLine": { "text": "Azure 上で提供される、マネージドなリレーショナル データベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/azure-sql-database-container-quickstart", "locator": "Azure SQL Database コンテナとは", "retrievedAt": "2026-12-07T02:03:00Z" }] } },
+        { "termKey": "ssms", "term": "SSMS", "type": "product", "oneLine": { "text": "SQL Server Management Studio。SQL のデータベースに接続して管理・クエリするツール。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/ssms/quickstarts/ssms-connect-query-azure-sql-database-container", "locator": "冒頭", "retrievedAt": "2026-12-07T02:03:00Z" }] } },
+        { "termKey": "container", "term": "コンテナー", "type": "term", "oneLine": { "text": "データベース エンジンをパッケージ化し、コンテナー ランタイム上で実行できるようにしたもの。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/ssms/quickstarts/ssms-connect-query-azure-sql-database-container", "locator": "Azure SQL Database コンテナーとは", "retrievedAt": "2026-12-07T02:03:00Z" }] } },
+        { "termKey": "tds", "term": "TDS", "type": "term", "oneLine": { "text": "SQL ドライバーが使う表形式データ ストリーム プロトコル。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/ssms/quickstarts/ssms-connect-query-azure-sql-database-container", "locator": "Azure SQL Database コンテナーとは", "retrievedAt": "2026-12-07T02:03:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-07T02:03:00Z" }] } }
+      ],
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "Azure サブスクリプションや費用は必要ですか？",
+            "a": "ローカルでの開発とテストは無料で、Azure サブスクリプションもクレジット カードも不要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/ssms/quickstarts/ssms-connect-query-azure-sql-database-container" }]
+          },
+          {
+            "q": "本番環境で使えますか？",
+            "a": "使えません。開発・テスト・CI・デモ用で、本番では Azure 上の Azure SQL Database にデプロイします。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/azure-sql-database-container-quickstart" }]
+          },
+          {
+            "q": "利用に必要な環境は？",
+            "a": "SSMS 22 と Windows x64、Linux コンテナーを実行できるランタイムが必要です。この SSMS の手順は ARM 非対応です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/ssms/quickstarts/ssms-connect-query-azure-sql-database-container" }]
+          }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579665",
+        "learn": [
+          { "title": "クイック スタート: SSMS を使用して Azure SQL Database コンテナーに接続してクエリを実行する", "url": "https://learn.microsoft.com/ja-jp/ssms/quickstarts/ssms-connect-query-azure-sql-database-container", "locale": "ja-jp" },
+          { "title": "Azure SQL Database コンテナで構築する", "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/azure-sql-database-container-quickstart", "locale": "ja-jp" }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
