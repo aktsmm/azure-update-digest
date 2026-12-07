@@ -1,0 +1,167 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579531"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-07T01:30:00Z"
+  },
+  "slides": [
+    {
+      "key": "579531",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Azure SQL Database の TDE で AES キーが一般提供（GA）に",
+        "subtitleJa": "Key Vault Premium / Managed HSM の AES-256 キーを TDE プロテクターに使えます",
+        "en": "Generally Available: Transparent data encryption (TDE) in Azure SQL Database AES keys"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure SQL Database"],
+        "categories": ["databases", "ops-governance"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "Key Vault の顧客管理キーで TDE を使う **Azure SQL Database** の管理者", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "RSA に代わる AES-256 キーで、暗号の俊敏性とポスト量子への備えを高められる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "RSA キーを使用中で量子耐性を重視するなら移行を検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "Key Vault Premium / Managed HSM に保存した AES-256 キーを TDE プロテクターとして使える。RSA キーの代替になる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "TDE プロテクターが Key Vault 等のキーでデータベース暗号化キー（DEK）を保護する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-byok-overview", "locator": "概要", "retrievedAt": "2026-12-07T01:28:00Z" }]
+            },
+            {
+              "text": "AES-256 は量子コンピューティングの進歩に対し、RSA より長期的な耐性があるとされる",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-byok-overview", "locator": "Azure Key Vault Premium", "retrievedAt": "2026-12-07T01:28:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "設定の流れ", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "Premium の Key Vault か Managed HSM に AES-256 キーを作成し、サーバーに権限を付与",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-byok-configure", "locator": "Azure Key Vault にサーバーへのアクセス許可を付与する", "retrievedAt": "2026-12-07T01:29:00Z" }]
+            },
+            {
+              "text": "キーをサーバーに追加して TDE プロテクターに設定し、TDE を有効化",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-byok-configure", "locator": "TDE プロテクターを設定する", "retrievedAt": "2026-12-07T01:29:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "AES は Key Vault Premium / Managed HSM が対象。Azure SQL Managed Instance は RSA が必須",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-byok-overview", "locator": "サポートされているキーの種類とサイズ", "retrievedAt": "2026-12-07T01:28:00Z" }]
+            },
+            {
+              "text": "対応サイズは 128 / 192 / 256 ビット。新しいプロテクターには AES-256 を推奨",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-byok-overview", "locator": "サポートされているキーの種類とサイズ", "retrievedAt": "2026-12-07T01:28:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "RSA キーとの違い", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "RSA: 2,048 / 3,072 ビット、SQL Database と Managed Instance 対応。AES: SQL Database のみ",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-byok-overview", "locator": "サポートされているキーの種類とサイズ", "retrievedAt": "2026-12-07T01:28:00Z" }]
+            },
+            {
+              "text": "AES 鍵は初回インポート後、鍵のライフサイクル操作を Key Vault 側で行う",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-byok-overview", "locator": "対称鍵(AES)鍵の鍵管理動作", "retrievedAt": "2026-12-07T01:28:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "RSA からの切り替え", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "RSA から AES へは、新しい AES-256 キーへ TDE プロテクターを手動で回転する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-byok-overview", "locator": "Azure Key Vault Premium", "retrievedAt": "2026-12-07T01:28:00Z" }]
+            },
+            {
+              "text": "ローテーションはオンライン操作で、DEK のみ再暗号化し、データベース ファイルは対象外",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-byok-overview", "locator": "Azure Key Vault Premium", "retrievedAt": "2026-12-07T01:28:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-sql-database", "term": "Azure SQL Database", "type": "product", "oneLine": { "text": "Azure 上で提供されるマネージドなリレーショナル データベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-byok-overview", "locator": "適用対象", "retrievedAt": "2026-12-07T01:28:00Z" }] } },
+        { "termKey": "tde", "term": "TDE（透過的データ暗号化）", "type": "feature", "oneLine": { "text": "保存データを暗号化して保護する、データベースの暗号化機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-byok-overview", "locator": "冒頭", "retrievedAt": "2026-12-07T01:28:00Z" }] } },
+        { "termKey": "tde-protector", "term": "TDE プロテクター", "type": "term", "oneLine": { "text": "データベース暗号化キー（DEK）を保護する、Key Vault などに置く外部キー。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-byok-overview", "locator": "概要", "retrievedAt": "2026-12-07T01:28:00Z" }] } },
+        { "termKey": "managed-hsm", "term": "Managed HSM", "type": "product", "oneLine": { "text": "ハードウェア セキュリティ モジュールでキーを保管する Azure Key Vault のサービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-byok-configure", "locator": "前提条件", "retrievedAt": "2026-12-07T01:29:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-07T01:29:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "Azure SQL Database は全リージョンで提供される基盤サービス。機能単位のリージョン制限は確認した公式ページにない",
+        "evidence": [
+          { "url": "https://learn.microsoft.com/en-us/azure/reliability/availability-service-by-category", "locator": "Foundational services", "retrievedAt": "2026-12-07T01:29:00Z" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "Azure SQL Managed Instance でも AES キーを使えますか？",
+            "a": "いいえ。対称（AES）キーの TDE は Azure SQL Database のみ対応で、Managed Instance は非対称（RSA）キーが必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-byok-overview" }]
+          },
+          {
+            "q": "AES キーはどの Key Vault に置けますか？",
+            "a": "Azure Key Vault Premium または Managed HSM に保存したキーを使えます。サイズは 128 / 192 / 256 ビットで、AES-256 が推奨です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-byok-overview" }]
+          },
+          {
+            "q": "既存の RSA キーから切り替える手順は？",
+            "a": "AES-256 キーを作成し、TDE プロテクターを手動で回転して新しいキーに切り替えます。自動回転ではキーの種類は変わりません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-byok-overview" }]
+          }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579531",
+        "learn": [
+          { "title": "顧客管理キーによる Azure SQL の透過的データ暗号化", "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-byok-overview", "locale": "ja-jp" },
+          { "title": "Key Vault のユーザー管理キーを使用して TDE を有効にする", "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-byok-configure", "locale": "ja-jp" }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
