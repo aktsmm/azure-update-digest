@@ -1,0 +1,172 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579354"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-07T00:50:00Z"
+  },
+  "slides": [
+    {
+      "key": "579354",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Azure DocumentDB が「任意のノードへのクエリ」に対応（GA）",
+        "subtitleJa": "マルチシャード クラスターのどのノードにもクエリを送れ、各ノードがルーターとして動作します",
+        "en": "Generally Available: Azure DocumentDB elasticity—query from any node"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure DocumentDB"],
+        "categories": ["databases"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "**マルチシャードの Azure DocumentDB クラスター**で、小さな読み書きを大量に処理している方", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/documentdb/query-from-any-node", "locator": "When to use query from any node", "retrievedAt": "2026-12-07T00:50:00Z" }] },
+        "change": { "text": "接続とクエリ処理の容量を、物理シャード数に応じて拡張できる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/documentdb/query-from-any-node", "locator": "冒頭", "retrievedAt": "2026-12-07T00:50:00Z" }] },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "特定ノードに CPU や接続の負荷が偏る場合に有効化を検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "before": { "text": "リクエストのルーティングは単一のコーディネーターに依存していた", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "after": { "text": "すべてのノードがリクエストを適切なシャードへルーティングでき、どのノードにクエリを送っても一貫した性能が得られる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "有効化すると全物理シャードが接続を受け付け、他のシャードへクエリをルーティング",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/documentdb/query-from-any-node", "locator": "How query from any node works", "retrievedAt": "2026-12-07T00:50:00Z" }]
+            },
+            {
+              "text": "ノードごとにポート 10260 から順に割り当て、SRV レコードが全ノードを返す",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/documentdb/query-from-any-node", "locator": "How query from any node works", "retrievedAt": "2026-12-07T00:50:00Z" }]
+            },
+            {
+              "text": "ドライバーが全ノードを自動検出し、操作を分散。接続文字列やコードの変更は不要",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/documentdb/query-from-any-node", "locator": "How query from any node works", "retrievedAt": "2026-12-07T00:50:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "設定の流れ", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "Azure portal: クラスター → [設定] → [Features] → [Query from any node] → [Enable]",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/documentdb/query-from-any-node", "locator": "Enable or disable query from any node", "retrievedAt": "2026-12-07T00:50:00Z" }]
+            },
+            {
+              "text": "CLI / REST: previewFeatures に EnableMultiServerRouting を追加（既存値も含める）",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/documentdb/query-from-any-node", "locator": "Enable or disable query from any node", "retrievedAt": "2026-12-07T00:50:00Z" }]
+            },
+            {
+              "text": "設定は作成後いつでもオンライン変更でき、アプリの再起動は不要",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/documentdb/query-from-any-node", "locator": "Enable or disable query from any node", "retrievedAt": "2026-12-07T00:50:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "物理シャード 2 以上が必要。バースト可能コンピューティングと無料枠は 1 シャードのみ",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/documentdb/query-from-any-node", "locator": "Prerequisites", "retrievedAt": "2026-12-07T00:50:00Z" }]
+            },
+            {
+              "text": "mongodb+srv:// 接続が必要。クライアント側で全ノードのポートへの送信を許可する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/documentdb/query-from-any-node", "locator": "Prerequisites", "retrievedAt": "2026-12-07T00:50:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "他機能との関係", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "高可用性: 対応。接続はプライマリ シャードへ、スタンバイは通信を処理しない",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/documentdb/query-from-any-node", "locator": "Interaction with other features", "retrievedAt": "2026-12-07T00:50:00Z" }]
+            },
+            {
+              "text": "レプリカと復元されたクラスターは、元クラスターの設定を引き継ぐ",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/documentdb/query-from-any-node", "locator": "Interaction with other features", "retrievedAt": "2026-12-07T00:50:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "シャード キーによるポイント読み取りなど、短い操作を高頻度で行うワークロード向け",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/documentdb/query-from-any-node", "locator": "When to use query from any node", "retrievedAt": "2026-12-07T00:50:00Z" }]
+            },
+            {
+              "text": "クライアントの接続数は maxPoolSize × 物理シャード数が目安。偏ったシャード キーではホット シャードが残る",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/documentdb/query-from-any-node", "locator": "Plan your client configuration", "retrievedAt": "2026-12-07T00:50:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-documentdb", "term": "Azure DocumentDB", "type": "product", "oneLine": { "text": "MongoDB ドライバーで接続して使う、Azure のマネージド ドキュメント データベース。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/documentdb/query-from-any-node", "locator": "冒頭", "retrievedAt": "2026-12-07T00:50:00Z" }] } },
+        { "termKey": "physical-shard", "term": "物理シャード", "type": "term", "oneLine": { "text": "データを分散して保持するクラスター内のノード。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/documentdb/query-from-any-node", "locator": "冒頭", "retrievedAt": "2026-12-07T00:50:00Z" }] } },
+        { "termKey": "shard-key", "term": "シャード キー", "type": "term", "oneLine": { "text": "データをどのシャードに配置するかを決めるキー。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/documentdb/query-from-any-node", "locator": "When to use query from any node", "retrievedAt": "2026-12-07T00:50:00Z" }] } },
+        { "termKey": "srv-record", "term": "SRV レコード", "type": "term", "oneLine": { "text": "mongodb+srv:// 接続文字列がノードとポートの一覧を得るために使う DNS レコード。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/documentdb/query-from-any-node", "locator": "How query from any node works", "retrievedAt": "2026-12-07T00:50:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-07T00:50:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "Azure DocumentDB は Japan East / Japan West で提供。機能単位のリージョン制限は記載されていない",
+        "evidence": [
+          { "url": "https://learn.microsoft.com/azure/documentdb/regional-availability", "locator": "Azure", "retrievedAt": "2026-12-07T00:50:00Z" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "自分のクラスターは対象ですか？",
+            "a": "物理シャードが 2 つ以上のクラスターが対象です。バースト可能コンピューティングと無料枠のクラスターは 1 シャードのみのため効果がありません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/documentdb/query-from-any-node" }]
+          },
+          {
+            "q": "有効化でアプリの変更や停止は必要ですか？",
+            "a": "接続文字列やコードの変更は不要で、設定はオンラインで変更でき再起動も不要です。ただしクライアントから全ノードのポートへ通信できる必要があります。",
+            "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/documentdb/query-from-any-node" }]
+          },
+          {
+            "q": "日本リージョンで使えますか？",
+            "a": "Azure DocumentDB は Japan East と Japan West で提供されています。この機能に固有のリージョン制限は Learn に記載されていません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/documentdb/regional-availability" }]
+          }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579354",
+        "learn": [{ "title": "Query from any node in Azure DocumentDB", "url": "https://learn.microsoft.com/en-us/azure/documentdb/query-from-any-node", "locale": "en-us" }]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
