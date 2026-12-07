@@ -1,0 +1,99 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579435"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-07T01:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "579435",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Connector Namespace のホスト型 MCP が独自イメージと Cosmos DB MCP に対応",
+        "subtitleJa": "自前のコンテナー イメージ持ち込みと構成済み Cosmos DB MCP サーバー（パブリック プレビュー）",
+        "en": "Public Preview: Bring-your-own image and Cosmos DB MCP server in Azure Connector Namespace hosted MCP"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Logic Apps"],
+        "categories": ["databases", "integration", "iot"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "AI エージェントにツールを提供したい**開発者・プラットフォーム チーム**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "ホスティング基盤を自前運用せず、独自 MCP サーバーや Cosmos DB 連携を使える", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "評価向け。運用環境のワークロードには推奨されない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-hosted-mcp", "locator": "Considerations", "retrievedAt": "2026-12-07T01:00:00Z" }] }
+      },
+      "beforeAfter": {
+        "after": { "text": "独自のコンテナー イメージで MCP サーバーをホストでき、Cosmos DB for NoSQL を照会する構成済みサーバーもデプロイできる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "独自イメージ: コンテナー イメージとして構築した MCP サーバーを実行", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-hosted-mcp", "locator": "サポートされているサーバー", "retrievedAt": "2026-12-07T01:00:00Z" }] },
+            { "text": "Cosmos DB MCP: DB・コンテナー・ドキュメント構造を検出し、データを照会", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-hosted-mcp", "locator": "サポートされているサーバー", "retrievedAt": "2026-12-07T01:00:00Z" }] },
+            { "text": "プラットフォームがスケーリング・正常性監視・認証を処理", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-hosted-mcp", "locator": "ホストされる MCP サーバーとは", "retrievedAt": "2026-12-07T01:00:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "運用環境のワークロードには非推奨。プレビュー中に重大な変更の可能性", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-hosted-mcp", "locator": "Considerations", "retrievedAt": "2026-12-07T01:00:00Z" }] },
+            { "text": "プレビュー リージョンは限定的。コールド スタートの遅延が出ることがある", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-hosted-mcp", "locator": "Considerations", "retrievedAt": "2026-12-07T01:00:00Z" }] },
+            { "text": "環境変数などの構成は利用者側で正しく設定する必要がある", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-hosted-mcp", "locator": "Considerations", "retrievedAt": "2026-12-07T01:00:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "受信認証は Microsoft Entra ID。VS Code の GitHub Copilot はそのまま接続可能", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-hosted-mcp", "locator": "受信認証", "retrievedAt": "2026-12-07T01:00:00Z" }] },
+            { "text": "下流サービスへはマネージド ID または On-Behalf-Of で認証", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/hosted-mcp-dev-guide", "locator": "Authentication", "retrievedAt": "2026-12-07T01:00:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "mcp", "term": "MCP", "type": "term", "oneLine": { "text": "Model Context Protocol。AI エージェントがツールやデータに接続するためのプロトコル。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/hosted-mcp-dev-guide", "locator": "冒頭", "retrievedAt": "2026-12-07T01:00:00Z" }] } },
+        { "termKey": "connector-namespace", "term": "Connector Namespace", "type": "product", "oneLine": { "text": "ホスト型 MCP サーバーのネットワークやライフサイクルを管理する親リソース。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-hosted-mcp", "locator": "ホストされる MCP サーバーとは", "retrievedAt": "2026-12-07T01:00:00Z" }] } },
+        { "termKey": "hosted-mcp", "term": "ホスト型 MCP サーバー", "type": "feature", "oneLine": { "text": "カタログまたは持ち込んだイメージの MCP サーバーを、基盤が動かす仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-hosted-mcp", "locator": "MCP サーバーの種類", "retrievedAt": "2026-12-07T01:00:00Z" }] } },
+        { "termKey": "cosmos-nosql", "term": "Azure Cosmos DB for NoSQL", "type": "product", "oneLine": { "text": "Cosmos DB MCP サーバーが照会の対象とするデータベース API。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-hosted-mcp", "locator": "サポートされているサーバー", "retrievedAt": "2026-12-07T01:00:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-07T01:00:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579435",
+        "learn": [
+          { "title": "コネクターネームスペースにおけるホストMCPサーバー(プレビュー)", "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-hosted-mcp", "locale": "ja-jp" },
+          { "title": "ホストされている MCP サーバーの開発者ガイド (プレビュー)", "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/hosted-mcp-dev-guide", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "本番で使えますか？",
+            "a": "プレビュー中は運用環境のワークロードに推奨されておらず、マイルストーン間で重大な変更が行われる可能性があります。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-hosted-mcp" }]
+          },
+          {
+            "q": "どう認証されますか？",
+            "a": "受信は Microsoft Entra ID の OAuth ベース認証です。下流サービスにはマネージド ID または On-Behalf-Of を使います。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/hosted-mcp-dev-guide" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
