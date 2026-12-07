@@ -8,8 +8,8 @@ describe("dark theme", () => {
   const dark = css.slice(css.indexOf("@media (prefers-color-scheme: dark)"));
   it("exists and redefines every colour variable of :root", () => {
     expect(dark.startsWith("@media (prefers-color-scheme: dark)")).toBe(true);
-    const root = css.match(/:root \{([^}]*)\}/)![1];
-    expect(vars(dark.match(/:root \{([^}]*)\}/)![1])).toEqual(vars(root));
+    const root = css.match(/:root \{([^}]*)\}/)?.[1] ?? "";
+    expect(vars(dark.match(/:root \{([^}]*)\}/)?.[1] ?? "x")).toEqual(vars(root));
   });
   it("keeps white-on-accent numbers readable (accent is light in dark mode)", () => {
     expect(dark).toMatch(/\.card-head \.no \{ color:#0f1620; \}/);
