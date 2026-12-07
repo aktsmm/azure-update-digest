@@ -1,0 +1,147 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578989"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-07T23:40:00Z"
+  },
+  "slides": [
+    {
+      "key": "578989",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Durable Task Scheduler に「タスク キュー」（プレビュー）",
+        "subtitleJa": "名前付きキューごとに、作業項目のディスパッチ レートを設定できます",
+        "en": "Public Preview: Task Queues for Azure Functions durable task scheduler"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure Functions"],
+        "categories": ["compute", "containers", "iot"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "**Durable Task Scheduler で複数のワークロードを動かしている**方", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "ワークロードごとにスループットの上限を割り当てて、ペースを調整できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "下流サービスの制限が厳しいワークロードがあれば評価", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "タスク ハブ内に名前付きキューを作り、オーケストレーションとアクティビティが共有する毎秒のディスパッチ レートを設定できる。関数名は変えずに済む",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "キューはタスク ハブ配下に作成し、actionsPerSecond で配信速度を設定",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-task-queues", "locator": "タスクキューの仕組み", "retrievedAt": "2026-12-08T00:00:00Z" }]
+            },
+            {
+              "text": "開始時に DTS_TaskQueue タグでキュー名を指定して選択する",
+              "origin": "mrc", "assertion": "fact", "verification": "source-only"
+            },
+            {
+              "text": "アクティビティとサブオーケストレーションは親のキューを継承",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-task-queues", "locator": "タスクキューの仕組み", "retrievedAt": "2026-12-08T00:00:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "制御するのはディスパッチ レートで、実行の同時実行数ではない",
+              "origin": "mrc", "assertion": "fact", "verification": "source-only"
+            },
+            {
+              "text": "作業項目フィルターを使うワーカーはキューの作業を受け取れない",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-task-queues", "locator": "対象となる作業者を設定", "retrievedAt": "2026-12-08T00:00:00Z" }]
+            },
+            {
+              "text": "管理 API バージョン 2026-07-01-preview 以降が必要。エンティティは対象外",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-task-queues", "locator": "Note / タスクキューの仕組み", "retrievedAt": "2026-12-08T00:00:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "レート制限付きの下流サービスを呼ぶバッチ処理のペース調整に使える",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-task-queues", "locator": "冒頭", "retrievedAt": "2026-12-08T00:00:00Z" }]
+            },
+            {
+              "text": "計算の予約・物理的な分離・キュー間の優先順位付けは提供されない",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-task-queues", "locator": "タスクキューの仕組み", "retrievedAt": "2026-12-08T00:00:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "termKey": "durable-task-scheduler", "term": "Durable Task Scheduler", "type": "product",
+          "oneLine": { "text": "Azure で永続的な実行を提供し、Durable Functions に推奨されるストレージ プロバイダー。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler", "locator": "冒頭", "retrievedAt": "2026-12-08T00:00:00Z" }] }
+        },
+        {
+          "termKey": "task-hub", "term": "タスク ハブ", "type": "feature",
+          "oneLine": { "text": "オーケストレーションとエンティティのインスタンスを入れる論理コンテナー。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler", "locator": "複数のタスク ハブ", "retrievedAt": "2026-12-08T00:00:00Z" }] }
+        },
+        {
+          "termKey": "task-queue", "term": "タスク キュー", "type": "feature",
+          "oneLine": { "text": "タスク ハブ内で作業をグループ化し、ワーカーへの配信速度を制御できる仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-task-queues", "locator": "冒頭", "retrievedAt": "2026-12-08T00:00:00Z" }] }
+        },
+        {
+          "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label",
+          "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-08T00:00:00Z" }] }
+        }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578989",
+        "learn": [
+          { "title": "Durable Task Scheduler (プレビュー) でタスク キューを使用する", "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-task-queues", "locale": "ja-jp" },
+          { "title": "耐久性のあるタスクスケジューラ", "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "レートは実行の同時実行数を制限しますか？",
+            "a": "いいえ。制御するのは作業項目のディスパッチ レートで、実行の同時実行数ではありません。",
+            "evidence": [{ "url": "https://azure.microsoft.com/updates?id=578989" }, { "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-task-queues", "locator": "タスクキューの仕組み", "retrievedAt": "2026-12-08T00:00:00Z" }]
+          },
+          {
+            "q": "使うための前提条件は？",
+            "a": "既存のスケジューラとタスク ハブ、キュー管理の権限、タグ対応の SDK、作業項目フィルターなしのワーカーが必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-task-queues", "locator": "Prerequisites", "retrievedAt": "2026-12-08T00:00:00Z" }]
+          },
+          {
+            "q": "存在しないキュー名を指定するとどうなりますか？",
+            "a": "通常のタスク ハブ ルーティングが使われ、レート制限は適用されません。先にキューを作成してください。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-task-queues", "locator": "対象となる作業者を設定", "retrievedAt": "2026-12-08T00:00:00Z" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
