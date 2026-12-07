@@ -1,0 +1,102 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579226"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-07T00:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "579226",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Oracle から Azure HorizonDB へのデータ移行に DMS が対応",
+        "subtitleJa": "Azure Database Migration Service で Oracle のデータを移行（パブリック プレビュー）",
+        "en": "Public Preview: Migrate Oracle databases to Azure HorizonDB using Azure Database Migration Service"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "modifiedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure HorizonDB"],
+        "categories": ["databases"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "**Oracle から Azure HorizonDB への移行**を検討している DB 管理者・移行担当者", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "独自のデータ移行処理を作らず、1 つの画面で設定から進行状況の確認まで行える", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "移行を計画する場合は、まずオフライン移行をリハーサルして所要時間を確認する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/migrate/how-to-migrate-oracle-to-horizondb", "locator": "概要", "retrievedAt": "2026-12-07T00:00:00Z" }] }
+      },
+      "beforeAfter": {
+        "after": { "text": "Oracle のスキーマ変換後、DMS でソース・ターゲットの設定、スキーマ選択、データ転送、進行状況の追跡を行える", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Azure ポータルで Oracle から HorizonDB へオフライン移行（スナップショット方式）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/migrate/how-to-migrate-oracle-to-horizondb", "locator": "概要", "retrievedAt": "2026-12-07T00:00:00Z" }] },
+            { "text": "移行元は Oracle Database 19c 以降。移行単位は Oracle スキーマ", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/migrate/how-to-migrate-oracle-to-horizondb", "locator": "サポートされている構成とリージョン", "retrievedAt": "2026-12-07T00:00:00Z" }] },
+            { "text": "接続はパブリック／プライベート、Oracle へは TCP／TCPS に対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/migrate/how-to-migrate-oracle-to-horizondb", "locator": "接続を構成します", "retrievedAt": "2026-12-07T00:00:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "スナップショット後にソースへ加えた変更は同期されない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/migrate/how-to-migrate-oracle-to-horizondb", "locator": "概要", "retrievedAt": "2026-12-07T00:00:00Z" }] },
+            { "text": "個々のテーブルは選べない。スキーマ単位での選択のみ", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/migrate/how-to-migrate-oracle-to-horizondb", "locator": "サポートされている構成とリージョン", "retrievedAt": "2026-12-07T00:00:00Z" }] },
+            { "text": "事前にスキーマ変換と移行先スキーマのデプロイが必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/migrate/how-to-migrate-oracle-to-horizondb", "locator": "サポートされている構成とリージョン", "retrievedAt": "2026-12-07T00:00:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "コピー・検証・切り替え中はアプリが使えない。停止時間を見積もる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/migrate/how-to-migrate-oracle-to-horizondb", "locator": "概要", "retrievedAt": "2026-12-07T00:00:00Z" }] },
+            { "text": "移行用の Oracle アカウントには広範な特権が必要。範囲を DBA と確認", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/migrate/how-to-migrate-oracle-to-horizondb", "locator": "Oracle ソースを準備する", "retrievedAt": "2026-12-07T00:00:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "dms", "term": "Azure Database Migration Service", "type": "product", "oneLine": { "text": "データベース間でデータを移動するマネージド移行サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/migrate/how-to-migrate-oracle-to-horizondb", "locator": "冒頭", "retrievedAt": "2026-12-07T00:00:00Z" }] } },
+        { "termKey": "horizondb", "term": "Azure HorizonDB", "type": "product", "oneLine": { "text": "PostgreSQL をベースにした、フルマネージドのクラウド ネイティブ データベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/horizondb/overview/overview", "locator": "What is Azure HorizonDB?", "retrievedAt": "2026-12-07T00:00:00Z" }] } },
+        { "termKey": "offline-migration", "term": "オフライン移行", "type": "term", "oneLine": { "text": "移行中はソースを変更するアプリを停止し、ある時点のスナップショットをコピーする方式。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/migrate/how-to-migrate-oracle-to-horizondb", "locator": "冒頭", "retrievedAt": "2026-12-07T00:00:00Z" }] } },
+        { "termKey": "schema-conversion", "term": "スキーマ変換", "type": "term", "oneLine": { "text": "Oracle のスキーマ オブジェクトを移行先で使える形に変換してデプロイすること。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/migrate/how-to-migrate-oracle-to-horizondb", "locator": "HorizonDB ターゲットを準備する", "retrievedAt": "2026-12-07T00:00:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-07T00:00:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-east",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "DMS の対応リージョンに日本東部を含む。HorizonDB も日本東部で提供（日本西部は一覧に含まれない）",
+        "evidence": [
+          { "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/migrate/how-to-migrate-oracle-to-horizondb", "locator": "サポートされている構成とリージョン", "retrievedAt": "2026-12-07T00:00:00Z" },
+          { "url": "https://learn.microsoft.com/azure/horizondb/overview/overview", "locator": "Azure regions", "retrievedAt": "2026-12-07T00:00:00Z" }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579226",
+        "learn": [
+          { "title": "Azure Database Migration Serviceを使用して Oracle データを Azure HorizonDB に移行する", "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/migrate/how-to-migrate-oracle-to-horizondb", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          { "q": "移行方式は何に対応していますか？", "a": "Azure ポータルでのオフライン移行です。スナップショット後にソースへ加えた変更は同期されません。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/migrate/how-to-migrate-oracle-to-horizondb", "locator": "概要", "retrievedAt": "2026-12-07T00:00:00Z" }] },
+          { "q": "移行元の Oracle の要件は？", "a": "Oracle Database 19c 以降が対象です。移行はスキーマ単位で、事前にスキーマ変換が必要です。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/migrate/how-to-migrate-oracle-to-horizondb", "locator": "サポートされている構成とリージョン", "retrievedAt": "2026-12-07T00:00:00Z" }] },
+          { "q": "日本リージョンで使えますか？", "a": "DMS の対応リージョンに日本東部が含まれ、HorizonDB も日本東部で提供されています。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/migrate/how-to-migrate-oracle-to-horizondb", "locator": "サポートされている構成とリージョン", "retrievedAt": "2026-12-07T00:00:00Z" }, { "url": "https://learn.microsoft.com/azure/horizondb/overview/overview", "locator": "Azure regions", "retrievedAt": "2026-12-07T00:00:00Z" }] }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
