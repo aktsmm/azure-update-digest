@@ -1,0 +1,114 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579540"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-07T01:40:00Z"
+  },
+  "slides": [
+    {
+      "key": "579540",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Azure HorizonDB の保存データ暗号化でカスタマー マネージド キーを利用可能に",
+        "subtitleJa": "キーを自分の Key Vault で管理し、ローテーションやアクセス取り消しを制御（パブリック プレビュー）",
+        "en": "Public Preview: Encryption at rest with customer-managed keys in Azure HorizonDB"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure HorizonDB"],
+        "categories": ["databases"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "暗号化キーを自社で管理したい**Azure HorizonDB の利用者**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "既定のサービスマネージド キーに加え、自分のキーで保存データを暗号化できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "キー管理が要件の場合のみ、新規クラスター作成時に CMK を選択して評価する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/security/security-data-encryption", "locator": "カスタマー マネージド キーの制限事項", "retrievedAt": "2026-12-07T01:36:00Z" }] }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "Azure Key Vault のキーでクラスターを暗号化でき、キーのローテーションやアクセス取り消しを自分で制御できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "既定は SMK。CMK ではキーのライフサイクルとローテーションを自社ポリシーで管理", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/security/security-data-encryption", "locator": "各モードによって提供される利点", "retrievedAt": "2026-12-07T01:36:00Z" }] },
+            { "text": "キーへのアクセスを取り消すと、クラスターは暗号化データにアクセスできなくなる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/security/security-data-encryption", "locator": "アクセス不能なクラスター", "retrievedAt": "2026-12-07T01:36:00Z" }] },
+            { "text": "バージョンレス キー URI で、新しいキー バージョンを 1 時間以内に自動検出", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/security/security-data-encryption", "locator": "キー バージョンの自動更新", "retrievedAt": "2026-12-07T01:36:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "クラスター作成時のみ設定可能。作成後の追加や SMK への変更は不可", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/security/security-data-encryption", "locator": "カスタマー マネージド キーの制限事項", "retrievedAt": "2026-12-07T01:36:00Z" }] },
+            { "text": "Managed HSM、geo 冗長バックアップ、テナント間 CMK は未対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/security/security-data-encryption", "locator": "カスタマー マネージド キーの制限事項", "retrievedAt": "2026-12-07T01:36:00Z" }] },
+            { "text": "プレビューは SLA の対象外で、サポートはベスト エフォート", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/security/security-data-encryption", "locator": "Note", "retrievedAt": "2026-12-07T01:36:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "Key Vault は同一リージョン・同一テナントで、論理削除と消去保護、4,096 ビット RSA キーが必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/security/security-configure-data-encryption", "locator": "カスタマー マネージド キーの前提条件", "retrievedAt": "2026-12-07T01:36:00Z" }] },
+            { "text": "キーやアクセス権を誤って無効化すると接続を拒否するため、運用手順を整えて検証する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-horizondb", "term": "Azure HorizonDB", "type": "product", "oneLine": { "text": "PostgreSQL をベースにした、クラウドネイティブでフル マネージドのデータベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/horizondb/overview/overview", "locator": "冒頭", "retrievedAt": "2026-12-07T01:36:00Z" }] } },
+        { "termKey": "cmk", "term": "カスタマー マネージド キー (CMK)", "type": "feature", "oneLine": { "text": "自分で所有・管理する暗号化キーを使い、暗号化を詳細に制御するモード。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/security/security-data-encryption", "locator": "SMK または CMK を使用した保存時の暗号化", "retrievedAt": "2026-12-07T01:36:00Z" }] } },
+        { "termKey": "smk", "term": "サービスマネージド キー (SMK)", "type": "term", "oneLine": { "text": "サービスが自動的に管理する暗号化キーを使う、既定の暗号化モード。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/security/security-data-encryption", "locator": "SMK または CMK を使用した保存時の暗号化", "retrievedAt": "2026-12-07T01:36:00Z" }] } },
+        { "termKey": "azure-key-vault", "term": "Azure Key Vault", "type": "product", "oneLine": { "text": "RSA 暗号化キーなどを安全に保管する、クラウドベースの外部キー管理システム。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/security/security-data-encryption", "locator": "カスタマー マネージド キーの要件", "retrievedAt": "2026-12-07T01:36:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-07T01:36:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-east",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "Azure HorizonDB の提供リージョンに Japan East が含まれる",
+        "evidence": [{ "url": "https://learn.microsoft.com/azure/horizondb/overview/overview", "locator": "Azure regions", "retrievedAt": "2026-12-07T01:36:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579540",
+        "learn": [
+          { "title": "Azure HorizonDB での保存データの暗号化", "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/security/security-data-encryption", "locale": "ja-jp" },
+          { "title": "Azure HorizonDB で保存データ暗号化を設定する", "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/security/security-configure-data-encryption", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "既存のクラスターで CMK に切り替えられますか？",
+            "a": "いいえ。CMK はクラスター作成時のみ構成でき、既存クラスターへの追加や作成後の SMK への変更はできません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/security/security-data-encryption", "locator": "カスタマー マネージド キーの制限事項", "retrievedAt": "2026-12-07T01:36:00Z" }]
+          },
+          {
+            "q": "どのようなキーと Key Vault が必要ですか？",
+            "a": "4,096 ビットの RSA または RSA-HSM キーと、同一リージョン・同一テナントで論理削除と消去保護を有効にした Key Vault が必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/security/security-configure-data-encryption", "locator": "カスタマー マネージド キーの前提条件", "retrievedAt": "2026-12-07T01:36:00Z" }]
+          },
+          {
+            "q": "キーにアクセスできなくなるとどうなりますか？",
+            "a": "クラスターは Inaccessible 状態になり接続を拒否します。キーへのアクセスを復元すると自動的に回復します（最大約 60 分）。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/security/security-data-encryption", "locator": "アクセス不能なクラスター", "retrievedAt": "2026-12-07T01:36:00Z" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
