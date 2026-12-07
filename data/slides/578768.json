@@ -1,0 +1,159 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578768"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-07T00:10:00Z"
+  },
+  "slides": [
+    {
+      "key": "578768",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Durable Task Scheduler のカスタマー マネージド キーが GA に",
+        "subtitleJa": "Dedicated SKU のスケジューラ データを、自社の Key Vault / Managed HSM のキーで保護できます",
+        "en": "Generally Available: Customer-managed keys for Azure Functions durable task scheduler"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "September" }],
+        "status": "Launched",
+        "products": ["Azure Functions"],
+        "categories": ["compute", "containers", "iot"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "**Dedicated SKU の Durable Task Scheduler** を使い、自社管理の暗号化キーが必要な方", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "職務分離・キー アクセスの集中監査・キー ローテーション ポリシーを自社で管理できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "自社キーでの管理が要件なら構成を検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "Azure Key Vault または Azure Managed HSM の自社キーで、スケジューラの保存データを保護できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "既定では保存データを暗号化。カスタマー マネージド キーで自社のキーを使用可能",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-customer-managed-keys", "locator": "冒頭", "retrievedAt": "2026-12-07T00:09:00Z" }]
+            },
+            {
+              "text": "キーは Azure Key Vault / Managed HSM に保管。バージョンなし URI で自動回転にも対応",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-customer-managed-keys", "locator": "キーを準備する", "retrievedAt": "2026-12-07T00:09:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "設定の流れ", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "スケジューラのサービス ID にキー アクセス権を付与し、子リソース transparentDataEncryptions/default を構成",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-customer-managed-keys", "locator": "カスタマー マネージド キーを構成する", "retrievedAt": "2026-12-07T00:09:00Z" }]
+            },
+            {
+              "text": "構成方法は ARM REST API、az rest、Bicep。更新は非同期で provisioningState で確認",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-customer-managed-keys", "locator": "構成を確認する", "retrievedAt": "2026-12-07T00:09:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "Dedicated SKU のみ対象。キーは RSA / RSA-HSM（2,048 / 3,072 ビット）、ソフト削除とパージ保護が必須",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-customer-managed-keys", "locator": "主な要件 / 重要な考慮事項", "retrievedAt": "2026-12-07T00:09:00Z" }]
+            },
+            {
+              "text": "ファイアウォール有効な Key Vault / Managed HSM のキーは、信頼済みサービスのバイパスを許可しても未対応",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-customer-managed-keys", "locator": "主な要件（Note）", "retrievedAt": "2026-12-07T00:09:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "似た機能との違い", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "Microsoft マネージド暗号化（既定）: Microsoft がキーを管理 / カスタマー マネージド キー: 自社で作成・保護・回転",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-customer-managed-keys", "locator": "冒頭 / Microsoftマネージド暗号化に戻す", "retrievedAt": "2026-12-07T00:09:00Z" }]
+            },
+            {
+              "text": "元に戻すには transparentDataEncryptions/default 子リソースを削除する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-customer-managed-keys", "locator": "Microsoftマネージド暗号化に戻す", "retrievedAt": "2026-12-07T00:09:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "職務分離やキー操作の監査が要件のワークフローで、自社キーによる統制を行いたい場合", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            {
+              "text": "キーの無効化・削除・失効はスケジューラの可用性に影響するため、キーとアクセス権を維持する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-customer-managed-keys", "locator": "重要な考慮事項", "retrievedAt": "2026-12-07T00:09:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "durable-task-scheduler", "term": "Durable Task Scheduler", "type": "product", "oneLine": { "text": "耐久性のある実行を提供する、Durable Functions などに推奨されるマネージド バックエンド。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler", "locator": "冒頭", "retrievedAt": "2026-12-07T00:09:00Z" }] } },
+        { "termKey": "dedicated-sku", "term": "Dedicated SKU", "type": "term", "oneLine": { "text": "スケジューラの 2 つの課金 SKU のうち、専用 SKU の側（もう一方は従量課金 SKU）。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler", "locator": "サポートされている SKU", "retrievedAt": "2026-12-07T00:09:00Z" }] } },
+        { "termKey": "customer-managed-key", "term": "カスタマー マネージド キー", "type": "feature", "oneLine": { "text": "Key Vault / Managed HSM で自分が所有するキーを、データ暗号化に使う仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-customer-managed-keys", "locator": "冒頭", "retrievedAt": "2026-12-07T00:09:00Z" }] } },
+        { "termKey": "managed-hsm", "term": "Azure Managed HSM", "type": "product", "oneLine": { "text": "暗号化キーを保管するための、Azure のマネージド HSM サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-customer-managed-keys", "locator": "キーを準備する", "retrievedAt": "2026-12-07T00:09:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-07T00:09:00Z" }] } }
+      ],
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "従量課金 SKU のスケジューラでも使えますか？",
+            "a": "使えません。カスタマー マネージド キーは Dedicated SKU のスケジューラのみ対応で、従量課金 SKU の要求は検証に失敗します。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-customer-managed-keys" }]
+          },
+          {
+            "q": "ファイアウォール有効な Key Vault のキーは使えますか？",
+            "a": "現在は未対応です。「信頼された Microsoft サービスによるバイパスを許可」を有効にしても同様です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-customer-managed-keys" }]
+          },
+          {
+            "q": "キーの自動ローテーションは使えますか？",
+            "a": "バージョンを含まないキー URI を指定し autoRotationEnabled を有効にすると、自動回転に対応できます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-customer-managed-keys" }]
+          },
+          {
+            "q": "後から Microsoft マネージド暗号化に戻せますか？",
+            "a": "transparentDataEncryptions/default 子リソースを削除すると、Microsoft マネージド暗号化に戻せます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-customer-managed-keys" }]
+          }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578768",
+        "learn": [
+          { "title": "Durable Task Schedulerの顧客管理キーの設定", "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler-customer-managed-keys", "locale": "ja-jp" },
+          { "title": "耐久性のあるタスクスケジューラ", "url": "https://learn.microsoft.com/ja-jp/azure/durable-task/scheduler/durable-task-scheduler", "locale": "ja-jp" }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
