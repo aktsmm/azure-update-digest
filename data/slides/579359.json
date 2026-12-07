@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579359"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-07T01:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "579359",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Azure SQL の 2026 年 11 月中旬アップデート（プレビュー）",
+        "subtitleJa": "SSMS の dacpac/bacpac ウィザードや TDE スキャンの一時停止・再開など",
+        "en": "Public Preview: Azure SQL updates for mid-November 2026"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure SQL Database", "Azure SQL Managed Instance"],
+        "categories": ["databases", "ops-governance"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "**Azure SQL Database / SQL Managed Instance** の運用者と SSMS 利用者", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "運用・開発作業の負荷軽減や不変バックアップなど複数の機能が追加された", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "該当機能が必要なら検証環境で評価", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "SSMS の新しい Create / Apply ウィザードで .dacpac / .bacpac を扱え、TDE の暗号化スキャンを一時停止・再開できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "今回の更新内容", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "SSMS: Create / Apply ウィザードが従来の複数ウィザードを置き換え", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "TDE スキャンの一時停止・再開、MI の LTR バックアップの不変性設定", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "AI 支援のクエリ チューニング、SSMS の GitHub Copilot BYOM・新チャット", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "TDE スキャン一時停止の制約", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "Azure SQL Database のプレビュー機能。SQL Managed Instance は非対応",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-tde-overview", "locator": "TDEスキャンを一時停止して再開する", "retrievedAt": "2026-12-07T01:00:00Z" }]
+            },
+            {
+              "text": "操作は Azure portal・T-SQL・REST API。PowerShell と CLI は非対応",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-tde-overview", "locator": "TDEスキャンを一時停止して再開する", "retrievedAt": "2026-12-07T01:00:00Z" }]
+            }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "TDE の一時停止中も新規・変更ページは暗号化され、再開は最後の耐久チェックポイントから",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-tde-overview", "locator": "TDEスキャンを一時停止して再開する", "retrievedAt": "2026-12-07T01:00:00Z" }]
+            },
+            { "text": "高負荷時間帯の TDE 切り替えを検証環境で試し、影響を確認する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-sql-database", "term": "Azure SQL Database", "type": "product", "oneLine": { "text": "Azure 上で提供される、管理された SQL のデータベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-tde-overview", "locator": "冒頭", "retrievedAt": "2026-12-07T01:00:00Z" }] } },
+        { "termKey": "azure-sql-managed-instance", "term": "Azure SQL Managed Instance", "type": "product", "oneLine": { "text": "Azure 上で提供される、SQL Server と高い互換性を持つ管理型のインスタンス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-tde-overview", "locator": "冒頭", "retrievedAt": "2026-12-07T01:00:00Z" }] } },
+        { "termKey": "tde", "term": "TDE（透過的なデータ暗号化）", "type": "feature", "oneLine": { "text": "データを静止時に暗号化して保護する機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-tde-overview", "locator": "冒頭", "retrievedAt": "2026-12-07T01:00:00Z" }] } },
+        { "termKey": "tde-scan", "term": "TDE スキャン", "type": "term", "oneLine": { "text": "TDE の有効化・無効化時にバックグラウンドで実行される暗号化または復号のスキャン。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-tde-overview", "locator": "TDEスキャンを一時停止して再開する", "retrievedAt": "2026-12-07T01:00:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "全 Azure 顧客が GA の前に評価とフィードバックのために使える段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-07T01:00:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "Azure SQL Database / Managed Instance は全リージョンで提供される基盤サービス。個別機能のプレビューは対象リージョンが限られる場合がある",
+        "evidence": [
+          { "url": "https://learn.microsoft.com/en-us/azure/reliability/availability-service-by-category", "locator": "Foundational services", "retrievedAt": "2026-12-07T01:00:00Z" }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579359",
+        "learn": [{ "title": "SQLデータベースおよびSQL Managed Instanceにおける透過的なデータ暗号化", "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-tde-overview", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "TDE スキャンの一時停止は Managed Instance でも使えますか？",
+            "a": "いいえ。現在は Azure SQL Database のプレビュー機能で、SQL Managed Instance ではサポートされていません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-tde-overview" }]
+          },
+          {
+            "q": "一時停止中、新しいデータは暗号化されますか？",
+            "a": "はい。スキャン停止中も新規・変更ページはディスク書き込み前に暗号化され、再開は最後の耐久チェックポイントからです。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-tde-overview" }]
+          },
+          {
+            "q": "PowerShell や CLI から操作できますか？",
+            "a": "プレビュー中は Azure portal、T-SQL、REST API が対象で、Azure PowerShell と Azure CLI は未対応です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/transparent-data-encryption-tde-overview" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
