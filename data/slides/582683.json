@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": { "mode": "ids", "basis": "created", "ids": ["582683"], "coverage": "complete", "snapshotAt": "2026-12-06T23:55:00Z" },
+  "slides": [
+    {
+      "key": "582683",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Azure Monitor pipeline で OpenTelemetry データをマネージド収集",
+        "subtitleJa": "OTel のログ・メトリック・トレースを大規模に収集して Azure Monitor へ（パブリック プレビュー）",
+        "en": "Public Preview: Managed At-Scale OpenTelemetry Data Collection using Azure Monitor pipeline"
+      },
+      "meta": {
+        "publishedJst": "2026-12-04",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure Monitor"],
+        "categories": ["ops-governance", "devtools"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "OpenTelemetry で計装し、テレメトリを **Azure Monitor** に集約したい運用・開発チーム", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "OSS や他社のコレクターを自前運用せず、Microsoft マネージドで収集できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "OTel 収集を検討中なら検証環境で評価（プレビュー）", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "before": { "text": "OTel の大規模収集には、OSS の OpenTelemetry Collector やサードパーティ製コレクターの運用・保守が必要になりがちだった", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "after": { "text": "Azure Monitor pipeline が、OTel 計装から大規模収集、Azure Monitor での分析までを Microsoft マネージドでつなぐ", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "OTel のログ・メトリック・トレースを OTLP/gRPC で受信し、Azure Monitor へ送信", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/data-collection/pipeline-open-telemetry", "locator": "冒頭", "retrievedAt": "2026-12-06T23:55:00Z" }] },
+            { "text": "ログとトレースは Log Analytics の OTel テーブル、メトリックは Azure Monitor ワークスペースへ", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/data-collection/pipeline-open-telemetry", "locator": "信号の表", "retrievedAt": "2026-12-06T23:55:00Z" }] },
+            { "text": "クライアント側でフィルター・整形でき、永続バッファリングで接続断に備える", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/data-collection/pipeline-overview", "locator": "主な機能", "retrievedAt": "2026-12-06T23:55:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "対象は Arc 対応 Kubernetes、Azure の Linux VM、Arc 対応 Linux サーバー（プレビュー）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/data-collection/pipeline-open-telemetry", "locator": "冒頭", "retrievedAt": "2026-12-06T23:55:00Z" }] },
+            { "text": "KQL 変換によるフィルター・整形は OTel ログのみ。メトリックとトレースには非対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/data-collection/pipeline-open-telemetry", "locator": "データの処理と検証", "retrievedAt": "2026-12-06T23:55:00Z" }] },
+            { "text": "Azure ポータルは従来モデル用。新規構成は CLI／ARM テンプレートで行う", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/data-collection/pipeline-overview", "locator": "パイプラインの構成", "retrievedAt": "2026-12-06T23:55:00Z" }] }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "既存の OTel 計装と送信先テーブルが要件に合うか、検証環境で確認する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        },
+        {
+          "id": "compare", "heading": "Azure Monitor エージェントとの違い", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "エージェントは各マシン上で収集。パイプラインは多数のソースを一元的に受信", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/data-collection/pipeline-overview", "locator": "比較", "retrievedAt": "2026-12-06T23:55:00Z" }] },
+            { "text": "両者は併用でき、エージェントを実行できない機器のデータも受信できる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/data-collection/pipeline-overview", "locator": "比較", "retrievedAt": "2026-12-06T23:55:00Z" }] }
+          ]
+        },
+        {
+          "id": "usage", "heading": "構成の流れ", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "設定 DCR とデータフロー DCR を Arc 拡張機能に関連付けて構成する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/data-collection/pipeline-overview", "locator": "パイプラインの構成", "retrievedAt": "2026-12-06T23:55:00Z" }] },
+            { "text": "Kubernetes の例は既定で mTLS が必要。クライアントはサーバー CA を信頼する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/data-collection/pipeline-open-telemetry", "locator": "コレクションを構成する", "retrievedAt": "2026-12-06T23:55:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-monitor-pipeline", "term": "Azure Monitor pipeline", "type": "product", "oneLine": { "text": "データ ソースの近くでテレメトリをフィルター・変換・集計し、Azure Monitor に送る仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/data-collection/pipeline-overview", "locator": "冒頭", "retrievedAt": "2026-12-06T23:55:00Z" }] } },
+        { "termKey": "opentelemetry", "term": "OpenTelemetry（OTel）", "type": "term", "oneLine": { "text": "ログ、メトリック、トレースを扱う、テレメトリ収集のオープンな標準。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/data-collection/pipeline-overview", "locator": "冒頭", "retrievedAt": "2026-12-06T23:55:00Z" }] } },
+        { "termKey": "otlp", "term": "OTLP", "type": "term", "oneLine": { "text": "OpenTelemetry のデータを受け渡すための標準プロトコル。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/data-collection/pipeline-overview", "locator": "冒頭", "retrievedAt": "2026-12-06T23:55:00Z" }] } },
+        { "termKey": "dcr", "term": "DCR（データ収集ルール）", "type": "term", "oneLine": { "text": "収集するデータと送信先を記述する Azure Monitor の構成。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/data-collection/pipeline-overview", "locator": "パイプラインの構成", "retrievedAt": "2026-12-06T23:55:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-06T23:55:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "Arc 対応 Kubernetes 向け拡張機能の提供リージョンに東日本・西日本が含まれる",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/data-collection/pipeline-support", "locator": "DCR ベースの Kubernetes デプロイでサポートされているリージョン", "retrievedAt": "2026-12-06T23:55:00Z" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "どの環境で使えますか？",
+            "a": "Arc 対応 Kubernetes、Azure の Linux VM、Arc 対応 Linux サーバーで、いずれもプレビューです。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/data-collection/pipeline-support", "locator": "デプロイ プラットフォーム", "retrievedAt": "2026-12-06T23:55:00Z" }]
+          },
+          {
+            "q": "日本リージョンで使えますか？",
+            "a": "Kubernetes 向け拡張機能の提供リージョンに東日本と西日本が含まれます。プレビュー中は宛先ワークスペースと同じリージョンに DCR を置きます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/data-collection/pipeline-support", "locator": "サポートされているリージョン", "retrievedAt": "2026-12-06T23:55:00Z" }]
+          },
+          {
+            "q": "Azure Monitor エージェントは不要になりますか？",
+            "a": "用途が異なり、併用できます。個々のリソース近くはエージェント、一元的な処理はパイプラインが担います。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/data-collection/pipeline-overview", "locator": "比較", "retrievedAt": "2026-12-06T23:55:00Z" }]
+          }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=582683",
+        "learn": [
+          { "title": "Azure Monitor パイプラインによる OpenTelemetry の収集", "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/data-collection/pipeline-open-telemetry", "locale": "ja-jp" },
+          { "title": "Azure Monitor パイプラインとは", "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/data-collection/pipeline-overview", "locale": "ja-jp" },
+          { "title": "Azure Monitor パイプラインのサポートと可用性", "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/data-collection/pipeline-support", "locale": "ja-jp" }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
