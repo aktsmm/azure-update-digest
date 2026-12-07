@@ -1,0 +1,361 @@
+{
+  "$schema": "../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579607"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-07T01:50:00Z"
+  },
+  "slides": [
+    {
+      "key": "579607",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Oracle から Azure Database for PostgreSQL へのデータ移行に DMS が対応",
+        "subtitleJa": "Azure ポータルでオフライン移行を構成・実行・監視（パブリック プレビュー）",
+        "en": "Public Preview: Migrate Oracle databases to Azure Database for PostgreSQL using Azure Database Migration Service "
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "modifiedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure Database for PostgreSQL"],
+        "categories": ["databases", "ops-governance"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": {
+          "text": "Oracle から **Azure Database for PostgreSQL** への移行を検討している DB 管理者・移行担当者",
+          "origin": "mrc",
+          "assertion": "inference",
+          "verification": "source-only"
+        },
+        "change": {
+          "text": "独自のデータ移動処理を作らず、1 つの画面で移行を実行できる",
+          "origin": "mrc",
+          "assertion": "fact",
+          "verification": "source-only"
+        },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": {
+          "text": "Oracle からの移行を計画する場合に、検証環境でリハーサルして評価する",
+          "origin": "learn",
+          "assertion": "fact",
+          "verification": "verified",
+          "evidence": [
+            {
+              "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/migrate/oracle-data-migration/data-migration-overview",
+              "locator": "オフライン移行を計画する",
+              "retrievedAt": "2026-12-07T01:50:00Z"
+            }
+          ]
+        }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "接続設定、対象スキーマの選択、データ転送の開始、進行状況の確認を DMS の 1 つのエクスペリエンスで行える",
+          "origin": "mrc",
+          "assertion": "fact",
+          "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope",
+          "heading": "プレビューの範囲",
+          "availability": "present",
+          "priority": "core",
+          "items": [
+            {
+              "text": "Oracle から Azure Database for PostgreSQL フレキシブル サーバーへのオフライン データ移行",
+              "origin": "learn",
+              "assertion": "fact",
+              "verification": "verified",
+              "evidence": [
+                {
+                  "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/migrate/oracle-data-migration/data-migration-tutorial",
+                  "locator": "サポートされている構成とリージョン",
+                  "retrievedAt": "2026-12-07T01:50:00Z"
+                }
+              ]
+            },
+            {
+              "text": "移行するスキーマを選択し、移行先スキーマにマップ。ポータルで状態とコピー メトリックを確認",
+              "origin": "learn",
+              "assertion": "fact",
+              "verification": "verified",
+              "evidence": [
+                {
+                  "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/migrate/oracle-data-migration/data-migration-overview",
+                  "locator": "主な機能",
+                  "retrievedAt": "2026-12-07T01:50:00Z"
+                }
+              ]
+            },
+            {
+              "text": "パブリック接続とプライベート接続に対応。Oracle への接続は TCP / TCPS",
+              "origin": "learn",
+              "assertion": "fact",
+              "verification": "verified",
+              "evidence": [
+                {
+                  "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/migrate/oracle-data-migration/data-migration-overview",
+                  "locator": "接続とセキュリティ",
+                  "retrievedAt": "2026-12-07T01:50:00Z"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "constraints",
+          "heading": "制約・注意",
+          "availability": "present",
+          "priority": "core",
+          "items": [
+            {
+              "text": "データ移動のみ。スキーマ変換は事前に変換ツールで実施し、移行先へデプロイが必要",
+              "origin": "learn",
+              "assertion": "fact",
+              "verification": "verified",
+              "evidence": [
+                {
+                  "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/migrate/oracle-data-migration/data-migration-overview",
+                  "locator": "冒頭",
+                  "retrievedAt": "2026-12-07T01:50:00Z"
+                }
+              ]
+            },
+            {
+              "text": "スナップショット方式。取得後のソース変更は同期されず、テーブル単位の選択は不可",
+              "origin": "learn",
+              "assertion": "fact",
+              "verification": "verified",
+              "evidence": [
+                {
+                  "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/migrate/oracle-data-migration/data-migration-tutorial",
+                  "locator": "サポートされている構成とリージョン",
+                  "retrievedAt": "2026-12-07T01:50:00Z"
+                }
+              ]
+            },
+            {
+              "text": "ソースは Oracle Database 19c 以降。アプリは切り替え完了まで使用できない",
+              "origin": "learn",
+              "assertion": "fact",
+              "verification": "verified",
+              "evidence": [
+                {
+                  "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/migrate/oracle-data-migration/data-migration-tutorial",
+                  "locator": "サポートされている構成とリージョン",
+                  "retrievedAt": "2026-12-07T01:50:00Z"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ga-timing",
+          "heading": "GA の時期",
+          "availability": "not-stated",
+          "priority": "core"
+        },
+        {
+          "id": "evaluate",
+          "heading": "評価ポイント",
+          "availability": "present",
+          "priority": "detail",
+          "items": [
+            {
+              "text": "本番のダウンタイムを決める前に移行をリハーサルし、所要時間を見積もる",
+              "origin": "learn",
+              "assertion": "fact",
+              "verification": "verified",
+              "evidence": [
+                {
+                  "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/migrate/oracle-data-migration/data-migration-overview",
+                  "locator": "オフライン移行を計画する",
+                  "retrievedAt": "2026-12-07T01:50:00Z"
+                }
+              ]
+            },
+            {
+              "text": "コピー後は、ソースとターゲットの独立したデータ検証が推奨される",
+              "origin": "learn",
+              "assertion": "fact",
+              "verification": "verified",
+              "evidence": [
+                {
+                  "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/migrate/oracle-data-migration/data-migration-overview",
+                  "locator": "どのように機能するのか",
+                  "retrievedAt": "2026-12-07T01:50:00Z"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "termKey": "dms",
+          "term": "Azure Database Migration Service (DMS)",
+          "type": "product",
+          "oneLine": {
+            "text": "データベース間でデータを移動するマネージド移行サービス。移行 VM の配置は不要。",
+            "origin": "learn",
+            "assertion": "fact",
+            "verification": "verified",
+            "evidence": [
+              {
+                "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/migrate/oracle-data-migration/data-migration-tutorial",
+                "locator": "冒頭",
+                "retrievedAt": "2026-12-07T01:50:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "termKey": "pg-flex",
+          "term": "Azure Database for PostgreSQL フレキシブル サーバー",
+          "type": "product",
+          "oneLine": {
+            "text": "今回のデータ移行の移行先となる、PostgreSQL のマネージド データベース。",
+            "origin": "learn",
+            "assertion": "fact",
+            "verification": "verified",
+            "evidence": [
+              {
+                "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/migrate/oracle-data-migration/data-migration-tutorial",
+                "locator": "サポートされている構成とリージョン",
+                "retrievedAt": "2026-12-07T01:50:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "termKey": "offline-migration",
+          "term": "オフライン移行",
+          "type": "term",
+          "oneLine": {
+            "text": "特定時点のスナップショットをコピーする方式。取得後のソースの変更は同期されない。",
+            "origin": "learn",
+            "assertion": "fact",
+            "verification": "verified",
+            "evidence": [
+              {
+                "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/migrate/oracle-data-migration/data-migration-overview",
+                "locator": "オフライン移行を計画する",
+                "retrievedAt": "2026-12-07T01:50:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "termKey": "schema-conversion",
+          "term": "スキーマ変換",
+          "type": "term",
+          "oneLine": {
+            "text": "Oracle のスキーマ オブジェクトを PostgreSQL 互換に変換し、データのコピー前にデプロイする作業。",
+            "origin": "learn",
+            "assertion": "fact",
+            "verification": "verified",
+            "evidence": [
+              {
+                "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/migrate/oracle-data-migration/data-migration-overview",
+                "locator": "データ移行が該当する箇所",
+                "retrievedAt": "2026-12-07T01:50:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "termKey": "label-preview",
+          "term": "Preview（プレビュー）",
+          "type": "label",
+          "oneLine": {
+            "text": "GA の前に、評価とフィードバックのために提供される段階。",
+            "origin": "learn",
+            "assertion": "fact",
+            "verification": "verified",
+            "evidence": [
+              {
+                "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure",
+                "locator": "Public preview",
+                "retrievedAt": "2026-12-07T01:50:00Z"
+              }
+            ]
+          }
+        }
+      ],
+      "region": {
+        "stamp": "japan-east",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "DMS のサポート リージョンに東日本が含まれる（西日本は一覧にない）",
+        "evidence": [
+          {
+            "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/migrate/oracle-data-migration/data-migration-tutorial",
+            "locator": "サポートされている構成とリージョン",
+            "retrievedAt": "2026-12-07T01:50:00Z"
+          }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579607",
+        "learn": [
+          {
+            "title": "Oracle から Azure Database for PostgreSQL フレキシブル サーバーへのデータ移行の概要",
+            "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/migrate/oracle-data-migration/data-migration-overview",
+            "locale": "ja-jp"
+          },
+          {
+            "title": "チュートリアル: Oracle データを Azure Database for PostgreSQL フレキシブル サーバーに移行する",
+            "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/migrate/oracle-data-migration/data-migration-tutorial",
+            "locale": "ja-jp"
+          }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "移行元の Oracle のバージョン要件は？",
+            "a": "ソース データベースは Oracle Database 19c 以降が対象です。",
+            "evidence": [
+              { "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/migrate/oracle-data-migration/data-migration-tutorial" }
+            ]
+          },
+          {
+            "q": "日本リージョンで使えますか？",
+            "a": "DMS のサポート リージョンに東日本が含まれます。西日本は一覧にありません。",
+            "evidence": [
+              { "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/migrate/oracle-data-migration/data-migration-tutorial" }
+            ]
+          },
+          {
+            "q": "移行中のソースの変更は反映されますか？",
+            "a": "オフライン移行のため、スナップショット取得後のソースの変更は同期されません。",
+            "evidence": [
+              { "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/migrate/oracle-data-migration/data-migration-overview" }
+            ]
+          },
+          {
+            "q": "スキーマも自動で移行されますか？",
+            "a": "DMS はデータ移動のみ扱います。スキーマは事前に変換ツールで変換し、移行先へデプロイします。",
+            "evidence": [
+              { "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/migrate/oracle-data-migration/data-migration-overview" }
+            ]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
