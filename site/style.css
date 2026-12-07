@@ -92,3 +92,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @media (pointer:coarse) { .card-head .sel { min-width:44px; min-height:44px; } .card-head .sel input { width:22px; height:22px; } .selbar .mini { min-height:36px; padding:4px 12px; } }
 footer a, .demo-nav a { display:inline-block; min-height:24px; line-height:24px; }
 .meta.found { color:#14602c; font-weight:600; }
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme:dark; --bg:#0f1620; --fg:#e4eaf2; --muted:#a3b0c2; --card:#17212d; --line:#2b3a4d; --accent:#6db3ff; --high:#ff8a80; --notable:#ffb74d; --ok:#6fd08c; --warn:#ffb74d; --bad:#ff8a80; }
+  .demo-nav { background:#14202e; border-bottom-color:#2b3a4d; } .demo-nav-label, .demo-nav-current, .chips-label { color:#c9d6e6; } .demo-nav a { color:#8cc4ff; }
+  button, .chip, .pill, .stat { background:var(--card); } button:hover { background:var(--accent); color:#0f1620; }
+  input[type=text], input[type=date], input[type=search], select, #pdf-pw { background:#0f1620; color:var(--fg); border-color:var(--line); }
+  .badge { background:#1f2c3b; } .badge.slide-yes, .badge.high, .badge.notable { background:#1f2c3b; } .badge.slide-yes, .meta.found { color:#6fd08c; } .badge.high { color:#ff8a80; } .badge.notable { color:#ffb74d; }
+  .hero { background:linear-gradient(135deg,#17212d,#0f1620); } .card .orig { color:#a3b0c2; } .kind-chip { border-color:var(--line); }
+  .kind-chip:has(input:checked), .imp-chip:has(input:checked) { background:#1f2c3b !important; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline-color:#6db3ff; }
+  .card-head .no { color:#0f1620; }
+}
