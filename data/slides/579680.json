@@ -1,0 +1,149 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579680"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-07T02:10:00Z"
+  },
+  "slides": [
+    {
+      "key": "579680",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Microsoft Foundry が Work IQ のビジネス アプリケーションに対応",
+        "subtitleJa": "ビジネス連携エージェントの開発で、カスタム統合を減らせます",
+        "en": "Generally Available: Microsoft Foundry Support for Business Applications in Work IQ"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "modifiedJst": "2026-11-18",
+        "availability": [
+          { "rawRing": "Private Preview", "year": 2026, "month": "July" },
+          { "rawRing": "Preview", "year": 2026, "month": "September" },
+          { "rawRing": "General Availability", "year": 2026, "month": "November" }
+        ],
+        "status": "Launched",
+        "products": ["Microsoft Foundry"],
+        "categories": ["ai"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "**Foundry でビジネス アプリと連携するエージェント**を開発する方", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "既存のビジネス アプリのデータを、権限と環境制御を保ったままエージェントで活用できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "ビジネス アプリ連携のエージェントを作る場合に検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "pricing": {
+        "kind": "paid",
+        "text": "Work IQ への接続では、コストが発生する場合がある。Work IQ API 経由は Copilot クレジットによる使用量ベースの課金を有効化する必要がある",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/tools/work-iq", "locator": "Warning / Prerequisites", "retrievedAt": "2026-12-07T02:10:00Z" }]
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "Work IQ のビジネス アプリケーションを使い、ビジネス連携エージェントを Foundry で素早く開発できる。カスタム統合作業を減らし、企業データを実行可能なワークフローに変えられる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "対象の範囲", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "Work IQ は、メール・会議・ファイル・チャット・ビジネス システムの情報をエージェントが利用できるようにする基盤",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/tools/work-iq", "locator": "冒頭", "retrievedAt": "2026-12-07T02:10:00Z" }]
+            },
+            {
+              "text": "GA の接続は標準の MCP ツールで Work IQ MCP エンドポイントに接続する方法",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/tools/work-iq", "locator": "Note", "retrievedAt": "2026-12-07T02:10:00Z" }]
+            },
+            {
+              "text": "組み込みの Work IQ ツール（work_iq_preview）はプレビューのまま",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/tools/work-iq", "locator": "Note", "retrievedAt": "2026-12-07T02:10:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "要求はサインイン ユーザーの権限で実行され、委任された認証のみ対応（アプリ専用認証は非対応）",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/tools/work-iq", "locator": "MCP サンプル", "retrievedAt": "2026-12-07T02:10:00Z" }]
+            },
+            {
+              "text": "データが Azure のコンプライアンス境界外で処理される可能性があり、境界の管理は利用者の責任",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/tools/work-iq", "locator": "Warning", "retrievedAt": "2026-12-07T02:10:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites", "heading": "前提条件", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "Foundry プロジェクトと、Foundry ユーザー / プロジェクト マネージャー ロール",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/microsoft-365/copilot/extensibility/work-iq/mcp/quickstart/foundry", "locator": "前提条件", "retrievedAt": "2026-12-07T02:10:00Z" }]
+            },
+            {
+              "text": "WorkIQAgent.Ask への管理者の同意を付与できる Entra グローバル管理者",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/microsoft-365/copilot/extensibility/work-iq/mcp/quickstart/foundry", "locator": "前提条件", "retrievedAt": "2026-12-07T02:10:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "課金方式とデータの流れが自社のコンプライアンス要件に合うかを先に確認する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "foundry", "term": "Microsoft Foundry", "type": "product", "oneLine": { "text": "AI エージェントやアプリを構築するための Azure のプラットフォーム。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/tools/work-iq", "locator": "冒頭", "retrievedAt": "2026-12-07T02:10:00Z" }] } },
+        { "termKey": "work-iq", "term": "Work IQ", "type": "product", "oneLine": { "text": "組織全体の共有コンテキストでエージェントを支えるインテリジェンス レイヤー。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/tools/work-iq", "locator": "冒頭", "retrievedAt": "2026-12-07T02:10:00Z" }] } },
+        { "termKey": "mcp", "term": "MCP", "type": "term", "oneLine": { "text": "エージェントにツールを接続するための標準的な仕組み（Model Context Protocol）。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/tools/work-iq", "locator": "冒頭", "retrievedAt": "2026-12-07T02:10:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-07T02:10:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579680",
+        "learn": [
+          { "title": "Work IQ を使用してエージェントをMicrosoft 365に接続する (プレビュー)", "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/tools/work-iq", "locale": "ja-jp" },
+          { "title": "Microsoft Foundry プロジェクトを Work IQ に接続する", "url": "https://learn.microsoft.com/ja-jp/microsoft-365/copilot/extensibility/work-iq/mcp/quickstart/foundry", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "利用に必要な前提条件は？",
+            "a": "Foundry プロジェクト、Foundry ユーザー等のロール、Entra グローバル管理者による WorkIQAgent.Ask の同意が必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/microsoft-365/copilot/extensibility/work-iq/mcp/quickstart/foundry" }]
+          },
+          {
+            "q": "費用はかかる？",
+            "a": "Work IQ への接続ではコストが発生する場合があり、API 経由では Copilot クレジットの使用量ベース課金を有効にします。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/tools/work-iq" }]
+          },
+          {
+            "q": "データの扱いで注意することは？",
+            "a": "データが Azure のコンプライアンス境界外で処理される可能性があり、境界や承認の管理は利用者の責任です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/tools/work-iq" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
