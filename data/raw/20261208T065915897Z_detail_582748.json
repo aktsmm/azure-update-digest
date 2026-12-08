@@ -1,0 +1,41 @@
+{
+  "args": {
+    "id": "582748"
+  },
+  "fetchedAt": "2026-12-08T06:59:15.897Z",
+  "ok": true,
+  "response": {
+    "availabilities": [
+      {
+        "month": "November",
+        "ring": "General Availability",
+        "year": 2026
+      }
+    ],
+    "baseId": "582748",
+    "created": "2026-12-07T18:20:41.5707186Z",
+    "description": "Azure App Service and Azure Functions are rolling out post-quantum TLS protection in public Azure. Compatible TLS 1.3 clients automatically negotiate the hybrid X25519MLKEM768 key exchange, combining classical X25519 with post-quantum ML-KEM-768.The rollout applies to Web Apps and Azure Functions apps hosted on App Service infrastructure. Azure Functions on Azure Container Apps are not included.No application or platform configuration changes or new certificates are required. Clients that do not support the hybrid group continue to use classical key exchange. Availability may vary by region and front-end during rollout.Learn more.",
+    "generalAvailabilityDate": "2026-11",
+    "id": "582748",
+    "modified": "2026-12-07T18:20:41.5707186Z",
+    "productCategories": [
+      "Compute",
+      "Mobile",
+      "Web",
+      "Containers",
+      "Internet of Things"
+    ],
+    "products": [
+      "App Service",
+      "Azure Functions"
+    ],
+    "status": "Launched",
+    "tags": [
+      "Feature",
+      "Post Quantum Crypto"
+    ],
+    "title": "Generally Available: Post-quantum TLS key exchange for Azure App Service and Azure Functions"
+  },
+  "schema": 1,
+  "tool": "get_azure_update_by_id"
+}

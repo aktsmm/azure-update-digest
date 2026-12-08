@@ -3,6 +3,80 @@
     {
       "availabilities": [
         {
+          "month": "December",
+          "ring": "General Availability",
+          "year": 2026
+        }
+      ],
+      "availabilityDates": {
+        "general": "2026-12",
+        "preview": null,
+        "privatePreview": null
+      },
+      "canonicalKey": "578291",
+      "categories": [
+        "databases"
+      ],
+      "created": "2026-12-07T16:52:26.7677958Z",
+      "createdJst": "2026-12-08",
+      "description": "Azure HorizonDB adds native support in the Azure Provider for Terraform, enabling you to provision and manage HorizonDB resources using declarative infrastructure-as-code workflows.  With this support, you can:  Define supported Azure HorizonDB resources and configurations using HashiCorp Configuration Language (HCL).  Create, read, update, and delete supported HorizonDB resources through standard Terraform workflows.  Incorporate HorizonDB deployments into reusable modules and automated CI/CD pipelines.  Review planned infrastructure changes before deployment and manage resource configuration through Terraform state.  Import supported existing HorizonDB resources into Terraform state for ongoing management.  Native azurerm provider support provides a documented Terraform experience for supported Azure HorizonDB resources and properties. Learn more. ",
+      "descriptionSource": "detail",
+      "detailState": "ok",
+      "fingerprint": "0ee93d049bcdf8640d99bbffb791c3851cf551f3ef3994f7cb0e41530a0a6639",
+      "history": [
+        {
+          "changedFields": [
+            "initial"
+          ],
+          "fetchedAt": "2026-12-08T06:59:11.296Z",
+          "fingerprint": "3d84065b8a4e5c331c55273744be7ea899992cb1af069e66eb13534e8b23b9f0",
+          "modifiedAfter": "2026-12-07T16:52:26.7677958Z",
+          "modifiedBefore": null,
+          "rawRef": "20261208T065911296Z_list_sweep_o0.json#578291"
+        },
+        {
+          "changedFields": [],
+          "fetchedAt": "2026-12-08T06:59:25.815Z",
+          "fingerprint": "0ee93d049bcdf8640d99bbffb791c3851cf551f3ef3994f7cb0e41530a0a6639",
+          "modifiedAfter": "2026-12-07T16:52:26.7677958Z",
+          "modifiedBefore": "2026-12-07T16:52:26.7677958Z",
+          "rawRef": "20261208T065925815Z_detail_578291.json#578291"
+        }
+      ],
+      "ids": [
+        "578291"
+      ],
+      "importance": {
+        "level": "notable",
+        "reasons": [
+          "ga-ring",
+          "ga-title"
+        ],
+        "score": 5,
+        "topics": [
+          "ga"
+        ]
+      },
+      "latestId": "578291",
+      "modified": "2026-12-07T16:52:26.7677958Z",
+      "modifiedJst": "2026-12-08",
+      "productCategories": [
+        "Databases"
+      ],
+      "products": [
+        "Azure HorizonDB"
+      ],
+      "sourceUrl": "https://azure.microsoft.com/updates?id=578291",
+      "status": "Launched",
+      "tags": [
+        "Feature",
+        "Microsoft Ignite"
+      ],
+      "title": "Generally Available: Terraform support for Azure HorizonDB "
+    },
+    {
+      "availabilities": [
+        {
           "month": "November",
           "ring": "General Availability",
           "year": 2026
@@ -505,6 +579,76 @@
     {
       "availabilities": [
         {
+          "month": "December",
+          "ring": "Preview",
+          "year": 2026
+        }
+      ],
+      "availabilityDates": {
+        "general": null,
+        "preview": "2026-12",
+        "privatePreview": null
+      },
+      "canonicalKey": "582502",
+      "categories": [
+        "databases",
+        "ai"
+      ],
+      "created": "2026-12-07T17:34:29.979872Z",
+      "createdJst": "2026-12-08",
+      "description": "Customers who meet the prerequisites\ncan now open a support case with Databricks directly from their Azure\nDatabricks workspace, using the Get support form. The feature is in Public\nPreview and is currently available in global Azure public regions only. The form fills in workspace and issue\ndetails automatically and attaches diagnostic files for the affected resources,\nsuch as clusters, job runs, and SQL warehouses. When a job, pipeline, or query fails,\ntime spent gathering logs and explaining context delays the fix. By capturing\nthe right details up front, Get support helps Databricks Support start\ntroubleshooting sooner, so customers can get back to running their workloads\nfaster.   Learn\nmore.",
+      "descriptionSource": "detail",
+      "detailState": "ok",
+      "fingerprint": "22020382df78a3727e0b767006b75327ed87be34930685e9f455c88af2e298f9",
+      "history": [
+        {
+          "changedFields": [
+            "initial"
+          ],
+          "fetchedAt": "2026-12-08T06:59:11.296Z",
+          "fingerprint": "b1a181705b594096fa50b2164cca038d52723637885a3187b37dcc430b4d6413",
+          "modifiedAfter": "2026-12-07T17:34:29.979872Z",
+          "modifiedBefore": null,
+          "rawRef": "20261208T065911296Z_list_sweep_o0.json#582502"
+        },
+        {
+          "changedFields": [],
+          "fetchedAt": "2026-12-08T06:59:19.523Z",
+          "fingerprint": "22020382df78a3727e0b767006b75327ed87be34930685e9f455c88af2e298f9",
+          "modifiedAfter": "2026-12-07T17:34:29.979872Z",
+          "modifiedBefore": "2026-12-07T17:34:29.979872Z",
+          "rawRef": "20261208T065919523Z_detail_582502.json#582502"
+        }
+      ],
+      "ids": [
+        "582502"
+      ],
+      "importance": {
+        "level": "normal",
+        "reasons": [],
+        "score": 0,
+        "topics": []
+      },
+      "latestId": "582502",
+      "modified": "2026-12-07T17:34:29.979872Z",
+      "modifiedJst": "2026-12-08",
+      "productCategories": [
+        "AI + machine learning",
+        "Analytics"
+      ],
+      "products": [
+        "Azure Databricks"
+      ],
+      "sourceUrl": "https://azure.microsoft.com/updates?id=582502",
+      "status": "In preview",
+      "tags": [
+        "Feature"
+      ],
+      "title": "Public Preview: Submit Databricks support cases directly from Azure Databricks workspaces"
+    },
+    {
+      "availabilities": [
+        {
           "month": "November",
           "ring": "Preview",
           "year": 2026
@@ -643,6 +787,88 @@
         "Features"
       ],
       "title": "Generally Available: Configure server information exposure in Azure Application Gateway"
+    },
+    {
+      "availabilities": [
+        {
+          "month": "November",
+          "ring": "General Availability",
+          "year": 2026
+        }
+      ],
+      "availabilityDates": {
+        "general": "2026-11",
+        "preview": null,
+        "privatePreview": null
+      },
+      "canonicalKey": "582748",
+      "categories": [
+        "compute",
+        "containers",
+        "iot",
+        "web-mobile"
+      ],
+      "created": "2026-12-07T18:20:41.5707186Z",
+      "createdJst": "2026-12-08",
+      "description": "Azure App Service and Azure Functions are rolling out post-quantum TLS protection in public Azure. Compatible TLS 1.3 clients automatically negotiate the hybrid X25519MLKEM768 key exchange, combining classical X25519 with post-quantum ML-KEM-768.The rollout applies to Web Apps and Azure Functions apps hosted on App Service infrastructure. Azure Functions on Azure Container Apps are not included.No application or platform configuration changes or new certificates are required. Clients that do not support the hybrid group continue to use classical key exchange. Availability may vary by region and front-end during rollout.Learn more.",
+      "descriptionSource": "detail",
+      "detailState": "ok",
+      "fingerprint": "78701e4a272394087e96d9fdb5a3af8994e2436cd97e5d2ff9e4b79ae0662605",
+      "history": [
+        {
+          "changedFields": [
+            "initial"
+          ],
+          "fetchedAt": "2026-12-08T06:59:11.296Z",
+          "fingerprint": "a942624b24059ae319eabafdde9319a851b28ebbd891e7aa043eb01706e2638e",
+          "modifiedAfter": "2026-12-07T18:20:41.5707186Z",
+          "modifiedBefore": null,
+          "rawRef": "20261208T065911296Z_list_sweep_o0.json#582748"
+        },
+        {
+          "changedFields": [],
+          "fetchedAt": "2026-12-08T06:59:15.897Z",
+          "fingerprint": "78701e4a272394087e96d9fdb5a3af8994e2436cd97e5d2ff9e4b79ae0662605",
+          "modifiedAfter": "2026-12-07T18:20:41.5707186Z",
+          "modifiedBefore": "2026-12-07T18:20:41.5707186Z",
+          "rawRef": "20261208T065915897Z_detail_582748.json#582748"
+        }
+      ],
+      "ids": [
+        "582748"
+      ],
+      "importance": {
+        "level": "notable",
+        "reasons": [
+          "ga-ring",
+          "ga-title"
+        ],
+        "score": 5,
+        "topics": [
+          "ga"
+        ]
+      },
+      "latestId": "582748",
+      "modified": "2026-12-07T18:20:41.5707186Z",
+      "modifiedJst": "2026-12-08",
+      "productCategories": [
+        "Compute",
+        "Containers",
+        "Internet of Things",
+        "Mobile",
+        "Web"
+      ],
+      "products": [
+        "App Service",
+        "Azure Functions"
+      ],
+      "sourceUrl": "https://azure.microsoft.com/updates?id=582748",
+      "status": "Launched",
+      "tags": [
+        "Feature",
+        "Post Quantum Crypto"
+      ],
+      "title": "Generally Available: Post-quantum TLS key exchange for Azure App Service and Azure Functions"
     }
   ],
   "month": "2026-12",
