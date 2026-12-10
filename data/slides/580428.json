@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["580428"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-10T09:30:00Z"
+  },
+  "slides": [
+    {
+      "key": "580428",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Application Gateway v2 の次世代エラスティック アーキテクチャ",
+        "subtitleJa": "プロビジョニングとオートスケールが高速化（パブリック プレビュー）",
+        "en": "Public Preview: Next-generation elastic architecture for Azure Application Gateway v2"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Application Gateway"],
+        "categories": ["networking", "security"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "トラフィック変動が大きい、**Application Gateway v2 を新規作成する利用者**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "新しいデプロイ層でスケールアウトとプロビジョニングが速くなる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "評価向け。既存ゲートウェイは影響なし、層の変更は未対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/deployment-tier", "locator": "Important", "retrievedAt": "2026-12-10T09:30:00Z" }] }
+      },
+      "pricing": {
+        "kind": "free",
+        "text": "追加費用なし（既存と同じ Application Gateway の課金モデル）",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/deployment-tier", "locator": "Accelerated (プレビュー)", "retrievedAt": "2026-12-10T09:30:00Z" }]
+      },
+      "beforeAfter": {
+        "before": {
+          "text": "現行のデプロイ層（Standard）でのプロビジョニング・オートスケール時間",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        },
+        "after": {
+          "text": "新規作成時に「Accelerated (Preview)」を選ぶと、プロビジョニングが最大 50%、オートスケールが最大 70% 短縮される",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "デプロイ層で「Accelerated (Preview)」を選んで新規作成する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/deployment-tier", "locator": "Azure ポータルで展開階層を設定する", "retrievedAt": "2026-12-10T09:30:00Z" }] },
+            { "text": "1 分未満のスケールアウト、拡張された接続ドレイン、高スケールに対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/deployment-tier", "locator": "Accelerated (プレビュー)", "retrievedAt": "2026-12-10T09:30:00Z" }] },
+            { "text": "既存のゲートウェイは影響を受けず、そのまま動作する", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "プレビュー中は WAF と Private Link、FIPS モードなどが使えない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/deployment-tier", "locator": "プレビュー時の機能利用状況", "retrievedAt": "2026-12-10T09:30:00Z" }] },
+            { "text": "既存ゲートウェイの層は変更不可。新規作成して構成を移行する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/deployment-tier", "locator": "Important", "retrievedAt": "2026-12-10T09:30:00Z" }] },
+            { "text": "一部のプレビュー リージョンのみ。サブネットに IP を 10 個以上確保", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/deployment-tier", "locator": "Accelerated 展開の準備をしてください", "retrievedAt": "2026-12-10T09:30:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "変動の大きいトラフィックや長時間接続のワークロードで、検証環境から試す", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "application-gateway", "term": "Application Gateway", "type": "product", "oneLine": { "text": "Web アプリへの通信を管理する、Web トラフィック用のロード バランサー。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/application-gateway/overview", "locator": "冒頭", "retrievedAt": "2026-12-10T09:30:00Z" }] } },
+        { "termKey": "deployment-tier", "term": "デプロイ層", "type": "feature", "oneLine": { "text": "ゲートウェイのネットワーク構成とスケールを決める、作成時に選ぶ区分。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/deployment-tier", "locator": "冒頭", "retrievedAt": "2026-12-10T09:30:00Z" }] } },
+        { "termKey": "autoscaling", "term": "オートスケール", "type": "term", "oneLine": { "text": "トラフィック量に応じてゲートウェイの処理能力を自動で増減させる仕組み。", "origin": "mrc", "assertion": "fact", "verification": "source-only" } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-10T09:30:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-west",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "プレビュー中は西日本で利用可能（東日本は一覧に含まれない）",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/deployment-tier", "locator": "地域ごとの提供状況", "retrievedAt": "2026-12-10T09:30:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=580428",
+        "learn": [{ "title": "Application Gateway のデプロイ層", "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/deployment-tier", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "既存の Application Gateway も高速化されますか？",
+            "a": "既存ゲートウェイは影響を受けません。層の変更は未対応のため、新規作成して構成を移行します。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/deployment-tier", "locator": "Important", "retrievedAt": "2026-12-10T09:30:00Z" }]
+          },
+          {
+            "q": "日本リージョンで使えますか？",
+            "a": "プレビュー中は西日本が対象リージョンに含まれます。東日本は一覧に記載がありません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/deployment-tier", "locator": "地域ごとの提供状況", "retrievedAt": "2026-12-10T09:30:00Z" }]
+          },
+          {
+            "q": "追加費用はかかりますか？",
+            "a": "Accelerated は同じ課金モデルを使い、層の選択でゲートウェイの課金方法は変わりません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/deployment-tier", "locator": "Accelerated (プレビュー)", "retrievedAt": "2026-12-10T09:30:00Z" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
