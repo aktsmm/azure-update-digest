@@ -1,0 +1,115 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["580261"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-10T09:20:00Z"
+  },
+  "slides": [
+    {
+      "key": "580261",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Azure Monitor 正常性モデルが一般提供（GA）に",
+        "subtitleJa": "メトリック・ログ・依存関係のシグナルを 1 つの正常性状態に集約",
+        "en": "Generally Available: Azure Monitor Health Models"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure Monitor"],
+        "categories": ["ops-governance", "devtools"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "Azure Monitor でワークロードを監視・運用している**運用担当者・SRE**", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "シグナルを集約した正常性ベースで、アラートノイズを減らし障害対応を速められる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "アラートが多すぎる場合に検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "pricing": {
+        "kind": "paid",
+        "text": "アクティブなシグナル単位で課金（メトリック・ログ・Prometheus。Resource Health シグナルは対象外）",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/health-models/overview", "locator": "請求とコスト管理", "retrievedAt": "2026-12-10T09:20:00Z" }]
+      },
+      "beforeAfter": {
+        "before": {
+          "text": "リソース中心のアラートが中心で、アラート疲労が起きやすかった",
+          "origin": "learn", "assertion": "fact", "verification": "verified",
+          "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/health-models/overview", "locator": "冒頭", "retrievedAt": "2026-12-10T09:20:00Z" }]
+        },
+        "after": {
+          "text": "メトリック・ログ・依存関係のシグナルを集約し、ワークロードの正常性を 1 つの状態として定義・運用できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "エンティティに複数シグナルを設定し、依存関係に沿って正常性をロールアップ", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/health-models/overview", "locator": "健康を追跡する", "retrievedAt": "2026-12-10T09:20:00Z" }] },
+            { "text": "アラートは個々のシグナルではなく正常性状態に基づいて作成できる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/health-models/overview", "locator": "アラート", "retrievedAt": "2026-12-10T09:20:00Z" }] }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "設定の流れ", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "グラフィカル デザイナーでエンティティ・依存関係・シグナルを設定", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/health-models/overview", "locator": "モデルを構成する", "retrievedAt": "2026-12-10T09:20:00Z" }] },
+            { "text": "Resource Graph クエリ等の検出で自動構成。IaC と CLI にも対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/health-models/overview", "locator": "モデルを構成する", "retrievedAt": "2026-12-10T09:20:00Z" }] }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "既存のプラットフォーム メトリック、Prometheus、ログ、Application Insights のデータを利用", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/health-models/overview", "locator": "既存の投資を活用する", "retrievedAt": "2026-12-10T09:20:00Z" }] }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "似た機能との違い", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "従来のアラートベース監視に対し、状態ベースの監視を Azure Monitor に導入", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/health-models/overview", "locator": "状態ベースの監視", "retrievedAt": "2026-12-10T09:20:00Z" }] }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "作成したアラートは既存のアクション グループで通知・自動化できる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/health-models/overview", "locator": "既存の投資を活用する", "retrievedAt": "2026-12-10T09:20:00Z" }] },
+            { "text": "シグナル数に応じてコストが増えるため、必要なシグナルに絞る", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/health-models/overview", "locator": "シグナル", "retrievedAt": "2026-12-10T09:20:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-monitor", "term": "Azure Monitor", "type": "product", "oneLine": { "text": "ワークロードの正常性と可観測性を監視するためのサービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/health-models/overview", "locator": "冒頭", "retrievedAt": "2026-12-10T09:20:00Z" }] } },
+        { "termKey": "health-model", "term": "正常性モデル", "type": "feature", "oneLine": { "text": "ワークロード内のエンティティの正常性と依存関係を視覚的に定義・追跡する機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/health-models/overview", "locator": "冒頭", "retrievedAt": "2026-12-10T09:20:00Z" }] } },
+        { "termKey": "entity", "term": "エンティティ", "type": "term", "oneLine": { "text": "Azure リソースや論理コンポーネントなど、正常性モデルを構成する要素。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/health-models/concepts", "locator": "エンティティ", "retrievedAt": "2026-12-10T09:20:00Z" }] } },
+        { "termKey": "signal", "term": "シグナル", "type": "term", "oneLine": { "text": "メトリックやログ クエリの値で、エンティティの正常性状態を判定する材料。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/health-models/overview", "locator": "健康を追跡する", "retrievedAt": "2026-12-10T09:20:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-10T09:20:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=580261",
+        "learn": [
+          { "title": "Azure Monitorの正常性モデル", "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/health-models/overview", "locale": "ja-jp" },
+          { "title": "Azure Monitor ヘルスモデルの概念", "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/health-models/concepts", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          { "q": "費用はかかりますか？", "a": "アクティブなシグナル（メトリック・ログ・Prometheus）単位で課金されます。Resource Health シグナルは課金されません。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/health-models/overview", "locator": "請求とコスト管理", "retrievedAt": "2026-12-10T09:20:00Z" }] },
+          { "q": "既存の監視データは使えますか？", "a": "はい。プラットフォーム メトリック、Prometheus、ログ、Application Insights のデータを利用できます。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/health-models/overview", "locator": "既存の投資を活用する", "retrievedAt": "2026-12-10T09:20:00Z" }] },
+          { "q": "アラートはどう通知されますか？", "a": "既存の Azure Monitor アラートと同じアクション グループで通知・自動化できます。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/health-models/overview", "locator": "アラート", "retrievedAt": "2026-12-10T09:20:00Z" }] }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
