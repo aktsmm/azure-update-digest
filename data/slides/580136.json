@@ -1,0 +1,149 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": { "mode": "ids", "basis": "created", "ids": ["580136"], "coverage": "complete", "snapshotAt": "2026-12-10T09:05:00Z" },
+  "slides": [
+    {
+      "key": "580136",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Azure Red Hat OpenShift のホステッド コントロール プレーンが GA",
+        "subtitleJa": "コントロール プレーンを Microsoft 管理側に分離。ワーカー ノードだけを自分のサブスクリプションに配置",
+        "en": "Generally Available: Azure Red Hat OpenShift with hosted control planes"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure Red Hat OpenShift"],
+        "categories": ["containers"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "**Azure Red Hat OpenShift** を使っている／検討している方", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "コントロール プレーン運用を任せ、クラスターを短時間で作成できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "新規クラスターで標準アーキテクチャとの違いを比較して検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "pricing": {
+        "kind": "paid",
+        "text": "課金対象はワーカー ノード（2 つ以上）のみ。コントロール プレーン ノードはサブスクリプションに配置されない",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/openshift/concepts-classic-hosted-control-planes-comparison", "locator": "主な違い（請求）", "retrievedAt": "2026-12-10T09:05:00Z" }]
+      },
+      "beforeAfter": {
+        "before": {
+          "text": "標準アーキテクチャでは、コントロール プレーンがサブスクリプション内の専用 VM で動作し、作成に約 45 分かかる",
+          "origin": "learn", "assertion": "fact", "verification": "verified",
+          "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/openshift/concepts-classic-hosted-control-planes-comparison", "locator": "主な違い", "retrievedAt": "2026-12-10T09:05:00Z" }]
+        },
+        "after": {
+          "text": "コントロール プレーンは Microsoft 管理サブスクリプションでフル マネージド運用。クラスターは約 15〜20 分で作成できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "API サーバー・etcd を Red Hat 所有の Azure アカウントでホストし、ワーカー ノードのみを自分の VNet に配置",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/openshift/concepts-classic-hosted-control-planes-comparison", "locator": "アーキテクチャの概要", "retrievedAt": "2026-12-10T09:05:00Z" }]
+            },
+            {
+              "text": "コントロール プレーンと各ノード プールは個別にアップグレード可能。z ストリームは Red Hat SRE が自動管理",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/openshift/concepts-classic-hosted-control-planes-comparison", "locator": "クラスターのアップグレード", "retrievedAt": "2026-12-10T09:05:00Z" }]
+            },
+            { "text": "OS ディスクは顧客管理キーで暗号化。Red Hat OpenShift 5 にも対応", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "始め方", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Azure portal、Azure CLI、ARM テンプレート、Bicep でクラスターを作成できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            {
+              "text": "作成前にクラスター構成とネットワークを計画する。etcd 暗号化に Managed HSM を使う場合は追加の前提あり",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/openshift/howto-create-custom-hosted-cluster", "locator": "Prerequisites", "retrievedAt": "2026-12-10T09:05:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "ワーカー ノード 2 つ以上と、専用の VNet 統合サブネットが必要",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/openshift/concepts-classic-hosted-control-planes-comparison", "locator": "最小コンピューティング フットプリント", "retrievedAt": "2026-12-10T09:05:00Z" }]
+            },
+            {
+              "text": "デプロイ後にリージョン間の移動やサブスクリプション間の転送はできない",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/openshift/openshift-hosted-service-definition", "locator": "Azureリージョン", "retrievedAt": "2026-12-10T09:05:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "標準アーキテクチャとの違い", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "標準: コントロール プレーン 3＋ワーカー 3 ノードが必要。HCP: ワーカー 2 ノードのみ",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/openshift/concepts-classic-hosted-control-planes-comparison", "locator": "最小コンピューティング フットプリント", "retrievedAt": "2026-12-10T09:05:00Z" }]
+            },
+            { "text": "標準アーキテクチャも引き続き完全にサポートされる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "認証は外部 OIDC ベース。Microsoft Entra ID など独自のプロバイダーを構成する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/openshift/openshift-hosted-service-definition", "locator": "認証プロバイダー", "retrievedAt": "2026-12-10T09:05:00Z" }]
+            },
+            { "text": "Red Hat ACM 5 でクラスターを一元管理でき、ガバナンス ポリシーも適用できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "aro", "term": "Azure Red Hat OpenShift", "type": "product", "oneLine": { "text": "Red Hat と Microsoft が共同で設計・運用する、フル マネージドの OpenShift サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/openshift/concepts-classic-hosted-control-planes-comparison", "locator": "冒頭", "retrievedAt": "2026-12-10T09:05:00Z" }] } },
+        { "termKey": "hcp", "term": "ホステッド コントロール プレーン", "type": "feature", "oneLine": { "text": "コントロール プレーンを Red Hat 所有の Azure アカウントでホストし、ワーカー ノードのみを自分の側に置く構成。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/openshift/concepts-classic-hosted-control-planes-comparison", "locator": "アーキテクチャの概要", "retrievedAt": "2026-12-10T09:05:00Z" }] } },
+        { "termKey": "control-plane", "term": "コントロール プレーン", "type": "term", "oneLine": { "text": "API サーバーや etcd データベースなど、クラスターを管理するコンポーネント。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/openshift/concepts-classic-hosted-control-planes-comparison", "locator": "アーキテクチャの概要", "retrievedAt": "2026-12-10T09:05:00Z" }] } },
+        { "termKey": "oidc", "term": "外部 OIDC 認証", "type": "term", "oneLine": { "text": "Microsoft Entra ID など、自分で構成する ID プロバイダーで認証する方式。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/openshift/openshift-hosted-service-definition", "locator": "認証プロバイダー", "retrievedAt": "2026-12-10T09:05:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-10T09:05:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-none",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "GA 時点は 8 リージョン（UK South、Canada Central、Australia East、Switzerland North、Brazil South、Central India、US East 2、West Europe）。今後追加予定",
+        "evidence": [{ "url": "https://azure.microsoft.com/updates?id=580136", "locator": "Generally available in 8 regions globally", "retrievedAt": "2026-12-10T09:05:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=580136",
+        "learn": [
+          { "title": "標準アーキテクチャとホストされたコントロール プレーンの比較", "url": "https://learn.microsoft.com/ja-jp/azure/openshift/concepts-classic-hosted-control-planes-comparison", "locale": "ja-jp" },
+          { "title": "ホストされたコントロール プレーンのサービス定義", "url": "https://learn.microsoft.com/ja-jp/azure/openshift/openshift-hosted-service-definition", "locale": "ja-jp" },
+          { "title": "ホストされたコントロール プレーン クラスターの作成", "url": "https://learn.microsoft.com/ja-jp/azure/openshift/howto-create-custom-hosted-cluster", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          { "q": "日本リージョンで使えますか？", "a": "発表時点の提供は 8 リージョンで、日本は含まれません。今後リージョンは追加される予定です。", "evidence": [{ "url": "https://azure.microsoft.com/updates?id=580136", "locator": "リージョン" }] },
+          { "q": "標準アーキテクチャとの違いは？", "a": "標準は専用 VM のコントロール プレーンを自サブスクリプションに置きます。HCP は Red Hat 側でホストされ、ワーカー ノードのみを配置します。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/openshift/concepts-classic-hosted-control-planes-comparison", "locator": "アーキテクチャの概要" }] },
+          { "q": "費用はどう変わりますか？", "a": "HCP ではワーカー ノード（2 つ以上）のみが課金対象で、コントロール プレーン ノードは配置されません。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/openshift/concepts-classic-hosted-control-planes-comparison", "locator": "請求" }] },
+          { "q": "作成後にリージョンを変更できますか？", "a": "できません。デプロイ後のリージョン移動やサブスクリプション間の転送は未対応です。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/openshift/openshift-hosted-service-definition", "locator": "Azureリージョン" }] }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
