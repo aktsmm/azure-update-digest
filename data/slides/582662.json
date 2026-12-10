@@ -1,0 +1,112 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["582662"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-10T07:20:00Z"
+  },
+  "slides": [
+    {
+      "key": "582662",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "台湾に新リージョン「Taiwan North」が一般提供（GA）",
+        "subtitleJa": "台湾のデータ所在地・低遅延・AI を含むクラウド サービスをローカルで利用可能に",
+        "en": "Generally Available: Microsoft Azure now available from new cloud region in Taiwan"
+      },
+      "meta": {
+        "publishedJst": "2026-12-09",
+        "modifiedJst": "2026-12-09",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "December" }],
+        "status": "Launched",
+        "products": [],
+        "categories": ["other"],
+        "importance": "high"
+      },
+      "audience": {
+        "who": { "text": "台湾の顧客、または **台湾向けにデータ所在地・低遅延が必要な方**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "台湾国内にクラウド インフラが用意され、データ所在地と低遅延を確保しやすくなる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "台湾向けワークロードがあれば配置先として検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": { "text": "台湾のローカルで安全なクラウド インフラから、先進的なクラウドと AI サービスを利用できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "どんな新リージョンか", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Microsoft が台湾にクラウド リージョンを開設し、デジタル変革と AI 活用を後押しする", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            {
+              "text": "リージョン名は Taiwan North（所在地: Taipei、地域: Taiwan）。可用性ゾーンは 3 つ",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/reliability/regions-list", "locator": "Asia Pacific", "retrievedAt": "2026-12-10T07:20:00Z" }]
+            },
+            { "text": "ローカルなデータ所在地、低遅延、先進的なクラウドと AI サービスを提供", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "利用の始め方", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "リージョンのプログラム名は taiwannorth。デプロイ先の場所として指定する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/reliability/regions-list", "locator": "Asia Pacific", "retrievedAt": "2026-12-10T07:20:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "ペア リージョンは Taiwan Northwest。このリージョンへのアクセスは特定のシナリオに制限されている",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/reliability/regions-list", "locator": "Asia Pacific", "retrievedAt": "2026-12-10T07:20:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "関連情報", "availability": "not-applicable", "priority": "detail",
+          "items": []
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "台湾の利用者向けサービスで、遅延やデータ所在地の要件がある場合に検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "data-residency", "term": "データ所在地", "type": "term", "oneLine": { "text": "データを保管する地理的な場所に関する要件のこと。", "origin": "mrc", "assertion": "fact", "verification": "source-only" } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-10T07:20:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=582662",
+        "learn": [{ "title": "Azure リージョンの一覧", "url": "https://learn.microsoft.com/ja-jp/azure/reliability/regions-list", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "Taiwan North はどこにありますか？",
+            "a": "所在地は Taipei で、地域は Taiwan です。可用性ゾーンは 3 つあります。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/reliability/regions-list", "locator": "Asia Pacific", "retrievedAt": "2026-12-10T07:20:00Z" }]
+          },
+          {
+            "q": "ペア リージョンはありますか？",
+            "a": "ペア リージョンは Taiwan Northwest ですが、アクセスは特定のシナリオに制限されています。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/reliability/regions-list", "locator": "Asia Pacific", "retrievedAt": "2026-12-10T07:20:00Z" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
