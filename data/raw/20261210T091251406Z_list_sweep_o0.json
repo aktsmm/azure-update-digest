@@ -1,0 +1,70 @@
+{
+  "args": {
+    "filter": "modified ge 2026-12-08T05:20:13Z and modified lt 2026-12-10T09:12:51Z",
+    "skip": 0
+  },
+  "fetchedAt": "2026-12-10T09:12:51.406Z",
+  "ok": true,
+  "response": {
+    "hasMore": false,
+    "items": [
+      {
+        "availabilities": [
+          {
+            "month": "December",
+            "ring": "Preview",
+            "year": 2026
+          }
+        ],
+        "baseId": "582477",
+        "created": "2026-12-09T18:13:23.6917829Z",
+        "description": "We’re excited to announce PostgreSQL 19 support for the AI extension stack on Azure Database for PostgreSQL Flexible Server: azure_ai, pg_diskann, Apache AGE, and pgvector. Together, these extensions ...",
+        "id": "582477",
+        "modified": "2026-12-09T18:13:23.6917829Z",
+        "previewAvailabilityDate": "2026-12",
+        "productCategories": [
+          "Databases",
+          "Hybrid + multicloud"
+        ],
+        "products": [
+          "Azure Database for PostgreSQL"
+        ],
+        "status": "In preview",
+        "tags": [
+          "Feature"
+        ],
+        "title": "Public Preview: PostgreSQL 19 support for the AI extension stack on Azure Database for PostgreSQL"
+      },
+      {
+        "availabilities": [
+          {
+            "month": "December",
+            "ring": "General Availability",
+            "year": 2026
+          }
+        ],
+        "baseId": "582662",
+        "created": "2026-12-08T18:30:10.6938782Z",
+        "description": "Microsoft announces the opening of its cloud region in Taiwan to accelerate digital transformation and AI innovation. The Taiwan North region provides Taiwanese customers with local, secure cloud infr...",
+        "generalAvailabilityDate": "2026-12",
+        "id": "582662",
+        "modified": "2026-12-08T18:30:10.6938782Z",
+        "productCategories": [],
+        "products": [],
+        "status": "Launched",
+        "tags": [
+          "Regions & Datacenters",
+          "Feature"
+        ],
+        "title": "Generally Available: Microsoft Azure now available from new cloud region in Taiwan"
+      }
+    ],
+    "limit": 50,
+    "offset": 0,
+    "returnedCount": 2,
+    "totalCount": 2
+  },
+  "scan": "sweep",
+  "schema": 1,
+  "tool": "get_recent_azure_updates"
+}
