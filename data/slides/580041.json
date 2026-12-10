@@ -1,0 +1,114 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["580041"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-10T08:45:00Z"
+  },
+  "slides": [
+    {
+      "key": "580041",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Azure Connector Namespace が一般提供（GA）に",
+        "subtitleJa": "既製のコネクタで SaaS・業務システムにつなぎ、MCP ツールとして AI エージェントにも公開できます",
+        "en": "Generally Available: Azure Connector Namespace"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Logic Apps"],
+        "categories": ["integration", "iot"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "アプリや **AI エージェントから SaaS・業務システムに接続したい開発者**", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "認証・資格情報のローテーション・再試行などを管理サービスに任せ、連携開発を短縮できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "連携を自作している、または AI エージェント用ツールが必要なら検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "pricing": {
+        "kind": "paid",
+        "text": "従量課金。コネクタのアクション・トリガー・MCP ツール呼び出し・データ保持が計量対象（単価は Logic Apps の価格ページに掲載）",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-overview", "locator": "Pricing", "retrievedAt": "2026-12-10T08:45:00Z" }]
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "SharePoint・Salesforce・SAP・Outlook などの既製コネクタを共通モデルで呼び出す", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-overview", "locator": "コネクタの名前空間とは", "retrievedAt": "2026-12-10T08:45:00Z" }] },
+            { "text": "認証、資格情報のローテーション、ポーリング、Webhook、再試行を名前空間が管理", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-overview", "locator": "コネクタの名前空間とは", "retrievedAt": "2026-12-10T08:45:00Z" }] },
+            { "text": "コネクタを MCP サーバーとして発行し、AI エージェントがツールとして呼び出せる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-overview", "locator": "コネクタの名前空間とは", "retrievedAt": "2026-12-10T08:45:00Z" }] }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "始め方", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "サブスクリプションにコネクタ名前空間リソースを作成し、接続を作成する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-overview", "locator": "一般的な手順", "retrievedAt": "2026-12-10T08:45:00Z" }] },
+            { "text": "アプリは SDK（C#・Node.js・Python）または HTTP でトリガー／アクションを呼び出す", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-overview", "locator": "主な概念", "retrievedAt": "2026-12-10T08:45:00Z" }] }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "SAP・IBM MQ・Oracle Database などのエンタープライズ コネクタは後の段階で提供", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-overview", "locator": "考慮事項と制限事項", "retrievedAt": "2026-12-10T08:45:00Z" }] },
+            { "text": "ホスト型 MCP サーバーはプレビューで、この期間は課金されない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-overview", "locator": "Pricing", "retrievedAt": "2026-12-10T08:45:00Z" }] }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "似た機能との違い", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "ワークフロー エンジン上では動作せず、Logic Apps の利用や変更は不要。Logic Apps のコネクタ ギャラリーとは独立して動作", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-overview", "locator": "Note", "retrievedAt": "2026-12-10T08:45:00Z" }] }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "Functions・Container Apps・App Service や自前ホストのアプリから同じ接続を再利用できる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-overview", "locator": "コネクタの名前空間を使用できる場所", "retrievedAt": "2026-12-10T08:45:00Z" }] },
+            { "text": "資格情報は名前空間が保管。VNet 統合・プライベート エンドポイント・RBAC を利用可能", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-overview", "locator": "セキュリティとガバナンス", "retrievedAt": "2026-12-10T08:45:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "connector-namespace", "term": "Connector Namespace", "type": "product", "oneLine": { "text": "コネクタ ランタイムをホストし、接続や資格情報、再試行ポリシーを管理する完全管理型の統合サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-overview", "locator": "概要", "retrievedAt": "2026-12-10T08:45:00Z" }] } },
+        { "termKey": "connector", "term": "コネクタ", "type": "feature", "oneLine": { "text": "SharePoint や Salesforce など特定サービスと統合するための、事前構築済みコンポーネント。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-overview", "locator": "主な概念", "retrievedAt": "2026-12-10T08:45:00Z" }] } },
+        { "termKey": "mcp-server", "term": "MCP サーバー", "type": "term", "oneLine": { "text": "モデル コンテキスト プロトコルで、AI エージェントが使えるツールを公開するリソース。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-overview", "locator": "主な概念", "retrievedAt": "2026-12-10T08:45:00Z" }] } },
+        { "termKey": "sdk", "term": "SDK", "type": "term", "oneLine": { "text": "C#・Node.js・Python 向けに提供される、コネクタを呼び出すための型指定されたクライアント。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-overview", "locator": "コネクタ SDK", "retrievedAt": "2026-12-10T08:45:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=580041",
+        "learn": [{ "title": "コネクターネームスペースとは何ですか?", "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-overview", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "費用はどうなりますか？",
+            "a": "従量課金で、アクション・トリガー・MCP ツール呼び出し・データ保持が計量されます。ホスト型 MCP サーバーはプレビュー中のため課金されません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-overview" }]
+          },
+          {
+            "q": "Logic Apps が必要ですか？",
+            "a": "不要です。ワークフロー エンジン上で動作しない計算サービス向けの統合経路で、Logic Apps の利用や変更は必要ありません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-overview" }]
+          },
+          {
+            "q": "どのような環境から使えますか？",
+            "a": "Functions・Container Apps・App Service のほか、AKS や VM 上の ASP.NET・Node.js・Python などの自前ホスト環境からも利用できます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connector-namespace/connector-namespace-overview" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
