@@ -1,0 +1,120 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579525"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-10T08:10:00Z"
+  },
+  "slides": [
+    {
+      "key": "579525",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Azure SQL Database コンテナーがパブリック プレビュー",
+        "subtitleJa": "Azure サブスクリプション不要で、クラウドと同じエンジンをローカルで実行できます",
+        "en": "Public Preview: Build with Azure SQL Database container locally without an Azure subscription or credit card"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure SQL Database"],
+        "categories": ["databases", "ops-governance"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "Azure SQL Database 向けアプリを開発・テストする**開発者・CI 担当者**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "サブスクリプションやクレジットカードなしで、ローカル開発・CI に使える", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "本番用ではなく開発・テスト用。試す場合はローカルで評価する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/local-dev-experience-overview", "locator": "Azure SQL Database container", "retrievedAt": "2026-12-10T08:10:00Z" }] }
+      },
+      "pricing": {
+        "kind": "free",
+        "text": "ローカル開発・テストは無償（Azure サブスクリプション・クレジットカード不要）",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/azure-sql-database-container-quickstart", "locator": "Azure SQL Database コンテナとは何ですか?", "retrievedAt": "2026-12-10T08:10:00Z" }]
+      },
+      "beforeAfter": {
+        "after": { "text": "Azure SQL Database エンジンをローカルで実行し、x64・ARM 上で開発・テストできる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "クラウドと同じ Azure SQL Database エンジンをコンテナーでローカル実行", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/azure-sql-database-container-quickstart", "locator": "Azure SQL Database コンテナとは何ですか?", "retrievedAt": "2026-12-10T08:10:00Z" }] },
+            { "text": "macOS・Linux・WSL2 上の Windows で、x64 / ARM64 のネイティブ イメージを利用可能", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/local-dev-experience-overview", "locator": "Azure SQL Database container", "retrievedAt": "2026-12-10T08:10:00Z" }] },
+            { "text": "Docker・Podman・WSL コンテナー・Apple コンテナーで実行でき、VS Code や SSMS から接続できる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/azure-sql-database-container-quickstart", "locator": "コンテナランタイムを選択する", "retrievedAt": "2026-12-10T08:10:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "開発・テスト・CI・デモ用。自動バックアップ・高可用性・エラスティック プールは非提供", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/local-dev-experience-overview", "locator": "Azure SQL Database container", "retrievedAt": "2026-12-10T08:10:00Z" }] },
+            { "text": "ARM 上の全文検索・PolyBase・拡張機能への対応は今後予定", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "必要環境の目安は 2 CPU コア・4 GB メモリ・10 GB の空きディスク。初回イメージ取得にネット接続が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/azure-sql-database-container-quickstart", "locator": "Prerequisites", "retrievedAt": "2026-12-10T08:10:00Z" }] }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "展開前に Azure 上の Azure SQL Database でもテストする（プレビューの制限や既定値は異なる場合あり）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/local-dev-experience-overview", "locator": "Azure SQL Database container", "retrievedAt": "2026-12-10T08:10:00Z" }] }
+          ]
+        },
+        {
+          "id": "usage", "heading": "使い方", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "mcr.microsoft.com/mssql/azure-sql-db-server:latest を取得して起動し、sqlcmd で接続を確認する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/azure-sql-database-container-quickstart", "locator": "パブリックプレビュー画像を取得する", "retrievedAt": "2026-12-10T08:10:00Z" }] }
+          ]
+        },
+        {
+          "id": "compare", "heading": "Dev Container との違い", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "Dev Container テンプレートは SQL Server コンテナーを使い、このコンテナーは使わない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/local-dev-experience-overview", "locator": "Azure SQL データベース開発コンテナテンプレート", "retrievedAt": "2026-12-10T08:10:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-sql-database", "term": "Azure SQL Database", "type": "product", "oneLine": { "text": "Azure SQL Database エンジンで動く、Azure 上のデータベース。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/azure-sql-database-container-quickstart", "locator": "Azure SQL Database コンテナとは何ですか?", "retrievedAt": "2026-12-10T08:10:00Z" }] } },
+        { "termKey": "container", "term": "コンテナー", "type": "term", "oneLine": { "text": "データベース エンジンをパッケージ化し、コンテナー ランタイムで実行できるようにしたもの。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/azure-sql-database-container-quickstart", "locator": "Azure SQL Database コンテナとは何ですか?", "retrievedAt": "2026-12-10T08:10:00Z" }] } },
+        { "termKey": "dev-container", "term": "Dev Container", "type": "term", "oneLine": { "text": "事前設定された開発環境を提供し、ツールの手動インストールを不要にする仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/local-dev-experience-overview", "locator": "Azure SQL データベース開発コンテナテンプレート", "retrievedAt": "2026-12-10T08:10:00Z" }] } },
+        { "termKey": "ci", "term": "継続的インテグレーション（CI）", "type": "term", "oneLine": { "text": "共有リポジトリへ統合した変更を、自動でレビュー・テスト・ビルドする開発の流れ。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/local-dev-experience-overview", "locator": "外側のループ", "retrievedAt": "2026-12-10T08:10:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-10T08:10:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579525",
+        "learn": [
+          { "title": "Azure SQL Databaseコンテナで構築する", "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/azure-sql-database-container-quickstart", "locale": "ja-jp" },
+          { "title": "Azure SQL Database のローカル開発エクスペリエンスとは", "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/local-dev-experience-overview", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "費用や Azure サブスクリプションは必要ですか？",
+            "a": "ローカル開発・テストは無償で、Azure サブスクリプションやクレジットカードは不要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/azure-sql-database-container-quickstart", "locator": "Azure SQL Database コンテナとは何ですか?", "retrievedAt": "2026-12-10T08:10:00Z" }]
+          },
+          {
+            "q": "本番環境で使えますか？",
+            "a": "開発・テスト・CI・デモ用で本番用ではありません。自動バックアップや高可用性などは提供されません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/local-dev-experience-overview", "locator": "Azure SQL Database container", "retrievedAt": "2026-12-10T08:10:00Z" }]
+          },
+          {
+            "q": "どの環境で動かせますか？",
+            "a": "macOS、Linux、WSL2 上の Windows で、x64 と ARM64 のネイティブ イメージを利用できます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/local-dev-experience-overview", "locator": "Azure SQL Database container", "retrievedAt": "2026-12-10T08:10:00Z" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
