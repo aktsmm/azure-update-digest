@@ -1,0 +1,130 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579324"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-10T08:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "579324",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Application Gateway の高度なルーティング ルールがパブリック プレビューに",
+        "subtitleJa": "リクエスト属性の条件で、一致した通信を別のバックエンド プールへ振り分け",
+        "en": "Public Preview: Azure Application Gateway advanced routing rules"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Application Gateway"],
+        "categories": ["networking", "security"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "A/B テストやカナリア展開などを行う**Application Gateway の利用者**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "パスだけでなく、ヘッダーなどの条件でバックエンドを振り分けられる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "評価向け。プレビューには追加の利用規約が適用される", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-rules", "locator": "Important", "retrievedAt": "2026-12-10T08:00:00Z" }] }
+      },
+      "beforeAfter": {
+        "before": { "text": "ルーティングは、従来のパスベースのルーティングが中心", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "after": {
+          "text": "ヘッダー・クエリ文字列・クライアント IP・メソッド・パスの条件で、一致した要求を別のバックエンド プールへ振り分けられる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "条件セット内の全条件が一致（AND）したルールが、優先度の小さい順に評価される", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-rules", "locator": "アーキテクチャの概要", "retrievedAt": "2026-12-10T08:00:00Z" }] },
+            { "text": "どのルールにも一致しない場合は、既定のバックエンド プールかリダイレクトを使用", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-rules", "locator": "アーキテクチャの概要", "retrievedAt": "2026-12-10T08:00:00Z" }] },
+            { "text": "値の完全一致と、RE2 互換の正規表現によるパターン一致に対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-rules", "locator": "ルーティング条件", "retrievedAt": "2026-12-10T08:00:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "パブリック プレビュー中、サービスがサポートする条件はヘッダーベースのみ", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-rules", "locator": "ルーティング条件", "retrievedAt": "2026-12-10T08:00:00Z" }] },
+            { "text": "マルチサイト リスナーとレイヤー 4 の TCP/TLS プロキシは未対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-rules", "locator": "冒頭", "retrievedAt": "2026-12-10T08:00:00Z" }] },
+            { "text": "Azure portal のゲートウェイ作成画面では未対応。作成後に Basic ルールから更新する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/configure-advanced-routing-rule", "locator": "アプリケーション ゲートウェイの作成", "retrievedAt": "2026-12-10T08:00:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "limits", "heading": "上限・WAF との関係", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "1 ゲートウェイにつきマップ 100、マップあたりルール 100、条件セットあたり条件 5", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-rules", "locator": "プロパティの制限", "retrievedAt": "2026-12-10T08:00:00Z" }] },
+            { "text": "WAF ポリシーはルーティング判定の前に評価され、ブロックされた要求はルーティングされない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-rules", "locator": "Web アプリケーション ファイアウォール (WAF)", "retrievedAt": "2026-12-10T08:00:00Z" }] }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "従来のパスベースとの違い", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "従来のパスベースは URL パス マップとパス ルールに依存。高度なルールはパスを他の条件と組み合わせられる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-rules", "locator": "Path", "retrievedAt": "2026-12-10T08:00:00Z" }] }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "マルチテナント、A/B テスト・カナリア展開、API バージョニング、機能フラグ、パートナー別の振り分け", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-rules", "locator": "ユースケース例", "retrievedAt": "2026-12-10T08:00:00Z" }] },
+            { "text": "まず検証環境で、ヘッダー条件による振り分けを試す", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "application-gateway", "term": "Application Gateway", "type": "product", "oneLine": { "text": "Web アプリへの通信を管理する、Web トラフィック用のロード バランサー。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/application-gateway/overview", "locator": "冒頭", "retrievedAt": "2026-12-10T08:00:00Z" }] } },
+        { "termKey": "advanced-routing-rule", "term": "高度なルーティング ルール", "type": "feature", "oneLine": { "text": "HTTP リクエスト属性の条件を評価し、トラフィックを特定のバックエンド プールへ振り分けるルール。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-rules", "locator": "冒頭", "retrievedAt": "2026-12-10T08:00:00Z" }] } },
+        { "termKey": "backend-pool", "term": "バックエンド プール", "type": "term", "oneLine": { "text": "ゲートウェイが要求の転送先とする、アプリケーションのサーバー群。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/configure-advanced-routing-rule", "locator": "高度なルーティング ルールの構成", "retrievedAt": "2026-12-10T08:00:00Z" }] } },
+        { "termKey": "re2", "term": "RE2", "type": "term", "oneLine": { "text": "パターン一致で使われる正規表現の方言。この機能は RE2 互換の正規表現のみをサポートする。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-rules", "locator": "ルーティング条件", "retrievedAt": "2026-12-10T08:00:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-10T08:00:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "親サービスの Application Gateway は全リージョンで提供される基盤サービス",
+        "evidence": [
+          { "url": "https://learn.microsoft.com/en-us/azure/reliability/availability-service-by-category", "locator": "Foundational services", "retrievedAt": "2026-12-10T08:00:00Z" }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579324",
+        "learn": [
+          { "title": "Azure Application Gatewayの高度なルーティングルール(プレビュー版)とは何ですか?", "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-rules", "locale": "ja-jp" },
+          { "title": "チュートリアル:AzureポータルでApplication GatewayのAdvanced Rulesを使ってヘッダーベースのルーティングを設定する", "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/configure-advanced-routing-rule", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "プレビューで使える条件は何ですか？",
+            "a": "パブリック プレビュー中は、ヘッダーベースの条件のみサポートされます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-rules" }]
+          },
+          {
+            "q": "マルチサイト リスナーでも使えますか？",
+            "a": "いいえ。マルチサイト リスナーとレイヤー 4 の TCP/TLS プロキシはサポートされていません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-rules" }]
+          },
+          {
+            "q": "既存のゲートウェイで設定するには？",
+            "a": "Azure portal でゲートウェイの [ルール] を開き、Basic ルールのルール タイプを [詳細] に更新します。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/configure-advanced-routing-rule" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
