@@ -1,0 +1,113 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579231"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-10T07:50:00Z"
+  },
+  "slides": [
+    {
+      "key": "579231",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Oracle から PostgreSQL へのコード変換を AI が支援（プレビュー）",
+        "subtitleJa": "Copilot CLI / VS Code のプラグインで、Oracle 依存の特定と修正案の生成ができます",
+        "en": "Public Preview: AI Assisted Oracle-to-PostgreSQL Application Code Migration"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure Database for PostgreSQL"],
+        "categories": ["databases", "ai", "ops-governance"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "Oracle 依存のアプリを **Azure Database for PostgreSQL** へ移行したい開発者", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "手作業の書き換えを減らし、変更案をレビューしながら移行を進められる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/migrate/oracle-conversions-application/app-conversions-overview", "locator": "冒頭", "retrievedAt": "2026-12-10T07:50:00Z" }] },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "Oracle からの移行を計画中なら、検証用ブランチで試す", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "Oracle 固有の依存関係を特定し、PostgreSQL 互換にするコード変更案を生成。開発者が確認・検証してから採用できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Postgres Skills プラグインに、評価と変換の 2 つのワークフローが含まれる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/migrate/oracle-conversions-application/app-conversions-overview", "locator": "コードベースの評価 / コード変換", "retrievedAt": "2026-12-10T07:50:00Z" }] },
+            { "text": "GitHub Copilot CLI と Visual Studio Code から利用できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "Modernize CLI では Java と .NET アプリのソース コードが対象", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/developer/github-copilot-app-modernization/modernization-agent/migrate-oracle-to-postgresql", "locator": "サポートされているシナリオ", "retrievedAt": "2026-12-10T07:50:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "前提・制約", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "有料の GitHub Copilot（Business / Enterprise）と Node.js 22 以降が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/migrate/oracle-conversions-application/app-conversions-overview", "locator": "Prerequisites", "retrievedAt": "2026-12-10T07:50:00Z" }] },
+            { "text": "変換前に Git でコミット済みの状態にし、検証には Docker で PostgreSQL を動かす", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/migrate/oracle-conversions-application/app-conversions-overview", "locator": "Prerequisites", "retrievedAt": "2026-12-10T07:50:00Z" }] },
+            { "text": "データベース サーバーや顧客データの移行は行わない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/developer/github-copilot-app-modernization/modernization-agent/migrate-oracle-to-postgresql", "locator": "Important", "retrievedAt": "2026-12-10T07:50:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "まず破棄可能なテスト ブランチで、評価レポートと変換結果を確認する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" },
+            {
+              "text": "変換成功でも本番準備完了を意味しない。本番前に自環境で検証が必要",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/developer/github-copilot-app-modernization/modernization-agent/migrate-oracle-to-postgresql", "locator": "変換結果を解釈する", "retrievedAt": "2026-12-10T07:50:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-database-for-postgresql", "term": "Azure Database for PostgreSQL", "type": "product", "oneLine": { "text": "Oracle 移行の移行先となる、Azure 上のマネージド PostgreSQL サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/migrate/oracle-conversions-application/app-conversions-overview", "locator": "冒頭", "retrievedAt": "2026-12-10T07:50:00Z" }] } },
+        { "termKey": "postgres-skills", "term": "Postgres Skills プラグイン", "type": "feature", "oneLine": { "text": "Oracle アプリ変換などのスキルをまとめた、Copilot 向けのプラグイン。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/migrate/oracle-conversions-application/app-conversions-overview", "locator": "概要", "retrievedAt": "2026-12-10T07:50:00Z" }] } },
+        { "termKey": "modernize-cli", "term": "Modernize CLI", "type": "product", "oneLine": { "text": "アプリケーションの評価や最新化の計画・実行を行うコマンド ライン ツール。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/developer/github-copilot-app-modernization/modernization-agent/migrate-oracle-to-postgresql", "locator": "冒頭", "retrievedAt": "2026-12-10T07:50:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-10T07:50:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579231",
+        "learn": [
+          { "title": "Oracle から PostgreSQL へのアプリケーション変換 (プレビュー) とは", "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/migrate/oracle-conversions-application/app-conversions-overview", "locale": "ja-jp" },
+          { "title": "Modernize CLI を使用して Oracle 依存アプリケーションを PostgreSQL に移行する (プレビュー)", "url": "https://learn.microsoft.com/ja-jp/azure/developer/github-copilot-app-modernization/modernization-agent/migrate-oracle-to-postgresql", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "どの言語のアプリが対象ですか？",
+            "a": "Modernize CLI のワークフローは Java と .NET アプリが対象です。プラグインのツールチェーン前提には Python、C、C++ も挙げられています。",
+            "evidence": [
+              { "url": "https://learn.microsoft.com/ja-jp/azure/developer/github-copilot-app-modernization/modernization-agent/migrate-oracle-to-postgresql" },
+              { "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/migrate/oracle-conversions-application/app-conversions-overview" }
+            ]
+          },
+          {
+            "q": "利用の前提条件は何ですか？",
+            "a": "有料の GitHub Copilot、Node.js 22 以降、コミット済みの Git リポジトリ、検証用の Docker が必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/migrate/oracle-conversions-application/app-conversions-overview" }]
+          },
+          {
+            "q": "変換すればそのまま本番で使えますか？",
+            "a": "いいえ。成果は本番準備完了を意味しないため、本番前に自環境のスキーマや権限、ワークロードで検証が必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/developer/github-copilot-app-modernization/modernization-agent/migrate-oracle-to-postgresql" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
