@@ -1,0 +1,95 @@
+{
+  "$schema": "../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": { "mode": "ids", "basis": "created", "ids": ["580539"], "coverage": "complete", "snapshotAt": "2026-12-10T09:40:00Z" },
+  "slides": [
+    {
+      "key": "580539",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Logic Apps Automation に AI の「Decision アクション」",
+        "subtitleJa": "Yes/No・Choice・Score の 3 種で、判断結果を確率つきでワークフローに組み込める（パブリック プレビュー）",
+        "en": "Public Preview: Decision actions in Azure Logic Apps Automation "
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "modifiedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Logic Apps"],
+        "categories": ["integration", "iot"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "モデルを自前で用意せず、業務判断をワークフローに入れたい **Logic Apps Automation の開発者**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "分類・振り分け・重大度判定を、モデルの展開や管理なしで組み込める", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "評価向け。パブリック プレビューは、明記がない限り本番利用を想定しない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-10T09:40:00Z" }] }
+      },
+      "beforeAfter": {
+        "after": { "text": "Decision アクションで、確率・信頼度つきの判断結果を分岐や人による確認にそのまま使える", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Yes/No: 条件が真か判定する（例: 返金依頼の特定）", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "Choice: 定義済みカテゴリへ分類する（例: チケットの担当チーム振り分け）", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "Score: 順序つきの尺度で評価する（例: 問題の重大度）", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "結果は確率・信頼度つきの構造化データで、ルーティング・条件実行・人による確認に使える", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "プレビュー機能は Microsoft Azure プレビューの追加使用条件に従う", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction", "locator": "冒頭の Note", "retrievedAt": "2026-12-10T09:40:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "手順が変動し判断要素の多い業務は Automation、安定した定型業務は Standard / 従量課金が適する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction", "locator": "Azure Logic Apps Automation を使用する理由", "retrievedAt": "2026-12-10T09:40:00Z" }] },
+            { "text": "確率のしきい値は、自社データで検証してから分岐や自動化に使う", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "logic-apps-automation", "term": "Azure Logic Apps Automation", "type": "product", "oneLine": { "text": "実行時に最適なパスを選べる、動的な AI 駆動型ワークフローを構築・実行するためのサービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction", "locator": "Azure Logic Apps Automation を使用する理由", "retrievedAt": "2026-12-10T09:40:00Z" }] } },
+        { "termKey": "decision-action", "term": "Decision アクション", "type": "feature", "oneLine": { "text": "AI による判断を、モデルの展開や管理なしでワークフローに組み込める組み込みアクション。", "origin": "mrc", "assertion": "fact", "verification": "source-only" } },
+        { "termKey": "microsoft-decision-1", "term": "Microsoft-Decision-1", "type": "term", "oneLine": { "text": "Decision アクションを支える、判断用のモデル。", "origin": "mrc", "assertion": "fact", "verification": "source-only" } },
+        { "termKey": "workflow", "term": "ワークフロー", "type": "term", "oneLine": { "text": "常にイベント トリガーで始まる一連のタスク。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction", "locator": "重要な概念と用語", "retrievedAt": "2026-12-10T09:40:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために全 Azure 顧客へ提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-10T09:40:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=580539",
+        "learn": [{ "title": "Azure Logic Apps Automation とは (プレビュー)", "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "プレビューを本番で使えますか？",
+            "a": "パブリック プレビューは、明記がない限り本番利用を想定しておらず、通常 SLA もありません。まず評価用途で試してください。",
+            "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview" }]
+          },
+          {
+            "q": "どんな種類の判断ができますか？",
+            "a": "Yes/No（条件の真偽）、Choice（カテゴリ分類）、Score（順序つき尺度での評価）の 3 つの組み込みアクションです。",
+            "evidence": [{ "url": "https://azure.microsoft.com/updates?id=580539" }]
+          },
+          {
+            "q": "従来の Logic Apps とどう使い分けますか？",
+            "a": "手順が変動し判断要素が多い業務は Automation、安定して予測可能な業務は Standard / 従量課金が適します。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction", "locator": "Azure Logic Apps Automation を使用する理由" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
