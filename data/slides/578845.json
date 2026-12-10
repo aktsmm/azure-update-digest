@@ -1,0 +1,99 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578845"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-10T07:50:00Z"
+  },
+  "slides": [
+    {
+      "key": "578845",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Azure Functions に Hosted Skill / Agent バインディング",
+        "subtitleJa": "エージェント呼び出しの定型コードを減らし、実行タイミングは関数コードで制御（パブリック プレビュー）",
+        "en": "Public Preview: Hosted Skill and Agent Bindings for Azure Functions"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure Functions"],
+        "categories": ["compute", "ai", "containers", "iot"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "Azure Functions に AI エージェントを組み込みたい**開発者**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "セットアップやライフサイクルのコードを減らしてエージェントを呼び出せる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "評価向け。機能や構成名は GA 前に変わる可能性がある", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-hosted-skills-bindings", "locator": "Important", "retrievedAt": "2026-12-10T07:48:00Z" }] }
+      },
+      "beforeAfter": {
+        "before": { "text": "アプリにエージェントを追加するには、セットアップやライフサイクルのコードが必要だった", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "after": { "text": "バインディングがその定型処理を担い、検証・実行タイミング・結果の扱いは関数コードで制御できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "選べる 3 つの方法", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Hosted Skill: Markdown 定義のスキルを簡単な API で呼び出す", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "Microsoft Agent Framework Agent: ネイティブのエージェントを直接扱う", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "GitHub Copilot Agent: ネイティブの Copilot SDK セッションを直接扱う", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "前提・制約", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Python v2 関数アプリ（Python 3.13 以降）が前提", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-hosted-skills-bindings", "locator": "Prerequisites", "retrievedAt": "2026-12-10T07:48:00Z" }] },
+            { "text": "azurefunctions-agents-runtime パッケージ 0.1.0b17 以降が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-hosted-skills-bindings", "locator": "Prerequisites", "retrievedAt": "2026-12-10T07:48:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "検証後にだけモデルを呼ぶなど、制御を関数側に置きたい処理から試す", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" },
+            {
+              "text": "セッション ID は所有権の証明ではないため、呼び出し元の認証・認可はアプリ側で行う",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-hosted-skills-bindings", "locator": "ターンを呼び出してセッションを管理する", "retrievedAt": "2026-12-10T07:48:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-functions", "term": "Azure Functions", "type": "product", "oneLine": { "text": "サーバーのデプロイや保守を気にせずアプリを構築できる、サーバーレス ソリューション。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-overview", "locator": "冒頭", "retrievedAt": "2026-12-10T07:48:00Z" }] } },
+        { "termKey": "hosted-skill", "term": "Hosted Skill", "type": "feature", "oneLine": { "text": "指示を .agent.md ファイルで定義する、Azure Functions のホスト型スキル。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-hosted-skills-bindings", "locator": "ホストスキルバインディングの仕組み", "retrievedAt": "2026-12-10T07:48:00Z" }] } },
+        { "termKey": "binding", "term": "バインディング", "type": "term", "oneLine": { "text": "関数にホスト型スキルのオブジェクトを注入し、設定や実行の管理を担う仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-hosted-skills-bindings", "locator": "ホストスキルバインディングの仕組み", "retrievedAt": "2026-12-10T07:48:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-10T07:48:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578845",
+        "learn": [{ "title": "Azure Functions における Python のホスト型スキル バインド", "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-hosted-skills-bindings", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "利用の前提条件は？",
+            "a": "Python v2 関数アプリ（Python 3.13 以降）と azurefunctions-agents-runtime 0.1.0b17 以降が必要で、ホスト型スキルの定義も 1 つ以上必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-hosted-skills-bindings" }]
+          },
+          {
+            "q": "本番で使ってよい？",
+            "a": "現在プレビューで、機能・構成名・対応コネクタは一般提供前に変更される可能性があります。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-hosted-skills-bindings" }, { "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
