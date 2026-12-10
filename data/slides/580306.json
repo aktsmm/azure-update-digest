@@ -1,0 +1,88 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": { "mode": "ids", "basis": "created", "ids": ["580306"], "coverage": "complete", "snapshotAt": "2026-12-10T09:30:00Z" },
+  "slides": [
+    {
+      "key": "580306",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Blob / Data Lake Storage にセッションベース認証（プレビュー）",
+        "subtitleJa": "Entra ID で一度認証し、5 分間のコンテナー単位セッションで読み取りの認証遅延を削減",
+        "en": "Public Preview: Session-based authentication for Azure Blob and Data Lake Storage"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure Blob Storage"],
+        "categories": ["storage", "security"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "**Blob Storage から大量の読み取りを行う AI エージェント／アプリ**の開発者", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/session-based-authentication", "locator": "セッションベース認証を使用するタイミング", "retrievedAt": "2026-12-10T09:30:00Z" }] },
+        "change": { "text": "リクエストごとの認証・認可の遅延を減らせる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "高頻度の Get Blob があれば検証を検討。利用にはプレビュー登録が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/session-based-authentication", "locator": "概要", "retrievedAt": "2026-12-10T09:30:00Z" }] }
+      },
+      "pricing": {
+        "kind": "paid",
+        "text": "セッション作成は標準の書き込みトランザクションとして課金。セッションでの Get Blob は標準のトランザクション料金",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/session-based-authentication", "locator": "Billing", "retrievedAt": "2026-12-10T09:30:00Z" }]
+      },
+      "beforeAfter": {
+        "after": { "text": "Entra ID で一度認証してコンテナー単位のセッションを作り、以降の読み取りに再利用できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "セッションは 1 コンテナーに限定、5 分で失効、作成クライアントに紐づき、全要求に署名", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/session-based-authentication", "locator": "セッションは以下のセキュリティ境界で設計されています", "retrievedAt": "2026-12-10T09:30:00Z" }] },
+            { "text": "Azure RBAC / ABAC の権限モデルを利用。診断ログで Entra ID の ID を追跡可能", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/session-based-authentication", "locator": "Benefits", "retrievedAt": "2026-12-10T09:30:00Z" }] },
+            { "text": "REST API と Azure Storage SDK から利用可能（SDK は単一のクライアント設定で有効化）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/session-based-authentication", "locator": "Azure Storage SDK でセッションを使用する", "retrievedAt": "2026-12-10T09:30:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "対象は Get Blob のみ。ブロック BLOB のみ対応、セカンダリ アカウントは非対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/session-based-authentication", "locator": "考慮事項と制限事項", "retrievedAt": "2026-12-10T09:30:00Z" }] },
+            { "text": "SAS・共有キー認証は非対応。セッション作成には Microsoft Entra ID が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/session-based-authentication", "locator": "考慮事項と制限事項", "retrievedAt": "2026-12-10T09:30:00Z" }] },
+            { "text": "プレビュー登録が必要（SessionRequest 機能。承認まで数日かかる場合あり）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/session-based-authentication", "locator": "概要", "retrievedAt": "2026-12-10T09:30:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "同一コンテナーへ繰り返し Get Blob する読み取り負荷の高いワークロードに適する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/session-based-authentication", "locator": "セッションベース認証を使用するタイミング", "retrievedAt": "2026-12-10T09:30:00Z" }] },
+            { "text": "まれな読み取りや Get Blob 以外の操作が中心なら利点は小さい", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/session-based-authentication", "locator": "セッションベース認証を使用するタイミング", "retrievedAt": "2026-12-10T09:30:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "session-auth", "term": "セッションベース認証", "type": "feature", "oneLine": { "text": "Entra ID で一度認証し、コンテナーへの短期セッションを以降の読み取りに使う方式。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/session-based-authentication", "locator": "冒頭", "retrievedAt": "2026-12-10T09:30:00Z" }] } },
+        { "termKey": "session-token-key", "term": "セッション トークン / キー", "type": "term", "oneLine": { "text": "トークンがセッションを識別し、キーでセッション内の全要求に署名する。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/session-based-authentication", "locator": "セッションベース認証の仕組み", "retrievedAt": "2026-12-10T09:30:00Z" }] } },
+        { "termKey": "rbac-abac", "term": "Azure RBAC / ABAC", "type": "term", "oneLine": { "text": "セッションが利用する、組織の既存の権限モデル。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/session-based-authentication", "locator": "Benefits", "retrievedAt": "2026-12-10T09:30:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-10T09:30:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=580306",
+        "learn": [{ "title": "セッションベース認証 (プレビュー)", "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/session-based-authentication", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          { "q": "どんなワークロードに向いていますか？", "a": "同じ ID で同じコンテナーに多数の読み取りを行う、遅延に敏感なワークロード（AI エージェント、分析など）に適します。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/session-based-authentication" }] },
+          { "q": "SAS や共有キーでも使えますか？", "a": "使えません。セッション作成には Microsoft Entra ID が必要で、SAS・共有キー認証は非対応です。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/session-based-authentication" }] },
+          { "q": "費用はどうなりますか？", "a": "セッション作成は標準の書き込みトランザクション、セッションでの Get Blob は標準のトランザクション料金で課金されます。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/session-based-authentication" }] }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
