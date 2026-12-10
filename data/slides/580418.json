@@ -1,0 +1,117 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["580418"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-10T09:30:00Z"
+  },
+  "slides": [
+    {
+      "key": "580418",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Application Gateway に集中型のユーザー認証と新しい JWT 検証",
+        "subtitleJa": "OpenID Connect によるサインインをゲートウェイで一元化（パブリック プレビュー）",
+        "en": "Public Preview: Centralized user authentication + JWT validation for Azure Application Gateway"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "modifiedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Application Gateway"],
+        "categories": ["networking", "security"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "Web アプリや API を守る **Application Gateway（Standard_v2 / WAF_v2）の利用者**", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/user-authentication", "locator": "Prerequisites", "retrievedAt": "2026-12-10T09:25:00Z" }] },
+        "change": { "text": "認証ポリシーを 1 回定義し、複数のルールやゲートウェイに適用できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "プレビューは SLA なしで本番非推奨。既存の JWT 検証プレビューを使っている場合は今後の非推奨通知を確認", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/json-web-token-overview", "locator": "Important / 注", "retrievedAt": "2026-12-10T09:25:00Z" }] }
+      },
+      "beforeAfter": {
+        "before": { "text": "既存の JWT 検証プレビューがあった（今回の更新版は、その改訂版）", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "after": { "text": "OIDC のサインインと JWT 検証を、集中認証ポリシーとして複数ゲートウェイのルーティング ルールに一貫して適用できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "ユーザー認証: OIDC 認証コード フローでブラウザー ユーザーを IdP にリダイレクトし、認証済みセッションで転送", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/user-authentication", "locator": "冒頭", "retrievedAt": "2026-12-10T09:25:00Z" }] },
+            { "text": "JWT 検証: API やサービス間通信のベアラー トークンを、署名・発行者・オーディエンス・有効期間で検証", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/json-web-token-overview", "locator": "主な機能", "retrievedAt": "2026-12-10T09:25:00Z" }] },
+            { "text": "1 つのポリシーを複数の Application Gateway のルールに関連付け可能", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/user-authentication", "locator": "主な機能", "retrievedAt": "2026-12-10T09:25:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Standard_v2 / WAF_v2 と HTTPS リスナーが必要。パスベース ルール タイプは非対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/user-authentication", "locator": "Prerequisites", "retrievedAt": "2026-12-10T09:25:00Z" }] },
+            { "text": "ユーザー認証はマネージド ID が必須。クライアント シークレットは Key Vault に保存する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/user-authentication", "locator": "Prerequisites / Key Vault", "retrievedAt": "2026-12-10T09:25:00Z" }] },
+            { "text": "ルーティング ルールは同時に 1 つの認証ポリシーにのみ関連付け可能", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/user-authentication", "locator": "ポリシーの作成", "retrievedAt": "2026-12-10T09:25:00Z" }] }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "使い分け", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "対話型のブラウザー サインインはユーザー認証、毎回トークンを送る API やサービスは JWT 検証", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/user-authentication", "locator": "ユーザー認証と JWT 検証の違い", "retrievedAt": "2026-12-10T09:25:00Z" }] },
+            { "text": "新規展開では、この集中型 JWT 検証ポリシーの利用が案内されている", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/json-web-token-overview", "locator": "Important", "retrievedAt": "2026-12-10T09:25:00Z" }] }
+          ]
+        },
+        {
+          "id": "legacy-jwt", "heading": "既存 JWT 検証プレビュー", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "GA には進まず、Microsoft が非推奨とする予定。正式な非推奨通知は別途公開される", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "既存ポリシーは有効なままで、設定は自動では移行されない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/json-web-token-overview", "locator": "Important", "retrievedAt": "2026-12-10T09:25:00Z" }] }
+          ]
+        },
+        {
+          "id": "behavior", "heading": "未認証リクエストの扱い", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "ユーザー認証は「認証」「許可」「拒否」から選択。拒否は 401 を返す", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/user-authentication", "locator": "認証なしの要求の動作を選択する", "retrievedAt": "2026-12-10T09:25:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "application-gateway", "term": "Application Gateway", "type": "product", "oneLine": { "text": "Web アプリへのトラフィックを管理する、Web トラフィック用のロード バランサー。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/overview", "locator": "冒頭", "retrievedAt": "2026-12-10T09:25:00Z" }] } },
+        { "termKey": "oidc", "term": "OpenID Connect（OIDC）", "type": "term", "oneLine": { "text": "ユーザーをアイデンティティ プロバイダーで認証するための認証コード フローの仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/user-authentication", "locator": "冒頭", "retrievedAt": "2026-12-10T09:25:00Z" }] } },
+        { "termKey": "jwt", "term": "JWT 検証", "type": "feature", "oneLine": { "text": "Microsoft Entra ID が発行した JSON Web Token を、バックエンドに届く前に検証する機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/json-web-token-overview", "locator": "冒頭", "retrievedAt": "2026-12-10T09:25:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "SLA なしで提供される、評価とフィードバックのための段階で、本番ワークロードには推奨されない。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/user-authentication", "locator": "Note", "retrievedAt": "2026-12-10T09:25:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=580418",
+        "learn": [
+          { "title": "Azure Application Gateway におけるユーザー認証（プレビュー）", "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/user-authentication", "locale": "ja-jp" },
+          { "title": "Azure Application Gateway での JSON Web トークン (JWT) 検証 (プレビュー)", "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/json-web-token-overview", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "本番環境で使えますか？",
+            "a": "プレビューは SLA なしで提供され、本番ワークロードには推奨されません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/user-authentication" }]
+          },
+          {
+            "q": "どの SKU・構成が前提ですか？",
+            "a": "Standard_v2 または WAF_v2 と HTTPS リスナーが必要です。基本・詳細ルールは対応、パスベース ルール タイプは非対応です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/user-authentication" }]
+          },
+          {
+            "q": "既存の JWT 検証プレビューはどうなりますか？",
+            "a": "GA には進まず非推奨となる予定です。既存ポリシーは有効なままで、自動移行はされません。正式な通知は別途公開されます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/json-web-token-overview" }, { "url": "https://azure.microsoft.com/updates?id=580418" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
