@@ -1,0 +1,163 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["580046"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-10T08:50:00Z"
+  },
+  "slides": [
+    {
+      "key": "580046",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "API Management Premium v2 が 35 リージョンで一般提供（GA）に",
+        "subtitleJa": "アプリやユーザーに近いリージョンへ API Management を展開できます",
+        "en": "Generally Available: Azure API Management Premium v2 "
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["API Management"],
+        "categories": ["integration", "iot", "web-mobile"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "**API Management を新規作成する方**、より近いリージョンへ展開したい方", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "対応リージョンが広がり、API の配置先を選びやすくなる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "新規作成時に Premium v2 を検討（既存インスタンスからの移行ツールはない）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/v2-service-tiers-overview", "locator": "よく寄せられる質問", "retrievedAt": "2026-12-10T08:48:00Z" }] }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "Premium v2 が 35 の Azure リージョンで利用可能になり、アプリやユーザーの近くにデプロイできる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "Premium v2 とは", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "完全な仮想ネットワーク隔離、大量ワークロード向けスケーリング、可用性ゾーンを提供",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/v2-service-tiers-overview", "locator": "冒頭", "retrievedAt": "2026-12-10T08:48:00Z" }]
+            },
+            {
+              "text": "Premium v2 は最大 30 ユニットまでスケールできる",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/v2-service-tiers-overview", "locator": "主な機能", "retrievedAt": "2026-12-10T08:48:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "作成方法", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Azure portal、REST API、Bicep、ARM テンプレートでインスタンスを作成", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            {
+              "text": "リージョン別の対応状況は「v2 レベルの可用性」ページで確認する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/api-management-region-availability", "locator": "サポートされているリージョン", "retrievedAt": "2026-12-10T08:48:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "既存インスタンスの v2 への移行ツールはなく、v2 は新規作成のインスタンスのみ",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/v2-service-tiers-overview", "locator": "よく寄せられる質問", "retrievedAt": "2026-12-10T08:48:00Z" }]
+            },
+            {
+              "text": "一部リージョンは容量制限で新規作成が一時的に不可。マルチリージョンやバックアップ/復元は未対応",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/api-management-region-availability", "locator": "一時的な容量制限", "retrievedAt": "2026-12-10T08:48:00Z" }, { "url": "https://learn.microsoft.com/ja-jp/azure/api-management/v2-service-tiers-overview", "locator": "現在利用できない機能", "retrievedAt": "2026-12-10T08:48:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "似た機能との違い", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "Standard v2 は仮想ネットワーク統合まで。仮想ネットワーク インジェクションは Premium / Premium v2 のみ",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/v2-service-tiers-overview", "locator": "よく寄せられる質問", "retrievedAt": "2026-12-10T08:48:00Z" }]
+            },
+            {
+              "text": "クラシック レベル（Developer / Basic / Standard / Premium）は変更なし",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/v2-service-tiers-overview", "locator": "よく寄せられる質問", "retrievedAt": "2026-12-10T08:48:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "仮想ネットワーク インジェクションは、受信・送信トラフィックを分離したい場合に推奨",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/inject-vnet-v2", "locator": "冒頭", "retrievedAt": "2026-12-10T08:49:00Z" }]
+            },
+            {
+              "text": "インジェクションはインスタンス作成時のみ設定でき、後から切り替えられない",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/inject-vnet-v2", "locator": "重要", "retrievedAt": "2026-12-10T08:49:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "api-management", "term": "API Management", "type": "product", "oneLine": { "text": "API を公開・管理するための Azure のサービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/v2-service-tiers-overview", "locator": "冒頭", "retrievedAt": "2026-12-10T08:48:00Z" }] } },
+        { "termKey": "premium-v2", "term": "Premium v2", "type": "feature", "oneLine": { "text": "完全な仮想ネットワーク隔離や可用性ゾーンなどを備えた、エンタープライズ向けの v2 レベル。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/v2-service-tiers-overview", "locator": "冒頭", "retrievedAt": "2026-12-10T08:48:00Z" }] } },
+        { "termKey": "vnet-injection", "term": "仮想ネットワーク インジェクション", "type": "term", "oneLine": { "text": "インスタンスを仮想ネットワークに挿入し、ゲートウェイにプライベート IP でアクセスできるようにする構成。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/inject-vnet-v2", "locator": "冒頭", "retrievedAt": "2026-12-10T08:49:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-10T08:48:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "Premium v2 は東日本・西日本の両方で対応（東日本のみワークスペース ゲートウェイ対応）",
+        "evidence": [
+          { "url": "https://learn.microsoft.com/ja-jp/azure/api-management/api-management-region-availability", "locator": "v2 レベルがサポートされているリージョン", "retrievedAt": "2026-12-10T08:48:00Z" }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=580046",
+        "learn": [
+          { "title": "Azure API Management v2 レベル", "url": "https://learn.microsoft.com/ja-jp/azure/api-management/v2-service-tiers-overview", "locale": "ja-jp" },
+          { "title": "v2 レベルとワークスペース ゲートウェイの可用性", "url": "https://learn.microsoft.com/ja-jp/azure/api-management/api-management-region-availability", "locale": "ja-jp" },
+          { "title": "仮想ネットワークに API Management を挿入する - Premium v2", "url": "https://learn.microsoft.com/ja-jp/azure/api-management/inject-vnet-v2", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "日本リージョンで Premium v2 は使えますか？",
+            "a": "東日本・西日本の両方で Premium v2 に対応しています。東日本はワークスペース ゲートウェイ（Premium）にも対応しています。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/api-management-region-availability", "locator": "サポートされているリージョン", "retrievedAt": "2026-12-10T08:48:00Z" }]
+          },
+          {
+            "q": "既存のインスタンスを Premium v2 に移行できますか？",
+            "a": "現時点では移行用の自動化ツールはなく、v2 レベルは新規に作成したインスタンスでのみ使えます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/v2-service-tiers-overview", "locator": "よく寄せられる質問", "retrievedAt": "2026-12-10T08:48:00Z" }]
+          },
+          {
+            "q": "仮想ネットワーク インジェクションの前提は？",
+            "a": "同じリージョン・サブスクリプションの仮想ネットワークと専用サブネット（最小 /27、推奨 /24）が必要で、作成時のみ設定できます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/inject-vnet-v2", "locator": "前提条件", "retrievedAt": "2026-12-10T08:49:00Z" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
