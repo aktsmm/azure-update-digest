@@ -1,0 +1,170 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["580055"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-10T00:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "580055",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Agent 365 と API Management / AI Gateway の統合が GA に",
+        "subtitleJa": "MCP サーバーとツールを一元管理し、実行時にブロックなどのポリシーを適用",
+        "en": "Generally Available: Microsoft Agent 365 integration with Azure API Management and Azure AI Gateway"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "modifiedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["API Management"],
+        "categories": ["ai", "integration", "iot", "web-mobile"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "**AI エージェントと MCP サーバーのガバナンスを担う管理者**（API Management / AI Gateway 利用者）", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "MCP サーバーやツールを Agent 365 で一元管理し、実行時に制御できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "MCP サーバーを管理したい場合に検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "API Management と AI Gateway に登録された MCP サーバーを Agent 365 で検出・管理し、サーバー単位・ツール単位のアクセス制御を実行時に適用できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "Agent 365 が方針と在庫を定義し、ゲートウェイが通信にポリシーを適用",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ai-gateway/agent-365", "locator": "どのように機能するのか", "retrievedAt": "2026-12-10T08:55:00Z" }]
+            },
+            {
+              "text": "テナント内の対応ゲートウェイと MCP サーバーを自動検出して一元管理",
+              "origin": "mrc", "assertion": "fact", "verification": "source-only"
+            },
+            {
+              "text": "Defender と Purview でツール呼び出しの脅威・機密情報リスクを検知",
+              "origin": "mrc", "assertion": "fact", "verification": "source-only"
+            }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "始め方", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "管理センター → エージェント → 設定 → ゲートウェイで、テナント管理者が同意を付与",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ai-gateway/agent-365", "locator": "Microsoft Agent 365へのアクセスを許可する", "retrievedAt": "2026-12-10T08:55:00Z" }]
+            },
+            {
+              "text": "エージェント → ツールで MCP サーバーを選び、ブロックやツール無効化を設定",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ai-gateway/agent-365", "locator": "個々のツールへのアクセスを制御", "retrievedAt": "2026-12-10T08:55:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "Agent 365 テナント、ゲートウェイ、登録済み MCP サーバー、テナント管理者の同意が必要",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ai-gateway/agent-365", "locator": "Prerequisites", "retrievedAt": "2026-12-10T08:55:00Z" }]
+            },
+            {
+              "text": "ツール単位の制御は、許可ツールの静的な一覧を持つ MCP サーバーが対象",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ai-gateway/agent-365", "locator": "プレビューの制限事項", "retrievedAt": "2026-12-10T08:55:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "ティアによる違い", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "ツール単位のブロック・監視・脅威保護は AI Gateway tier、v2 tiers はサーバー単位のブロックまで",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/agent-365", "locator": "サポートされている機能", "retrievedAt": "2026-12-10T08:55:00Z" }]
+            },
+            {
+              "text": "API Management v1 tiers は連携の対象外",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/agent-365", "locator": "プレビューの制限事項", "retrievedAt": "2026-12-10T08:55:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "エージェント増加に合わせ、利用可能なツールを管理者が一元的に絞り込む", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" },
+            {
+              "text": "エージェントは自動ではゲートウェイ経由にならず、MCP エンドポイントの設定が必要",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ai-gateway/agent-365", "locator": "Note", "retrievedAt": "2026-12-10T08:55:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "agent-365", "term": "Microsoft Agent 365", "type": "product", "oneLine": { "text": "MCP サーバーやツールに対し、集中管理されたガバナンスを提供するサービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ai-gateway/agent-365", "locator": "冒頭", "retrievedAt": "2026-12-10T08:55:00Z" }] } },
+        { "termKey": "api-management", "term": "Azure API Management", "type": "product", "oneLine": { "text": "MCP サーバーやツールへの通信にポリシーを適用できる、API のゲートウェイ サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/agent-365", "locator": "どのように機能するのか", "retrievedAt": "2026-12-10T08:55:00Z" }] } },
+        { "termKey": "ai-gateway", "term": "AI Gateway", "type": "product", "oneLine": { "text": "MCP サーバーやツールへのトラフィックに、ポリシーをインラインで強制するゲートウェイ。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ai-gateway/agent-365", "locator": "どのように機能するのか", "retrievedAt": "2026-12-10T08:55:00Z" }] } },
+        { "termKey": "mcp", "term": "MCP サーバー", "type": "term", "oneLine": { "text": "Model Context Protocol に対応し、エージェントが使うツールを公開するサーバー。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ai-gateway/agent-365", "locator": "冒頭", "retrievedAt": "2026-12-10T08:55:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-10T08:55:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-east",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "AI Gateway の提供リージョンに Japan East が含まれる（Japan West は含まれない）",
+        "evidence": [{ "url": "https://learn.microsoft.com/azure/ai-gateway/region-availability", "locator": "Regional availability", "retrievedAt": "2026-12-10T08:55:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=580055",
+        "learn": [
+          { "title": "Microsoft Agent 365 と AI Gateway でツールを管理", "url": "https://learn.microsoft.com/ja-jp/azure/ai-gateway/agent-365", "locale": "ja-jp" },
+          { "title": "Microsoft Agent 365 と Azure API Management を使用してツールを管理する", "url": "https://learn.microsoft.com/ja-jp/azure/api-management/agent-365", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "API Management のどのティアでもツール単位の制御はできますか？",
+            "a": "いいえ。ツール単位のブロックは AI Gateway tier が対象で、v2 tiers はサーバー単位のブロックまでです。v1 tiers は未サポートです。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/agent-365" }]
+          },
+          {
+            "q": "導入に必要な権限は？",
+            "a": "テナント レベルの管理者が管理センターで同意を付与します。付与後は Agent 365 のアプリ専用 ID でガバナンス操作が実行されます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ai-gateway/agent-365" }]
+          },
+          {
+            "q": "ブロックしたツールを呼び出すとどうなりますか？",
+            "a": "ツール ブロック時は 200 応答で isError=True を含む JSON-RPC 応答が返り、サーバー ブロック時は HTTP 403 が返ります。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ai-gateway/agent-365" }]
+          },
+          {
+            "q": "日本リージョンで使えますか？",
+            "a": "AI Gateway の提供リージョンに Japan East が含まれます。Japan West は一覧に含まれていません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/ai-gateway/region-availability" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
