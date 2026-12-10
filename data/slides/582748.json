@@ -1,0 +1,180 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["582748"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-10T07:30:00Z"
+  },
+  "slides": [
+    {
+      "key": "582748",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "App Service / Functions でポスト量子 TLS 鍵交換が一般提供（GA）に",
+        "subtitleJa": "対応する TLS 1.3 クライアントは、設定変更なしでハイブリッド鍵交換を自動ネゴシエート",
+        "en": "Generally Available: Post-quantum TLS key exchange for Azure App Service and Azure Functions"
+      },
+      "meta": {
+        "publishedJst": "2026-12-08",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["App Service", "Azure Functions"],
+        "categories": ["compute", "containers", "iot", "web-mobile"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "**App Service の Web Apps / Functions アプリ**を TLS 1.3 で公開している方", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "設定変更なしで、将来の量子計算機による解読リスクへの備えが入る", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "no",
+        "summary": { "text": "アプリや証明書の変更は不要（プラットフォームが自動で対応）", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "対応する TLS 1.3 クライアントが、X25519 と ML-KEM-768 を組み合わせたハイブリッド鍵交換 X25519MLKEM768 を自動でネゴシエートする",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "X25519MLKEM768 は従来の X25519 と NIST 標準の ML-KEM-768 を組み合わせた TLS の supported group",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/app-service/overview-tls", "locator": "Post-quantum hybrid key exchange", "retrievedAt": "2026-12-10T07:25:00Z" }]
+            },
+            {
+              "text": "クライアントとフロントエンドが両対応なら自動で選択。非対応なら従来の鍵交換を継続",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/app-service/overview-tls", "locator": "Post-quantum hybrid key exchange", "retrievedAt": "2026-12-10T07:25:00Z" }]
+            },
+            {
+              "text": "「今は暗号文を保存し、後で解読する」攻撃への備え",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/app-service/overview-tls", "locator": "Post-quantum hybrid key exchange", "retrievedAt": "2026-12-10T07:25:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "使い始めるには", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "有効化の設定はなく、プラットフォームがネゴシエーションを管理する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/app-service/overview-tls", "locator": "Post-quantum hybrid key exchange", "retrievedAt": "2026-12-10T07:25:00Z" }]
+            },
+            {
+              "text": "アプリ設定・最小 TLS バージョン・暗号スイート・証明書とバインドの変更は不要",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/app-service/overview-tls", "locator": "Post-quantum hybrid key exchange", "retrievedAt": "2026-12-10T07:25:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "パブリック Azure が対象。クライアントも TLS 1.3 とこのグループに対応している必要がある",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/app-service/overview-tls", "locator": "Post-quantum hybrid key exchange", "retrievedAt": "2026-12-10T07:25:00Z" }]
+            },
+            {
+              "text": "Azure Container Apps 上の Functions は対象外。展開中はリージョンやフロントエンドで提供状況が異なる場合あり",
+              "origin": "mrc", "assertion": "fact", "verification": "source-only"
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "似た設定との違い", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "最小 TLS バージョンや暗号スイートの設定は、X25519MLKEM768 の有効化・無効化・必須化に影響しない",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/app-service/overview-tls", "locator": "Post-quantum hybrid key exchange", "retrievedAt": "2026-12-10T07:25:00Z" }]
+            },
+            {
+              "text": "フロントエンドからワーカーへの TLS は別の接続で、今回の対象外",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/app-service/overview-tls", "locator": "Post-quantum hybrid key exchange", "retrievedAt": "2026-12-10T07:25:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "対象範囲・注意", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "対象はアプリと SCM（Kudu）のエンドポイント、既定／カスタム ドメイン、mTLS 接続",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/app-service/overview-tls", "locator": "Post-quantum hybrid key exchange", "retrievedAt": "2026-12-10T07:25:00Z" }]
+            },
+            {
+              "text": "最小 TLS を 1.3 にしても、従来グループのみ対応の TLS 1.3 クライアントは接続できる",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/app-service/overview-tls", "locator": "Post-quantum hybrid key exchange", "retrievedAt": "2026-12-10T07:25:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "termKey": "app-service", "term": "App Service", "type": "product",
+          "oneLine": { "text": "TLS/SSL で受信リクエストを保護できる、Web アプリのホスティング サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/app-service/overview-tls", "locator": "冒頭", "retrievedAt": "2026-12-10T07:25:00Z" }] }
+        },
+        {
+          "termKey": "tls", "term": "TLS", "type": "term",
+          "oneLine": { "text": "サーバーとクライアント間の接続と通信を保護する、広く使われているセキュリティ プロトコル。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/app-service/overview-tls", "locator": "冒頭", "retrievedAt": "2026-12-10T07:25:00Z" }] }
+        },
+        {
+          "termKey": "mlkem", "term": "ML-KEM-768", "type": "term",
+          "oneLine": { "text": "NIST が標準化した、ポスト量子の鍵カプセル化メカニズム。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/app-service/overview-tls", "locator": "Post-quantum hybrid key exchange", "retrievedAt": "2026-12-10T07:25:00Z" }] }
+        },
+        {
+          "termKey": "supported-group", "term": "supported group", "type": "term",
+          "oneLine": { "text": "TLS で鍵交換に使うグループ。暗号スイートとは別のもの。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/app-service/overview-tls", "locator": "Post-quantum hybrid key exchange", "retrievedAt": "2026-12-10T07:25:00Z" }] }
+        },
+        {
+          "termKey": "mtls", "term": "mTLS", "type": "term",
+          "oneLine": { "text": "クライアントも証明書を提示し、有効な証明書を持つクライアントだけが接続できる認証。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/app-service/overview-tls", "locator": "Mutual TLS (mTLS) authentication", "retrievedAt": "2026-12-10T07:25:00Z" }] }
+        },
+        {
+          "termKey": "label-ga", "term": "GA（一般提供）", "type": "label",
+          "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-10T07:25:00Z" }] }
+        }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=582748",
+        "learn": [
+          { "title": "Azure App Service の TLS/SSL とは", "url": "https://learn.microsoft.com/ja-jp/azure/app-service/overview-tls", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "設定や証明書の変更は必要ですか？",
+            "a": "不要です。アプリ設定、最小 TLS バージョン、暗号スイート、証明書とバインドの変更なしで利用でき、新しい証明書も要りません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/app-service/overview-tls" }]
+          },
+          {
+            "q": "対応していないクライアントはどうなりますか？",
+            "a": "従来の鍵交換を引き続きネゴシエートして接続できます。最小 TLS を 1.3 にしても同様です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/app-service/overview-tls" }]
+          },
+          {
+            "q": "Container Apps 上の Functions は対象ですか？",
+            "a": "対象外です。App Service のインフラ上でホストされる Web Apps と Functions アプリが対象です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/app-service/overview-tls" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
