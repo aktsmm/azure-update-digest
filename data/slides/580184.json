@@ -1,0 +1,107 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["580184"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-10T09:10:00Z"
+  },
+  "slides": [
+    {
+      "key": "580184",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Azure Monitor traces と Trace Analytics がパブリック プレビューに",
+        "subtitleJa": "分散トレースを専用ストアに集約し、大量のトレースを検索・比較して原因を特定",
+        "en": "Public Preview: Azure Monitor traces and Trace Analytics"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [
+          { "rawRing": "Private Preview", "year": 2026, "month": "September" },
+          { "rawRing": "Preview", "year": 2026, "month": "November" }
+        ],
+        "status": "In preview",
+        "products": ["Azure Monitor"],
+        "categories": ["ops-governance", "devtools"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "**Application Insights** で分散トレースを扱うアプリ運用・開発の方", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "大量のトレースを横断して傾向を掴み、根本原因まで絞り込める", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "評価向け。プレビューは SLA なしで本番ワークロードには非推奨", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/app/traces-overview", "locator": "プレビューの制限事項", "retrievedAt": "2026-12-10T09:10:00Z" }] }
+      },
+      "beforeAfter": {
+        "after": { "text": "専用のトレース ストアで関連スパンを取り込み時に 1 つのトレースへ組み立て、Trace Analytics でトレース群を検索・比較できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Azure Monitor traces: 分散トレース専用のトレース ストア。取り込み時にスパンをトレースへ組み立てる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/app/traces-overview", "locator": "冒頭", "retrievedAt": "2026-12-10T09:10:00Z" }] },
+            { "text": "Trace Analytics: トレース群の検索、パターン分析、グループ比較、個別トレースの調査", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/app/traces-overview", "locator": "Azure Monitor トレースと Trace Analytics でできること", "retrievedAt": "2026-12-10T09:10:00Z" }] },
+            { "text": "トレース派生メトリックで、ボリューム・期間・エラーを監視できる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/app/traces-overview", "locator": "Azure Monitor トレースと Trace Analytics でできること", "retrievedAt": "2026-12-10T09:10:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "プレビュー中は一部地域のみ。ワークスペースは newzealandnorth / westeurope / eastus2 でオンボード可能", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/app/traces-overview", "locator": "プレビューの制限事項", "retrievedAt": "2026-12-10T09:10:00Z" }] },
+            { "text": "Application Insights リソースを Azure Monitor ワークスペースにリンクする必要がある", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/app/traces-search-analyze", "locator": "Prerequisites", "retrievedAt": "2026-12-10T09:10:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "limits", "heading": "クエリの上限", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "1 クエリあたり 10,000 トレース・24 時間・スキャン 5 TB・30,000 スパン", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/app/traces-search-analyze", "locator": "単一クエリの制限", "retrievedAt": "2026-12-10T09:10:00Z" }] }
+          ]
+        },
+        {
+          "id": "compare", "heading": "使い分け", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "多数の傾向は Trace Analytics、1 件の詳細確認は個別トレース ビュー", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/app/traces-overview", "locator": "Trace Analytics を使用する場合", "retrievedAt": "2026-12-10T09:10:00Z" }] },
+            { "text": "遅延要因はクリティカル パス分析、正常/異常の比較は属性分析", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/app/traces-overview", "locator": "Trace Analytics を使用する場合", "retrievedAt": "2026-12-10T09:10:00Z" }] }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "対応リージョンか確認し、検証環境で遅延・失敗トレースの分析を試す", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-monitor-traces", "term": "Azure Monitor traces", "type": "feature", "oneLine": { "text": "分散トレース専用のトレース ストアで、取り込み時に関連スパンをトレースへ組み立てる。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/app/traces-overview", "locator": "冒頭", "retrievedAt": "2026-12-10T09:10:00Z" }] } },
+        { "termKey": "trace-analytics", "term": "Trace Analytics", "type": "feature", "oneLine": { "text": "トレースのグループを検索・分析し、パターンの特定やグループ比較ができる機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/app/traces-overview", "locator": "冒頭", "retrievedAt": "2026-12-10T09:10:00Z" }] } },
+        { "termKey": "distributed-trace", "term": "分散トレース", "type": "term", "oneLine": { "text": "アプリケーション内を移動する 1 つのトランザクションを表し、各操作がスパンを作る。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/app/traces-overview", "locator": "分散トレースのしくみ", "retrievedAt": "2026-12-10T09:10:00Z" }] } },
+        { "termKey": "span", "term": "スパン", "type": "term", "oneLine": { "text": "トランザクション内の操作ごとに作られ、サービス・操作・期間・状態・属性を記録する。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/app/traces-overview", "locator": "分散トレースのしくみ", "retrievedAt": "2026-12-10T09:10:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-10T09:10:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=580184",
+        "learn": [
+          { "title": "Azure Monitor トレースの概要", "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/app/traces-overview", "locale": "ja-jp" },
+          { "title": "Trace Analytics を使用したトレースの検索と分析", "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/app/traces-search-analyze", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          { "q": "本番で使えますか?", "a": "プレビューは SLA なしで提供され、運用環境のワークロードには推奨されません。まず評価用途で試してください。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/app/traces-overview" }] },
+          { "q": "どのリージョンで使えますか?", "a": "ワークスペースのオンボードは newzealandnorth / westeurope / eastus2 のみです。Application Insights 側は対応リージョン一覧が公開されています。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/app/traces-overview" }] },
+          { "q": "利用の前提条件は?", "a": "Azure Monitor ワークスペースにリンクされた Application Insights リソースと、インストルメント済みアプリからのトレース データが必要です。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/app/traces-search-analyze" }] },
+          { "q": "クエリに上限はありますか?", "a": "1 クエリあたり 10,000 トレース、時間範囲 24 時間、スキャン 5 TB などの上限があります。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/app/traces-search-analyze" }] }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
