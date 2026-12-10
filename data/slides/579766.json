@@ -1,0 +1,159 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579766"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-10T08:30:00Z"
+  },
+  "slides": [
+    {
+      "key": "579766",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Azure Multicloud Interconnect が一般提供（GA）に",
+        "subtitleJa": "Azure と他社クラウドをプライベート接続。AWS は GA、Google Cloud はパブリック プレビュー",
+        "en": "Generally Available: Azure Multicloud Interconnect new cloud service provider support"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": [],
+        "categories": ["networking"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "Azure と他社クラウドをまたぐシステムを運用する**ネットワーク / クラウド管理者**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "ポータルから、クラウド間のプライベート接続を管理サービスとして構築できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "マルチクラウド接続の予定があれば検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "pricing": {
+        "kind": "paid",
+        "text": "価格は所在地、SKU、帯域幅によって異なる。参加プロバイダーは別途料金を請求できる",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/multicloud-interconnect/availability-limits", "locator": "Pricing", "retrievedAt": "2026-12-10T08:25:00Z" }]
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "Azure portal でプロバイダー・リージョン・帯域幅を選び、ガイド付きでクラウド間のプライベート接続を作成できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "Azure と各プロバイダーが管理する構築済みの接続基盤上で提供される。基盤技術は ExpressRoute",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/multicloud-interconnect/overview", "locator": "仕組み", "retrievedAt": "2026-12-10T08:25:00Z" }]
+            },
+            {
+              "text": "Azure 側リソースとプロバイダー側の接続をアクティベーション キーで対にする",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/multicloud-interconnect/overview", "locator": "アクティベーション キー", "retrievedAt": "2026-12-10T08:25:00Z" }]
+            },
+            {
+              "text": "Azure と AWS 間の物理リンクで MACsec が既定で有効",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/multicloud-interconnect/overview", "locator": "リンク暗号化", "retrievedAt": "2026-12-10T08:25:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "設定の流れ", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "ExpressRoute 回線 → インターコネクト リソース → プロバイダー設定 → ワークロード接続の 4 段階",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/multicloud-interconnect/overview", "locator": "インターコネクトの設定方法", "retrievedAt": "2026-12-10T08:25:00Z" }]
+            },
+            {
+              "text": "Azure 側から開始してもプロバイダー側から開始してもよい",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/multicloud-interconnect/overview", "locator": "アクティベーション キー", "retrievedAt": "2026-12-10T08:25:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "Azure サブスクリプション、プロバイダー アカウント、ExpressRoute 仮想ネットワーク ゲートウェイが必要",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/multicloud-interconnect/availability-limits", "locator": "Prerequisites", "retrievedAt": "2026-12-10T08:25:00Z" }]
+            },
+            {
+              "text": "1 接続あたり最大 250 プレフィックス。超えると接続が切断される",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/multicloud-interconnect/availability-limits", "locator": "Important", "retrievedAt": "2026-12-10T08:25:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "似た機能との違い", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "オンプレミス接続は ExpressRoute、対応クラウド プロバイダーへの接続は Multicloud Interconnect",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/multicloud-interconnect/overview", "locator": "Azure マルチクラウド相互接続と ExpressRoute", "retrievedAt": "2026-12-10T08:25:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "Google Cloud 接続はパブリック プレビューで、帯域幅は 1G。SLA は GA 接続が対象",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/multicloud-interconnect/availability-limits", "locator": "サポートするクラウドプロバイダー / SLA", "retrievedAt": "2026-12-10T08:25:00Z" }]
+            },
+            {
+              "text": "Azure とプロバイダーのネットワーク間でアドレス空間が重複しないよう計画する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/multicloud-interconnect/overview", "locator": "デプロイを計画する", "retrievedAt": "2026-12-10T08:25:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "multicloud-interconnect", "term": "Azure Multicloud Interconnect", "type": "product", "oneLine": { "text": "Azure と対応クラウド プロバイダー間にプライベート接続を提供するマネージド サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/multicloud-interconnect/overview", "locator": "冒頭", "retrievedAt": "2026-12-10T08:25:00Z" }] } },
+        { "termKey": "expressroute", "term": "ExpressRoute", "type": "product", "oneLine": { "text": "本サービスの基盤となる、Azure へのプライベート接続技術。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/multicloud-interconnect/overview", "locator": "仕組み", "retrievedAt": "2026-12-10T08:25:00Z" }] } },
+        { "termKey": "activation-key", "term": "アクティベーション キー", "type": "term", "oneLine": { "text": "Azure 側とプロバイダー側の接続を結び付けるキー。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/multicloud-interconnect/overview", "locator": "アクティベーション キー", "retrievedAt": "2026-12-10T08:25:00Z" }] } },
+        { "termKey": "macsec", "term": "MACsec", "type": "term", "oneLine": { "text": "物理リンクを暗号化する MAC セキュリティ。本サービスでは既定で有効。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/multicloud-interconnect/overview", "locator": "リンク暗号化", "retrievedAt": "2026-12-10T08:25:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-10T08:25:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-none",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "対応リージョンは オーストラリア東部・米国東部・ドイツ中西部・米国西部。追加リージョンはフォームで要望できる",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/multicloud-interconnect/availability-limits", "locator": "サポートされているリージョン", "retrievedAt": "2026-12-10T08:25:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579766",
+        "learn": [
+          { "title": "Azureマルチクラウドインターコネクトとは何ですか?", "url": "https://learn.microsoft.com/ja-jp/azure/multicloud-interconnect/overview", "locale": "ja-jp" },
+          { "title": "Azureマルチクラウドインターコネクトの可用性と制限", "url": "https://learn.microsoft.com/ja-jp/azure/multicloud-interconnect/availability-limits", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          { "q": "日本リージョンで使えますか？", "a": "Learn に記載の対応ロケーションは オーストラリア東部・米国東部・ドイツ中西部・米国西部で、日本は含まれません。追加は専用フォームから要望できます。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/multicloud-interconnect/availability-limits" }] },
+          { "q": "費用はどうなりますか？", "a": "価格は所在地、SKU、帯域幅によって異なり、参加プロバイダーが別途料金を請求できます。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/multicloud-interconnect/availability-limits" }] },
+          { "q": "Google Cloud とも接続できますか？", "a": "Google Cloud 接続はパブリック プレビューで、帯域幅は 1G です。SLA は GA 接続が対象で、プレビュー接続には適用されません。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/multicloud-interconnect/availability-limits" }] }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
