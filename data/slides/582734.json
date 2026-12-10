@@ -1,0 +1,145 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["582734"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-10T07:45:00Z"
+  },
+  "slides": [
+    {
+      "key": "582734",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Application Gateway のサーバー情報の公開設定が一般提供（GA）に",
+        "subtitleJa": "Server 応答ヘッダーとエラーページからゲートウェイの識別情報を外せます",
+        "en": "Generally Available: Configure server information exposure in Azure Application Gateway"
+      },
+      "meta": {
+        "publishedJst": "2026-12-04",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "December" }],
+        "status": "Launched",
+        "products": ["Application Gateway"],
+        "categories": ["other"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "**Application Gateway** で公開するインフラ情報を抑えたいセキュリティ担当の方", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "クライアントに見えるインフラ情報をより細かく制御できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "セキュリティ要件で情報の非公開が必要な場合に設定を検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "Server 応答ヘッダーと既定のエラーページでゲートウェイを識別する情報を無効化できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "有効時は Server ヘッダーに Microsoft-Azure-Application-Gateway/v2 を含め、エラーページでも自己識別する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/global-configuration", "locator": "サーバー情報", "retrievedAt": "2026-12-10T07:42:00Z" }]
+            },
+            {
+              "text": "無効にすると、クライアントへのインフラ情報の露出を減らせる",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/global-configuration", "locator": "サーバー情報", "retrievedAt": "2026-12-10T07:42:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "設定の流れ", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "Azure portal: Application Gateway → [設定] → [構成] で「サーバー情報」を False にして保存",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/global-configuration", "locator": "Azure portal", "retrievedAt": "2026-12-10T07:42:00Z" }]
+            },
+            {
+              "text": "PowerShell: DisableDefaultServerHeaderInResponse を $true にして Set-AzApplicationGateway",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/global-configuration", "locator": "Azure PowerShell", "retrievedAt": "2026-12-10T07:42:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "設定はゲートウェイ全体に適用される。変更前にトラフィックや可用性への影響を考慮する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/global-configuration", "locator": "冒頭", "retrievedAt": "2026-12-10T07:42:00Z" }]
+            },
+            {
+              "text": "設定方法は Azure portal、Azure PowerShell、REST API",
+              "origin": "mrc", "assertion": "fact", "verification": "source-only"
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "同じ画面の関連設定", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "構成ブレードには Tier、容量の種類（Autoscale / Manual）、HTTP/2、FIPS モードの設定もある",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/global-configuration", "locator": "各設定の見出し", "retrievedAt": "2026-12-10T07:42:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "情報を有効にしておくと、複数のプロキシやロード バランサー構成で応答の生成元を特定しやすい",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/global-configuration", "locator": "サーバー情報", "retrievedAt": "2026-12-10T07:42:00Z" }]
+            },
+            { "text": "トラブルシューティングの運用と照らし合わせて無効化を判断する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "application-gateway", "term": "Application Gateway", "type": "product", "oneLine": { "text": "Web アプリへの通信を管理する、Web トラフィック用のロード バランサー。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/application-gateway/overview", "locator": "冒頭", "retrievedAt": "2026-12-10T07:42:00Z" }] } },
+        { "termKey": "server-header", "term": "Server 応答ヘッダー", "type": "term", "oneLine": { "text": "ゲートウェイが応答に付ける、自身を識別する情報を含む HTTP ヘッダー。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/global-configuration", "locator": "サーバー情報", "retrievedAt": "2026-12-10T07:42:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-10T07:42:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "Application Gateway は全リージョンで提供される基盤サービス",
+        "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/reliability/availability-service-by-category", "locator": "Foundational services", "retrievedAt": "2026-12-10T07:43:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=582734",
+        "learn": [{ "title": "アプリケーションゲートウェイ - グローバル構成", "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/global-configuration", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "どの方法で設定できますか？",
+            "a": "Azure portal、Azure PowerShell、REST API で設定できます。ポータルでは [構成] の「サーバー情報」を False にします。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/global-configuration" }]
+          },
+          {
+            "q": "無効にするデメリットはありますか？",
+            "a": "有効だと、複数のプロキシ構成で応答の生成元を特定しやすくなります。無効にするとこの手がかりは使えなくなります。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/global-configuration" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
