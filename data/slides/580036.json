@@ -1,0 +1,113 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["580036"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-10T08:40:00Z"
+  },
+  "slides": [
+    {
+      "key": "580036",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "API Management の統合モデル API が一般提供（GA）に",
+        "subtitleJa": "1 つの API 形式で複数プロバイダーの AI モデルに接続できます",
+        "en": "Generally Available: Unified Model API in Azure API Management"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["API Management"],
+        "categories": ["integration", "iot", "web-mobile"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": {
+          "text": "API Management（v2 レベル）で **AI モデルを公開・管理する開発者・運用者**",
+          "origin": "learn", "assertion": "fact", "verification": "verified",
+          "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/unified-model-api", "locator": "冒頭 / Note", "retrievedAt": "2026-12-10T08:40:00Z" }]
+        },
+        "change": { "text": "プロバイダーごとの API 差異を意識せず、モデル切替やフェールオーバーを実装できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "複数の AI モデルを使う場合に検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": { "text": "OpenAI Chat Completions などの共通形式で受け、OpenAI / Anthropic など各プロバイダーの形式へ要求・応答を変換して接続できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "クライアントは OpenAI Chat Completions 形式で呼び出し、APIM が自動変換", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/unified-model-api", "locator": "冒頭", "retrievedAt": "2026-12-10T08:40:00Z" }] },
+            { "text": "バックエンド形式は OpenAI Chat Completions / Anthropic Messages に対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/unified-model-api", "locator": "サポートされているバックエンド", "retrievedAt": "2026-12-10T08:40:00Z" }] },
+            { "text": "モデル エイリアスで、クライアント側の名前とバックエンド名を分離", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/unified-model-api", "locator": "モデルエイリアスを管理する", "retrievedAt": "2026-12-10T08:40:00Z" }] }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "設定の流れ（Azure portal）", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "[API] の [モデル] → [+ 追加] → [統合モデル API] を選択", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/unified-model-api", "locator": "統合モデル API の作成", "retrievedAt": "2026-12-10T08:40:00Z" }] },
+            { "text": "表示名・API パスを入力し、モデルごとにバックエンド URL と認証を設定", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/unified-model-api", "locator": "統合モデル API の作成", "retrievedAt": "2026-12-10T08:40:00Z" }] },
+            { "text": "必要に応じてトークン消費の管理やコンテンツの安全性を設定して作成", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/unified-model-api", "locator": "統合モデル API の作成", "retrievedAt": "2026-12-10T08:40:00Z" }] }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "既存の APIM インスタンスと、対応バックエンドのモデル デプロイが必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/unified-model-api", "locator": "Prerequisites", "retrievedAt": "2026-12-10T08:40:00Z" }] },
+            { "text": "V2 レベルで GA。クラシック レベルは早期リリース チャネルで先行利用", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/unified-model-api", "locator": "Note", "retrievedAt": "2026-12-10T08:40:00Z" }] }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "関連する機能", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "/models（モデル検出）や chat/completions のエンドポイントが自動構成される", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/unified-model-api", "locator": "統合モデル API の作成", "retrievedAt": "2026-12-10T08:40:00Z" }] },
+            { "text": "トークン制限・トークン メトリック・コンテンツ安全性のポリシーを併用可能", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/unified-model-api", "locator": "統合モデル API の作成", "retrievedAt": "2026-12-10T08:40:00Z" }] }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "モデル更新や A/B テストは、エイリアスの向き先を更新すれば済む", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/unified-model-api", "locator": "モデルエイリアスを管理する", "retrievedAt": "2026-12-10T08:40:00Z" }] },
+            { "text": "サブスクリプション キーはクライアント認証用。バックエンド認証は別途設定", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/unified-model-api", "locator": "クライアント アプリケーションから API を呼び出す", "retrievedAt": "2026-12-10T08:40:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "apim", "term": "API Management", "type": "product", "oneLine": { "text": "API の公開・保護・監視を一元的に行う Azure のサービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/unified-model-api", "locator": "冒頭", "retrievedAt": "2026-12-10T08:40:00Z" }] } },
+        { "termKey": "unified-model-api", "term": "統合モデル API", "type": "feature", "oneLine": { "text": "単一のクライアント向けエンドポイントで複数の LLM バックエンドを公開する API。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/unified-model-api", "locator": "冒頭", "retrievedAt": "2026-12-10T08:40:00Z" }] } },
+        { "termKey": "openai-chat", "term": "OpenAI Chat Completions API", "type": "term", "oneLine": { "text": "クライアントが利用する、使い慣れたチャット API の形式。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/unified-model-api", "locator": "冒頭", "retrievedAt": "2026-12-10T08:40:00Z" }] } },
+        { "termKey": "alias", "term": "モデル エイリアス", "type": "term", "oneLine": { "text": "クライアント側のモデル名を実際のバックエンド デプロイから切り離す、安定した名前。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/unified-model-api", "locator": "モデルエイリアスを管理する", "retrievedAt": "2026-12-10T08:40:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-10T08:40:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "v2 レベルは東日本・西日本で提供。機能固有のリージョン制限は確認できず、親サービスの提供状況に従う",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/api-management-region-availability", "locator": "v2 レベルがサポートされているリージョン", "retrievedAt": "2026-12-10T08:40:00Z" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          { "q": "どのレベルで使えますか？", "a": "V2 レベルで GA です。クラシック レベルは AI Gateway の早期リリース チャネルで先行利用できます。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/unified-model-api" }] },
+          { "q": "日本リージョンで使えますか？", "a": "API Management の v2 レベルは、東日本・西日本で提供されています。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/api-management-region-availability" }] },
+          { "q": "対応するバックエンドは？", "a": "OpenAI Chat Completions API と Anthropic Messages API の形式に対応しています。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/api-management/unified-model-api" }] }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=580036",
+        "learn": [{ "title": "統合モデル API の作成と管理", "url": "https://learn.microsoft.com/ja-jp/azure/api-management/unified-model-api", "locale": "ja-jp" }]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
