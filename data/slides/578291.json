@@ -1,0 +1,140 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["578291"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-10T07:40:00Z"
+  },
+  "slides": [
+    {
+      "key": "578291",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Azure HorizonDB が Terraform に対応（GA）",
+        "subtitleJa": "azurerm プロバイダーで HorizonDB リソースをコードとして管理できます",
+        "en": "Generally Available: Terraform support for Azure HorizonDB"
+      },
+      "meta": {
+        "publishedJst": "2026-12-08",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "December" }],
+        "status": "Launched",
+        "products": ["Azure HorizonDB"],
+        "categories": ["databases"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "Terraform で Azure のインフラを管理している、**HorizonDB の利用者・導入検討者**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "HorizonDB を他の Azure リソースと同じ IaC の流れで管理できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "Terraform で HorizonDB を管理したい場合に利用", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "azurerm プロバイダーが HorizonDB にネイティブ対応し、対象のリソースとプロパティを文書化された Terraform の手順で管理できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "できること", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "HCL で HorizonDB のリソースと構成を定義し、作成・参照・更新・削除", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "再利用可能なモジュールや CI/CD パイプラインに組み込める", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "デプロイ前に変更内容を確認し、構成を Terraform の state で管理", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "始め方", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "azurerm プロバイダーで、対応する HorizonDB リソースを HCL に記述する", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "既存の対応リソースは Terraform の state にインポートして継続管理", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "対象は、サポートされている HorizonDB のリソースとプロパティ", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            {
+              "text": "HorizonDB 自体の制限: 1 クラスターにつきコンピュート プールは 1 つ",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/horizondb/overview", "locator": "Limitations", "retrievedAt": "2026-12-10T07:40:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "AzureRM と AzAPI の違い", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "AzureRM: 型付きで検証付きのリソース定義。対応リソースは厳選されたサブセット",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/developer/terraform/provider-selection-azurerm-vs-azapi", "locator": "Overview of each provider", "retrievedAt": "2026-12-10T07:40:00Z" }]
+            },
+            {
+              "text": "AzAPI: ARM REST API を直接扱い、AzureRM 未対応のリソースやプレビューにも使える",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/developer/terraform/provider-selection-azurerm-vs-azapi", "locator": "When to use AzAPI", "retrievedAt": "2026-12-10T07:40:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "環境ごとの HorizonDB クラスターを、モジュール化して同じ手順で展開する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" },
+            { "text": "ポータル作成済みのクラスターをインポートして、コード管理へ移行する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-horizondb", "term": "Azure HorizonDB", "type": "product", "oneLine": { "text": "PostgreSQL をベースにした、クラウド ネイティブなフル マネージドのデータベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/horizondb/overview", "locator": "冒頭", "retrievedAt": "2026-12-10T07:40:00Z" }] } },
+        { "termKey": "terraform-azurerm", "term": "AzureRM プロバイダー", "type": "feature", "oneLine": { "text": "Terraform で Azure リソースを管理するための標準プロバイダー。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/developer/terraform/provider-selection-azurerm-vs-azapi", "locator": "Overview of each provider", "retrievedAt": "2026-12-10T07:40:00Z" }] } },
+        { "termKey": "hcl", "term": "HCL", "type": "term", "oneLine": { "text": "Terraform の構成を記述する HashiCorp Configuration Language。", "origin": "mrc", "assertion": "fact", "verification": "source-only" } },
+        { "termKey": "horizondb-cluster", "term": "クラスター", "type": "term", "oneLine": { "text": "HorizonDB で作成・管理するリソースで、接続・保護・バックアップ・復元の単位。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/horizondb/overview", "locator": "Azure HorizonDB cluster", "retrievedAt": "2026-12-10T07:40:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-10T07:40:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-east",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "HorizonDB の提供リージョン一覧に含まれる日本のリージョンは Japan East",
+        "evidence": [
+          { "url": "https://learn.microsoft.com/azure/horizondb/overview", "locator": "Azure regions", "retrievedAt": "2026-12-10T07:40:00Z" }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=578291",
+        "learn": [
+          { "title": "Azure HorizonDB とは", "url": "https://learn.microsoft.com/azure/horizondb/overview", "locale": "en-us" },
+          { "title": "Choose between AzureRM and AzAPI Terraform providers", "url": "https://learn.microsoft.com/azure/developer/terraform/provider-selection-azurerm-vs-azapi", "locale": "en-us" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "日本リージョンで HorizonDB は使えますか？",
+            "a": "HorizonDB は Japan East を含むリージョンで提供されています。西日本は一覧に含まれていません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/horizondb/overview", "locator": "Azure regions", "retrievedAt": "2026-12-10T07:40:00Z" }]
+          },
+          {
+            "q": "AzureRM と AzAPI はどう使い分けますか？",
+            "a": "多くのチームは AzureRM を基本とし、未対応のリソースやプロパティ、特定の API バージョンが必要な場合に AzAPI を併用します。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/developer/terraform/provider-selection-azurerm-vs-azapi", "locator": "When to use both providers together", "retrievedAt": "2026-12-10T07:40:00Z" }]
+          },
+          {
+            "q": "HorizonDB の課金対象は何ですか？",
+            "a": "プロビジョニングしたコンピュート（コア時間）、使用したデータベース ストレージ、短期保持期間のバックアップ ストレージが課金対象です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/horizondb/overview", "locator": "Price", "retrievedAt": "2026-12-10T07:40:00Z" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
