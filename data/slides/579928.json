@@ -1,0 +1,165 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579928"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-10T08:30:00Z"
+  },
+  "slides": [
+    {
+      "key": "579928",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Azure HorizonDB の監査（pgAudit）が一般提供（GA）に",
+        "subtitleJa": "データアクセスや DDL などの操作を記録し、Log Analytics で一元的に分析できます",
+        "en": "Generally Available: Azure HorizonDB Auditing"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure HorizonDB"],
+        "categories": ["databases"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "セキュリティ・ガバナンス・コンプライアンス要件がある **Azure HorizonDB の利用者**", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "データベース内の操作を記録し、一元的に照会・分析できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "監査要件がある場合に、pgAudit と診断設定の構成を検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "pgAudit 拡張機能で PostgreSQL の操作を記録し、診断設定で Azure Monitor Log Analytics へ送信して照会・分析できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "記録対象: データアクセス、変更、ロール変更、DDL 操作など", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "監査ログは診断設定を通じて Log Analytics に送信される", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            {
+              "text": "記録内容は pgaudit.log などのパラメーターで制御する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/horizondb/parameters/concepts-parameters", "locator": "Supported parameters", "retrievedAt": "2026-12-10T08:30:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "設定の流れ（Azure portal）", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "クラスター → [監視] → [診断設定] → [診断設定の追加] を選択",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/monitor/how-to-configure-and-access-logs", "locator": "診断設定を構成する手順", "retrievedAt": "2026-12-10T08:30:00Z" }]
+            },
+            {
+              "text": "ログのカテゴリと Log Analytics ワークスペースを選んで保存",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/monitor/how-to-configure-and-access-logs", "locator": "診断設定を構成する手順", "retrievedAt": "2026-12-10T08:30:00Z" }]
+            },
+            {
+              "text": "ワークスペースまたはクラスターの [ログ] で KQL クエリを実行",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/monitor/how-to-configure-and-access-logs", "locator": "リソース ログへのアクセス", "retrievedAt": "2026-12-10T08:30:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "HorizonDB クラスターと Log Analytics ワークスペース、診断設定を構成する権限が必要",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/monitor/how-to-configure-and-access-logs", "locator": "Prerequisites", "retrievedAt": "2026-12-10T08:30:00Z" }]
+            },
+            {
+              "text": "診断設定は 1 クラスターにつき最大 5 つ。反映まで最大 90 分かかる場合がある",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/monitor/how-to-configure-and-access-logs", "locator": "診断設定を構成する手順 / リソース ログへのアクセス", "retrievedAt": "2026-12-10T08:30:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "似た機能との違い", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "診断設定はログの送信先を決めるだけで、データベース側の監査は有効にならない",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/horizondb/monitor/concepts-logging", "locator": "Limitations and troubleshooting", "retrievedAt": "2026-12-10T08:30:00Z" }]
+            },
+            {
+              "text": "カテゴリ グループ audit は、サポートされる全ログ カテゴリを含む",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/monitor/how-to-configure-and-access-logs", "locator": "診断設定を構成する手順", "retrievedAt": "2026-12-10T08:30:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "監査証跡の保管や、DDL・ロール変更の追跡が必要なワークロードで活用する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" },
+            {
+              "text": "ログやクエリ テキストには機密情報が含まれ得るため、共有前に除去する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/monitor/how-to-configure-and-access-logs", "locator": "クエリログ", "retrievedAt": "2026-12-10T08:30:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-horizondb", "term": "Azure HorizonDB", "type": "product", "oneLine": { "text": "PostgreSQL 上に構築された、クラウドネイティブのフル マネージドな AI 対応データベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview", "locator": "冒頭", "retrievedAt": "2026-12-10T08:30:00Z" }] } },
+        { "termKey": "pgaudit", "term": "pgAudit", "type": "feature", "oneLine": { "text": "PostgreSQL のデータアクセスや変更などの操作を記録する拡張機能。", "origin": "mrc", "assertion": "fact", "verification": "source-only" } },
+        { "termKey": "diagnostic-settings", "term": "診断設定", "type": "feature", "oneLine": { "text": "ログをどの送信先へ送るかを決める設定（データベース側の収集は有効にしない）。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/horizondb/monitor/concepts-logging", "locator": "Log generation and log routing are separate", "retrievedAt": "2026-12-10T08:30:00Z" }] } },
+        { "termKey": "log-analytics", "term": "Log Analytics ワークスペース", "type": "product", "oneLine": { "text": "ログを蓄積し、KQL で照会できる Azure Monitor の保存先。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/monitor/how-to-configure-and-access-logs", "locator": "リソース ログへのアクセス", "retrievedAt": "2026-12-10T08:30:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-10T08:30:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-east",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "Azure HorizonDB の提供リージョンに Japan East が含まれる（Japan West は含まれない）",
+        "evidence": [
+          { "url": "https://learn.microsoft.com/azure/horizondb/overview", "locator": "Azure regions", "retrievedAt": "2026-12-10T08:30:00Z" }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579928",
+        "learn": [
+          { "title": "Azure HorizonDB でのログの構成とアクセス", "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/monitor/how-to-configure-and-access-logs", "locale": "ja-jp" },
+          { "title": "Azure HorizonDB とは", "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "日本リージョンで使えますか？",
+            "a": "Azure HorizonDB の提供リージョンには Japan East が含まれます。Japan West は一覧に含まれていません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/horizondb/overview" }]
+          },
+          {
+            "q": "診断設定を作れば監査は有効になりますか？",
+            "a": "いいえ。診断設定はログの送信先を決めるだけで、データベース側の監査は別途有効にする必要があります。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/horizondb/monitor/concepts-logging" }]
+          },
+          {
+            "q": "設定に必要な前提条件は？",
+            "a": "HorizonDB クラスターと Log Analytics ワークスペース、診断設定を構成しデータを照会するための権限が必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/monitor/how-to-configure-and-access-logs" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
