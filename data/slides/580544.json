@@ -1,0 +1,103 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["580544"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-10T09:50:00Z"
+  },
+  "slides": [
+    {
+      "key": "580544",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Logic Apps Automation に Azure 自動化の組み込みコネクタが追加",
+        "subtitleJa": "GitHub・Azure DevOps・Azure Monitor Logs などを 1 つのワークフローで自動化（パブリック プレビュー）",
+        "en": "Public Preview: New built-in Azure automation connectors in Logic Apps Automation"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Logic Apps"],
+        "categories": ["integration", "iot"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "**Logic Apps で開発・運用の自動化を作る方**（GitHub / Azure DevOps / Azure 管理サービスを使うチーム）", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "カスタム連携を作らずに、開発と運用の自動化を組み込みコネクタで構築できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "評価向け。自動化したい作業があれば検証環境で試す", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "GitHub、Azure DevOps、Azure Monitor Logs、Azure Resource Graph、Azure Advisor に接続する組み込みコネクタを、1 つのワークフローで使える",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "開発: GitHub と Azure DevOps（Pipelines / Repos / Boards）で課題振り分け・PR レビュー・CI/CD を自動化", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "運用: Azure Monitor Logs / Resource Graph / Advisor で運用データの照会、リソース検出、推奨事項への対応", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "新しい課題・PR・作業項目の更新をトリガーに開始でき、AI エージェントとも組み合わせ可能", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "パブリック プレビューは機能が変更される可能性があり、通常 SLA の対象外。本番利用は原則想定されない",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-10T09:48:00Z" }]
+            },
+            {
+              "text": "組み込みコネクタの種類と数は、従量課金と Standard のどちらのロジック アプリかで異なる",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connectors/built-in", "locator": "冒頭", "retrievedAt": "2026-12-10T09:47:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "自動化したい作業（課題の振り分け、運用データの照会など）を 1 つ選び、検証環境で挙動を確認する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "logic-apps", "term": "Azure Logic Apps", "type": "product", "oneLine": { "text": "コネクタを組み合わせてワークフローを構築し、システム間の処理を自動化するサービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connectors/built-in", "locator": "冒頭", "retrievedAt": "2026-12-10T09:47:00Z" }] } },
+        { "termKey": "built-in-connector", "term": "組み込みコネクタ", "type": "feature", "oneLine": { "text": "Azure Logic Apps ランタイムでネイティブに実行されるコネクタ。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connectors/built-in", "locator": "冒頭", "retrievedAt": "2026-12-10T09:47:00Z" }] } },
+        { "termKey": "workflow", "term": "ワークフロー", "type": "term", "oneLine": { "text": "トリガーとアクションを組み合わせて処理を自動化する、Logic Apps の構成単位。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connectors/built-in", "locator": "冒頭", "retrievedAt": "2026-12-10T09:47:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、すべての Azure 顧客が評価とフィードバックのために使える段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-10T09:48:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=580544",
+        "learn": [{ "title": "Azure Logic Apps の組み込みコネクタ", "url": "https://learn.microsoft.com/ja-jp/azure/connectors/built-in", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "本番環境で使ってよいですか？",
+            "a": "パブリック プレビューは通常 SLA が保証されず、機能が変更される可能性があります。原則として本番向けではなく評価向けです。",
+            "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure" }]
+          },
+          {
+            "q": "従量課金と Standard のどちらで使えますか？",
+            "a": "組み込みコネクタの種類と数はロジック アプリの種類で異なります。今回の対象は発表文に明記されていないため、ドキュメントで確認してください。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connectors/built-in" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
