@@ -1,0 +1,127 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["582502"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-11T11:30:00Z"
+  },
+  "slides": [
+    {
+      "key": "582502",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Azure Databricks から Databricks サポート ケースを直接起票",
+        "subtitleJa": "ワークスペースの Get support フォームから送信（パブリック プレビュー）",
+        "en": "Public Preview: Submit Databricks support cases directly from Azure Databricks workspaces"
+      },
+      "meta": {
+        "publishedJst": "2026-12-08",
+        "modifiedJst": "2026-12-08",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "December" }],
+        "status": "In preview",
+        "products": ["Azure Databricks"],
+        "categories": ["databases", "ai"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": {
+          "text": "Databricks と直接サポート契約を結んでいる**Azure Databricks の認可サポート連絡先**",
+          "origin": "learn", "assertion": "fact", "verification": "verified",
+          "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/resources/submit-support-case-in-product", "locator": "Prerequisites", "retrievedAt": "2026-12-11T11:30:00Z" }]
+        },
+        "change": {
+          "text": "診断情報が自動で付くため、調査の開始が早まる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": {
+          "text": "対象契約があれば、ユーザー メニューの Get support から利用できる",
+          "origin": "learn", "assertion": "fact", "verification": "verified",
+          "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/resources/submit-support-case-in-product", "locator": "サポート取得フォームを開く", "retrievedAt": "2026-12-11T11:30:00Z" }]
+        }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "ワークスペースを離れずに Databricks サポートへケースを起票でき、ワークスペース情報や診断ファイルが自動で添付される",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "フォームが問題の詳細を収集し、推測可能な値を自動入力する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/resources/submit-support-case-in-product", "locator": "冒頭", "retrievedAt": "2026-12-11T11:30:00Z" }] },
+            { "text": "クラスター、ジョブ実行、SQL ウェアハウスなどの診断ファイルを添付", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/resources/submit-support-case-in-product", "locator": "診断を収集する", "retrievedAt": "2026-12-11T11:30:00Z" }] },
+            { "text": "Genie Code が有効なら、送信前に AI 生成の解決策が提案される", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/resources/submit-support-case-in-product", "locator": "提案された解決策を見直す", "retrievedAt": "2026-12-11T11:30:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "前提・制約", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Databricks と直接のサポート契約と、認可サポート連絡先の登録が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/resources/support", "locator": "Databricksサポートの要件", "retrievedAt": "2026-12-11T11:30:00Z" }] },
+            { "text": "Azure サポート プラン経由のお客様は Microsoft でリクエストを開く", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/resources/support", "locator": "冒頭", "retrievedAt": "2026-12-11T11:30:00Z" }] },
+            { "text": "Azure Government と Azure China のワークスペースでは利用不可", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/resources/submit-support-case-in-product", "locator": "Prerequisites の Note", "retrievedAt": "2026-12-11T11:30:00Z" }] }
+          ]
+        },
+        {
+          "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core"
+        },
+        {
+          "id": "evaluate", "heading": "利用のポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "フォームは入力内容を最大 30 日間保存する（添付は再アップロード）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/resources/submit-support-case-in-product", "locator": "サポート取得フォームを開く", "retrievedAt": "2026-12-11T11:30:00Z" }] },
+            { "text": "リソース ページからフォームを開くと、自動入力の精度が上がる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/resources/submit-support-case-in-product", "locator": "フォームが自動的に記入する内容", "retrievedAt": "2026-12-11T11:30:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-databricks", "term": "Azure Databricks", "type": "product", "oneLine": { "text": "Azure 上でデータ分析や AI のワークロードを実行する Databricks のプラットフォーム。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/resources/support", "locator": "冒頭", "retrievedAt": "2026-12-11T11:30:00Z" }] } },
+        { "termKey": "get-support", "term": "Get support フォーム", "type": "feature", "oneLine": { "text": "ワークスペースから Databricks のサポート案件を開くためのフォーム。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/resources/submit-support-case-in-product", "locator": "冒頭", "retrievedAt": "2026-12-11T11:30:00Z" }] } },
+        { "termKey": "authorized-support-contact", "term": "認可サポート連絡先", "type": "term", "oneLine": { "text": "サポート契約に基づき、Databricks へケースを起票できると登録された担当者。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/resources/support", "locator": "Databricksサポートの要件", "retrievedAt": "2026-12-11T11:30:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（パブリック プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、すべての Azure 顧客が評価とフィードバックのために使える段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-11T11:30:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "global",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "グローバルの Azure パブリック リージョンで利用可能。Azure Government と Azure China は対象外",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/resources/submit-support-case-in-product", "locator": "Prerequisites の Note", "retrievedAt": "2026-12-11T11:30:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=582502",
+        "learn": [
+          { "title": "ワークスペースから Databricks サポート ケースを送信する", "url": "https://learn.microsoft.com/ja-jp/azure/databricks/resources/submit-support-case-in-product", "locale": "ja-jp" },
+          { "title": "Databricks のサポート", "url": "https://learn.microsoft.com/ja-jp/azure/databricks/resources/support", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "自社は対象か？",
+            "a": "Databricks と直接サポート契約があり、認可サポート連絡先として登録されたメールアドレスが対象です。Azure サポート プラン経由は対象外です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/resources/support", "locator": "Databricksサポートの要件", "retrievedAt": "2026-12-11T11:30:00Z" }]
+          },
+          {
+            "q": "Azure Government でも使えるか？",
+            "a": "Azure Government と Azure China のワークスペースでは使えません。help@databricks.com へのメールでケースを開きます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/resources/submit-support-case-in-product", "locator": "Prerequisites の Note", "retrievedAt": "2026-12-11T11:30:00Z" }]
+          },
+          {
+            "q": "フォームはどこから開くのか？",
+            "a": "ワークスペース上部バーのユーザー アイコンから Get support を選ぶか、Genie Code ペインの Get Support をクリックします。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/resources/submit-support-case-in-product", "locator": "サポート取得フォームを開く", "retrievedAt": "2026-12-11T11:30:00Z" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
