@@ -1,0 +1,169 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["580080"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-12T06:30:00Z"
+  },
+  "slides": [
+    {
+      "key": "580080",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Azure AI Gateway が一般提供（GA）に",
+        "subtitleJa": "AI モデルと MCP ツールへのアクセスを一元管理する、フルマネージドな Azure サービス",
+        "en": "Generally Available: Azure AI Gateway"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "modifiedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["API Management"],
+        "categories": ["ai", "integration", "iot", "web-mobile"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "AI アプリやエージェントを運用する**プラットフォーム チーム**・開発者", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "認証・ポリシー・コストの管理を 1 か所で行える", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "AI モデルや MCP ツールの管理を集約したい場合に検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "pricing": {
+        "kind": "paid",
+        "text": "サブスクリプションごとに毎月 10,000 件のゲートウェイ要求が無料。以降は従量課金",
+        "origin": "mrc", "assertion": "fact", "verification": "source-only",
+        "evidence": [{ "url": "https://azure.microsoft.com/updates?id=580080", "locator": "10,000 free gateway requests per subscription each month", "retrievedAt": "2026-12-12T06:30:00Z" }]
+      },
+      "beforeAfter": {
+        "before": { "text": "API Management の AI Gateway 階層として提供されていた", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "after": { "text": "フルマネージドな Azure サービスとして GA。ゲートウェイのインフラ管理なしで、AI モデルや MCP ツールへの接続を一元管理できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "アプリやエージェントはゲートウェイのエンドポイント経由で AI モデルや MCP ツールを利用する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/ai-gateway/concepts", "locator": "冒頭", "retrievedAt": "2026-12-12T06:30:00Z" }]
+            },
+            {
+              "text": "プロバイダーとモデルを登録し、モデル エイリアスでアプリに安定した呼び出し名を提供する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/ai-gateway/concepts", "locator": "Model providers, registered models, and aliases", "retrievedAt": "2026-12-12T06:30:00Z" }]
+            },
+            {
+              "text": "MCP サーバーは、リモート MCP・OpenAPI の API・組み込みコネクタのツールを 1 つの窓口に集約できる",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/ai-gateway/concepts", "locator": "Federated MCP servers and tools", "retrievedAt": "2026-12-12T06:30:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "始め方", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "AI Gateway ポータルでゲートウェイを作成し、Microsoft Foundry のモデルをインポートする",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/ai-gateway/quickstart-create-ai-gateway", "locator": "Create the gateway / Import a model", "retrievedAt": "2026-12-12T06:30:00Z" }]
+            },
+            {
+              "text": "ランタイム API キーを作成し、プレイグラウンドや curl からエイリアス名でモデルを呼び出す",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/ai-gateway/quickstart-create-ai-gateway", "locator": "Create a runtime API key", "retrievedAt": "2026-12-12T06:30:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "サブスクリプションの共同作成者ロールと Microsoft.ApiManagement リソース プロバイダーの登録が必要",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/ai-gateway/quickstart-create-ai-gateway", "locator": "Prerequisites", "retrievedAt": "2026-12-12T06:30:00Z" }]
+            },
+            {
+              "text": "ネットワーク設定は作成後に変更できない。プライベート接続は事前に設計する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/ai-gateway/quickstart-create-ai-gateway", "locator": "Create the gateway", "retrievedAt": "2026-12-12T06:30:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "似た機能との違い", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "AI Gateway は AI トラフィック専用。API Management は API ライフサイクル全般を管理（リソースの種類も別）",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/ai-gateway/compare-api-management-service", "locator": "Compare management approaches", "retrievedAt": "2026-12-12T06:30:00Z" }]
+            },
+            {
+              "text": "API Management 内の既存の AI ゲートウェイ機能も引き続きサポートされる",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/ai-gateway/compare-api-management-service", "locator": "Understand the product distinction", "retrievedAt": "2026-12-12T06:30:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "Foundry などのモデルと MCP ツールを公開し、共通の消費制御を適用したい場合に向く",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/ai-gateway/compare-api-management-service", "locator": "Choose based on your workload", "retrievedAt": "2026-12-12T06:30:00Z" }]
+            },
+            {
+              "text": "ランタイム API キーはゲートウェイ全体へのアクセスを許可するため、安全に保管する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/ai-gateway/quickstart-create-ai-gateway", "locator": "Warning", "retrievedAt": "2026-12-12T06:30:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-ai-gateway", "term": "Azure AI Gateway", "type": "product", "oneLine": { "text": "AI モデルやツールへのアクセスを一元化する、AI トラフィック向けのマネージド ゲートウェイ。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/ai-gateway/concepts", "locator": "冒頭", "retrievedAt": "2026-12-12T06:30:00Z" }] } },
+        { "termKey": "mcp", "term": "MCP", "type": "term", "oneLine": { "text": "Model Context Protocol。AI エージェントがツールを利用するための仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/ai-gateway/concepts", "locator": "Federated MCP servers and tools", "retrievedAt": "2026-12-12T06:30:00Z" }] } },
+        { "termKey": "model-alias", "term": "モデル エイリアス", "type": "feature", "oneLine": { "text": "バックエンドのモデルとは別に、アプリが使う安定した呼び出し名。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/ai-gateway/concepts", "locator": "Model providers, registered models, and aliases", "retrievedAt": "2026-12-12T06:30:00Z" }] } },
+        { "termKey": "api-management", "term": "API Management", "type": "product", "oneLine": { "text": "API の公開・保護・運用など、API のライフサイクル全般を管理するサービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/ai-gateway/compare-api-management-service", "locator": "Choose based on your workload", "retrievedAt": "2026-12-12T06:30:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-12T06:30:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=580080",
+        "learn": [
+          { "title": "AIゲートウェイの概念", "url": "https://learn.microsoft.com/ja-jp/azure/ai-gateway/concepts", "locale": "ja-jp" },
+          { "title": "AI Gateway と Azure API Management サービス", "url": "https://learn.microsoft.com/ja-jp/azure/ai-gateway/compare-api-management-service", "locale": "ja-jp" },
+          { "title": "Quickstart: Create an AI Gateway", "url": "https://learn.microsoft.com/azure/ai-gateway/quickstart-create-ai-gateway", "locale": "en-us" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "API Management の既存 AI 機能は使えなくなる？",
+            "a": "いいえ。API Management 内の AI ゲートウェイ機能は引き続きサポートされ、新規ワークロードだけ AI Gateway を使うこともできます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/ai-gateway/compare-api-management-service" }]
+          },
+          {
+            "q": "料金はどうなっている？",
+            "a": "サブスクリプションごとに毎月 10,000 件のゲートウェイ要求が無料で、以降は従量課金と案内されています。",
+            "evidence": [{ "url": "https://azure.microsoft.com/updates?id=580080" }]
+          },
+          {
+            "q": "利用開始に必要な前提は？",
+            "a": "サブスクリプションの共同作成者ロールと Microsoft.ApiManagement の登録が必要です。Foundry のモデルをインポートして試せます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/ai-gateway/quickstart-create-ai-gateway" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
