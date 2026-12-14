@@ -1,0 +1,116 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": { "mode": "ids", "basis": "created", "ids": ["581180"], "coverage": "complete", "snapshotAt": "2026-12-14T09:40:00Z" },
+  "slides": [
+    {
+      "key": "581180",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Azure HorizonDB が Azure Policy に対応",
+        "subtitleJa": "診断設定が未設定のクラスターへ、Log Analytics への診断設定を自動デプロイできます",
+        "en": "Generally Available: Azure Policy support for Azure HorizonDB"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure HorizonDB"],
+        "categories": ["databases"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "**Azure HorizonDB クラスターを運用・ガバナンス管理している方**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "診断設定を手作業で行わず、組織の監視標準を一貫して適用できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "監視の標準化が必要なら、ポリシーの割り当てを検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": { "text": "組み込みポリシーで、診断設定のない HorizonDB クラスターに Log Analytics ワークスペースへの診断設定を自動デプロイできる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "組み込みポリシー「Deploy Diagnostic Settings for Azure HorizonDB clusters to Log Analytics workspace」が追加された", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/governance/policy/samples/built-in-policies", "locator": "HorizonDB", "retrievedAt": "2026-12-14T09:40:00Z" }] },
+            { "text": "診断設定のないクラスターの作成・更新時に、リージョンの Log Analytics ワークスペースへ送る設定をデプロイする", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/governance/policy/samples/built-in-policies", "locator": "HorizonDB", "retrievedAt": "2026-12-14T09:40:00Z" }] }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "始め方", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "ポリシーまたはイニシアチブを管理グループ・サブスクリプション・リソース グループに割り当てる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/azure-monitor/essentials/diagnostic-settings-policy", "locator": "Assign the initiative", "retrievedAt": "2026-12-14T09:40:00Z" }] },
+            { "text": "既存のクラスターには修復タスクで診断設定をデプロイする", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/azure-monitor/essentials/diagnostic-settings-policy", "locator": "Create a remediation task", "retrievedAt": "2026-12-14T09:40:00Z" }] }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "割り当てには Resource Policy Contributor 以上のロールが必要。修復にはマネージド ID に診断設定を作成できるロールを付与する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/azure-monitor/essentials/diagnostic-settings-policy", "locator": "Prerequisites", "retrievedAt": "2026-12-14T09:40:00Z" }] }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "関連機能", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "Well-Architected ガイドは、全クラスターのログを Log Analytics へ送る手段としてこのポリシーを挙げている", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/well-architected/service-guides/azure-horizondb", "locator": "Azure Policy", "retrievedAt": "2026-12-14T09:40:00Z" }] },
+            { "text": "組み込みポリシーがないリソースは、カスタム ポリシーで診断設定を大規模に作成できる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/azure-monitor/essentials/diagnostic-settings-policy", "locator": "Create a custom policy definition", "retrievedAt": "2026-12-14T09:40:00Z" }] }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "複数サブスクリプションの HorizonDB に、同じ監視構成を一括で適用したい場合に向く", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" },
+            { "text": "Learn の組み込みポリシー一覧では、このポリシー名に [Preview] と表示されている", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/governance/policy/samples/built-in-policies", "locator": "HorizonDB", "retrievedAt": "2026-12-14T09:40:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-horizondb", "term": "Azure HorizonDB", "type": "product", "oneLine": { "text": "PostgreSQL をベースにした、フル マネージドのクラウド ネイティブなデータベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/horizondb/overview", "locator": "冒頭", "retrievedAt": "2026-12-14T09:40:00Z" }] } },
+        { "termKey": "azure-policy", "term": "Azure Policy", "type": "product", "oneLine": { "text": "組織の標準を Azure リソース全体で定義・適用する、一元的な仕組み。", "origin": "mrc", "assertion": "fact", "verification": "source-only" } },
+        { "termKey": "diagnostic-settings", "term": "診断設定", "type": "feature", "oneLine": { "text": "Azure リソースのログを Log Analytics などの送信先へ転送する設定。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/azure-monitor/essentials/diagnostic-settings-policy", "locator": "冒頭", "retrievedAt": "2026-12-14T09:40:00Z" }] } },
+        { "termKey": "cluster", "term": "クラスター", "type": "term", "oneLine": { "text": "HorizonDB で作成・管理するリソースで、接続・保護・バックアップ・復元の単位。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/horizondb/overview", "locator": "Azure HorizonDB cluster", "retrievedAt": "2026-12-14T09:40:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-14T09:40:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-east",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "HorizonDB の提供リージョンに Japan East が含まれる（Japan West は一覧にない）",
+        "evidence": [{ "url": "https://learn.microsoft.com/azure/horizondb/overview", "locator": "Azure regions", "retrievedAt": "2026-12-14T09:40:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=581180",
+        "learn": [
+          { "title": "Azure Policy built-in policy definitions", "url": "https://learn.microsoft.com/en-us/azure/governance/policy/samples/built-in-policies", "locale": "en-us" },
+          { "title": "Create diagnostic settings at scale by using custom Azure policies", "url": "https://learn.microsoft.com/azure/azure-monitor/essentials/diagnostic-settings-policy", "locale": "en-us" },
+          { "title": "What is Azure HorizonDB?", "url": "https://learn.microsoft.com/azure/horizondb/overview", "locale": "en-us" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "日本リージョンで使えますか？",
+            "a": "HorizonDB は Japan East で提供されています。Japan West は提供リージョン一覧に含まれていません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/horizondb/overview", "locator": "Azure regions", "retrievedAt": "2026-12-14T09:40:00Z" }]
+          },
+          {
+            "q": "既存のクラスターにも適用されますか？",
+            "a": "ポリシーは作成・更新時に適用されます。既存のリソースには修復タスクで診断設定をデプロイします。",
+            "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/governance/policy/samples/built-in-policies" }, { "url": "https://learn.microsoft.com/azure/azure-monitor/essentials/diagnostic-settings-policy" }]
+          },
+          {
+            "q": "必要な権限は？",
+            "a": "割り当てには Resource Policy Contributor 以上が必要です。修復用のマネージド ID には診断設定を作成できるロールが必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/azure-monitor/essentials/diagnostic-settings-policy", "locator": "Prerequisites", "retrievedAt": "2026-12-14T09:40:00Z" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
