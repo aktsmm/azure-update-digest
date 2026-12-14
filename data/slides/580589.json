@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["580589"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-14T08:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "580589",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Logic Apps に MLLP・MSMQ コネクタと統合ダッシュボード（プレビュー）",
+        "subtitleJa": "HL7 コネクタは GA。Hybrid Logic Apps は RKE2 / OpenShift と SQL Server に対応",
+        "en": "Public Preview: New integration, hybrid deployment, and observability capabilities in Azure Logic Apps"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Logic Apps"],
+        "categories": ["integration", "iot"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "**Logic Apps Standard** で医療系・レガシー システム連携やハイブリッド運用をしている方", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "HL7 の GA に加え、MLLP / MSMQ コネクタや統合ダッシュボードをプレビューで試せる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "評価向け。プレビュー機能は補足利用規約の対象", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connectors/connectors-create-api-message-queue", "locator": "冒頭", "retrievedAt": "2026-12-14T08:00:00Z" }] }
+      },
+      "beforeAfter": {
+        "after": { "text": "HL7 コネクタが GA。MLLP / MSMQ コネクタと個別 Logic Apps 向け統合ダッシュボードがプレビューで使え、Hybrid は RKE2・OpenShift・SQL Server に対応", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "今回の範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "GA: HL7 コネクタ（ヘルスケア メッセージ処理）", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "プレビュー: MLLP / MSMQ コネクタ、個別 Logic Apps 向け統合ダッシュボード", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "Hybrid Logic Apps: RKE2・Red Hat OpenShift、DevOps 展開、SQL Server ストレージ", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "MLLP の受信トリガーはハイブリッド展開の Standard ワークフローでのみ利用可能", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/connectors/integrate-healthcare-systems", "locator": "制限事項", "retrievedAt": "2026-12-14T08:00:00Z" }] },
+            { "text": "HL7 / MLLP は統合アカウントのリンクが必要。HL7 はスキーマのアップロードも必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/connectors/integrate-healthcare-systems", "locator": "前提条件 / 制限事項", "retrievedAt": "2026-12-14T08:00:00Z" }] },
+            { "text": "MSMQ は顧客管理の Windows 環境のブローカーとプライベート接続が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connectors/connectors-create-api-message-queue", "locator": "前提条件", "retrievedAt": "2026-12-14T08:00:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "既存の HL7 / MSMQ 連携があるか、Hybrid 環境が対象か確認し、検証環境で試す", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "hl7", "term": "HL7", "type": "term", "oneLine": { "text": "臨床システム間で広く使われる医療メッセージ交換の標準（v2.x）。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/connectors/integrate-healthcare-systems", "locator": "概要", "retrievedAt": "2026-12-14T08:00:00Z" }] } },
+        { "termKey": "mllp", "term": "MLLP", "type": "term", "oneLine": { "text": "HL7 v2.x メッセージを送る軽量な TCP/IP フレーミングと確認応答の仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/connectors/integrate-healthcare-systems", "locator": "概要", "retrievedAt": "2026-12-14T08:00:00Z" }] } },
+        { "termKey": "integration-account", "term": "統合アカウント", "type": "term", "oneLine": { "text": "エンタープライズ統合や B2B ワークフローの成果物を定義・格納するリソース。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/connectors/integrate-healthcare-systems", "locator": "前提条件", "retrievedAt": "2026-12-14T08:00:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-14T08:00:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "Logic Apps は Japan East / Japan West に提供されている（機能個別の地域一覧は確認できない）",
+        "evidence": [{ "url": "https://learn.microsoft.com/azure/logic-apps/logic-apps-limits-and-config", "locator": "Firewall configuration: Japan East / Japan West", "retrievedAt": "2026-12-14T08:00:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=580589",
+        "learn": [
+          { "title": "Azure Logic AppsでHL7およびMLLPヘルスケア統合を標準ワークフローで構築する", "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/connectors/integrate-healthcare-systems", "locale": "ja-jp" },
+          { "title": "Azure Logic Apps の標準ワークフローから Microsoft メッセージキューイングに接続する", "url": "https://learn.microsoft.com/ja-jp/azure/connectors/connectors-create-api-message-queue", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "MSMQ コネクタを使う前提条件は？",
+            "a": "Standard ロジック アプリ、MSMQ ブローカーを動かす Windows 環境（Windows Server 2019 以降）、プライベート ネットワーク接続が必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/connectors/connectors-create-api-message-queue" }]
+          },
+          {
+            "q": "MLLP コネクタはどのワークフローで使えますか？",
+            "a": "MLLP の受信トリガーは、ハイブリッド展開で作成した Standard ワークフローでのみ利用できます。統合アカウントのリンクも必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/connectors/integrate-healthcare-systems" }]
+          },
+          {
+            "q": "プレビュー機能は本番で使えますか？",
+            "a": "MLLP と MSMQ はパブリック プレビューで、Azure プレビューの補足利用規約の対象です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/connectors/integrate-healthcare-systems" }, { "url": "https://learn.microsoft.com/ja-jp/azure/connectors/connectors-create-api-message-queue" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
