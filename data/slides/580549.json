@@ -1,0 +1,116 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["580549"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-14T07:55:00Z"
+  },
+  "slides": [
+    {
+      "key": "580549",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Logic Apps Automation が VNet 統合に対応",
+        "subtitleJa": "ワークフローやエージェントの送信通信を、自社の仮想ネットワーク経由に（パブリック プレビュー）",
+        "en": "Public Preview: Virtual network integration in Logic Apps Automation"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Logic Apps"],
+        "categories": ["integration", "iot"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "プライベートな API やデータベースへつなぐ **Logic Apps Automation の利用者・ネットワーク管理者**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "既存のネットワーク制御を適用したまま、社内リソースに接続できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "プライベート接続が必要なら、検証環境で試す", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "環境の作成時に VNet とサブネットを選ぶだけで、送信トラフィックを顧客管理の仮想ネットワーク経由にできる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "ワークフロー・組み込みコネクタ・エージェントから、内部 API・データベース・Azure サービスへ接続できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "環境の送信トラフィックを、顧客管理の仮想ネットワーク経由にする", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "有効化は、環境の作成時に仮想ネットワークとサブネットを選択して行う", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "Logic Apps Automation はプレビュー機能で、Azure プレビューの追加使用条件に従う",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction", "locator": "Note", "retrievedAt": "2026-12-14T07:56:00Z" }]
+            },
+            {
+              "text": "プレビューは GA 前に評価とフィードバックのために提供され、通常 SLA はない",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-14T07:56:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "接続したいプライベート リソースと、使う VNet・サブネットを洗い出し、まず検証環境で確認する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" },
+            {
+              "text": "Logic Apps Automation は予測しにくい処理向け。安定した定型処理は Standard / Consumption が向く",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction", "locator": "Azure Logic Apps Automation を使用する理由", "retrievedAt": "2026-12-14T07:56:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "logic-apps-automation", "term": "Logic Apps Automation", "type": "product", "oneLine": { "text": "実行時に最適な次の手順を選ぶ、動的な AI 駆動型ワークフローを構築・実行するサービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction", "locator": "冒頭", "retrievedAt": "2026-12-14T07:56:00Z" }] } },
+        { "termKey": "vnet-integration", "term": "VNet 統合", "type": "feature", "oneLine": { "text": "送信トラフィックを、顧客管理の仮想ネットワーク経由にして、プライベートな資源へ接続する機能。", "origin": "mrc", "assertion": "fact", "verification": "source-only" } },
+        { "termKey": "agent", "term": "エージェント", "type": "term", "oneLine": { "text": "ツールを呼び出してタスクを完了する AI エージェント。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction", "locator": "重要な概念と用語", "retrievedAt": "2026-12-14T07:56:00Z" }] } },
+        { "termKey": "connector", "term": "コネクタ", "type": "term", "oneLine": { "text": "外部サービスへ接続するための、すぐに使える部品。1,400 以上が用意されている。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction", "locator": "冒頭", "retrievedAt": "2026-12-14T07:56:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-14T07:56:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=580549",
+        "learn": [
+          { "title": "Azure Logic Apps Automation とは (プレビュー)", "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "VNet 統合はどう有効にしますか？",
+            "a": "Logic Apps Automation の環境を作成するときに、仮想ネットワークとサブネットを選択して有効にします。",
+            "evidence": [{ "url": "https://azure.microsoft.com/updates?id=580549" }]
+          },
+          {
+            "q": "本番で使えますか？",
+            "a": "パブリック プレビューで、プレビューは通常 SLA がなく、本番ワークロード向けではありません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-14T07:56:00Z" }]
+          },
+          {
+            "q": "Standard / Consumption の Logic Apps との使い分けは？",
+            "a": "変動が大きく判断を伴う処理は Automation、安定して予測できる処理は Standard / Consumption が向きます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction", "locator": "Azure Logic Apps Automation を使用する理由", "retrievedAt": "2026-12-14T07:56:00Z" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
