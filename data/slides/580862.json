@@ -1,0 +1,104 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["580862"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-14T08:50:00Z"
+  },
+  "slides": [
+    {
+      "key": "580862",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "DDoS Protection が NAT Gateway StandardV2 の IP を保護",
+        "subtitleJa": "送信用の IPv4/IPv6 アドレスをネットワーク層の DDoS 攻撃から保護（パブリック プレビュー）",
+        "en": "Public Preview: Azure DDoS Protection support for NAT Gateway v2 IP"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure DDoS Protection"],
+        "categories": ["networking", "security"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "NAT Gateway StandardV2 で**送信接続の固定 IP を使う**利用者（IP を許可リストに登録されている場合など）", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "送信用パブリック IP にも DDoS ネットワーク保護／IP 保護を適用できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "プレビューのため、まず検証環境で保護状態と送信接続を確認", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-protection-nat-gateway-standardv2", "locator": "Important / 保護モデル", "retrievedAt": "2026-12-14T08:48:00Z" }] }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "既存の DDoS 構成・監視の仕組みのまま、NAT Gateway StandardV2 の送信用パブリック IP を保護できる",
+          "origin": "learn", "assertion": "fact", "verification": "verified",
+          "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-protection-nat-gateway-standardv2", "locator": "新着情報", "retrievedAt": "2026-12-14T08:48:00Z" }]
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "StandardV2 の IPv4／IPv6 パブリック IP に DDoS ネットワーク保護・IP 保護が使える", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-protection-nat-gateway-standardv2", "locator": "前提条件およびサポートされている構成", "retrievedAt": "2026-12-14T08:48:00Z" }] },
+            { "text": "新しい API・機能登録・CLI／PowerShell コマンドは不要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-protection-nat-gateway-standardv2", "locator": "DDoS 保護を有効にする", "retrievedAt": "2026-12-14T08:48:00Z" }] },
+            { "text": "既存の DDoS 監視（メトリック・診断・アラート）をそのまま利用", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-protection-nat-gateway-standardv2", "locator": "モニターの保護", "retrievedAt": "2026-12-14T08:48:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Standard SKU の NAT Gateway は非対応。StandardV2 のゲートウェイと IP が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-protection-nat-gateway-standardv2", "locator": "パブリック IP の要件", "retrievedAt": "2026-12-14T08:48:00Z" }] },
+            { "text": "DDoS カスタム ポリシーは非対応。レイヤー 7 の保護も提供されない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-protection-nat-gateway-standardv2", "locator": "Limitations", "retrievedAt": "2026-12-14T08:48:00Z" }] },
+            { "text": "プレフィックスへの IP 保護は非対応（VNet のネットワーク保護で継承）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-protection-nat-gateway-standardv2", "locator": "パブリック IP プレフィックス", "retrievedAt": "2026-12-14T08:48:00Z" }] }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "VNet 単位（ネットワーク保護）か IP 単位（IP 保護）か、保護モデルを選ぶ", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-protection-nat-gateway-standardv2", "locator": "保護モデル", "retrievedAt": "2026-12-14T08:48:00Z" }] },
+            { "text": "有効化後は保護状態と送信接続の両方を検証する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-protection-nat-gateway-standardv2", "locator": "ネットワーク保護を使用", "retrievedAt": "2026-12-14T08:48:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "ddos-protection", "term": "Azure DDoS Protection", "type": "product", "oneLine": { "text": "パブリック IP を狙うネットワーク層の DDoS 攻撃から保護するサービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-protection-nat-gateway-standardv2", "locator": "冒頭", "retrievedAt": "2026-12-14T08:48:00Z" }] } },
+        { "termKey": "nat-gateway-v2", "term": "NAT Gateway StandardV2", "type": "product", "oneLine": { "text": "StandardV2 パブリック IP を使ってサブネットの送信接続を提供する NAT ゲートウェイ。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-protection-nat-gateway-standardv2", "locator": "アーキテクチャと保護範囲", "retrievedAt": "2026-12-14T08:48:00Z" }] } },
+        { "termKey": "ddos-network-ip", "term": "ネットワーク保護／IP 保護", "type": "feature", "oneLine": { "text": "仮想ネットワーク単位、または個別のパブリック IP 単位で選ぶ DDoS 保護モデル。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-protection-nat-gateway-standardv2", "locator": "保護モデル", "retrievedAt": "2026-12-14T08:48:00Z" }] } },
+        { "termKey": "snat", "term": "SNAT", "type": "term", "oneLine": { "text": "送信元ネットワーク アドレス変換。送信接続で送信元アドレスを変換する仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-protection-nat-gateway-standardv2", "locator": "アーキテクチャと保護範囲", "retrievedAt": "2026-12-14T08:48:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-14T08:48:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=580862",
+        "learn": [{ "title": "Azure DDoS Protection for NAT Gateway StandardV2 (preview)", "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-protection-nat-gateway-standardv2", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "Standard SKU の NAT Gateway でも使えますか？",
+            "a": "使えません。StandardV2 の NAT Gateway と StandardV2 パブリック IP が必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-protection-nat-gateway-standardv2", "locator": "よく寄せられる質問" }]
+          },
+          {
+            "q": "有効化に新しいコマンドや機能登録は必要ですか？",
+            "a": "不要です。仮想ネットワークまたは個別のパブリック IP に対する既存の DDoS 構成手順を使います。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-protection-nat-gateway-standardv2", "locator": "DDoS 保護を有効にする" }]
+          },
+          {
+            "q": "この保護で受信接続が許可されますか？",
+            "a": "許可されません。要求されていない受信接続は受け付けず、ルーティングや SNAT の動作も変わりません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-protection-nat-gateway-standardv2", "locator": "アーキテクチャと保護範囲" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
