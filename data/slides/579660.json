@@ -1,0 +1,147 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579660"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-14T07:40:00Z"
+  },
+  "slides": [
+    {
+      "key": "579660",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "HorizonDB の Apache AGE グラフ クエリと取り込みが高速化（GA）",
+        "subtitleJa": "短いグラフ検索は最大 3,900 倍、MERGE 取り込みは約 190 倍高速に",
+        "en": "Generally Available: Improved Apache AGE graph query and ingestion performance on Azure HorizonDB"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure HorizonDB"],
+        "categories": ["databases"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "Azure HorizonDB で **Apache AGE（グラフ）** を使っている／検討している方", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "グラフ検索と MERGE による取り込みが速くなり、メモリ使用量も減る", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "読み取りの最適化は既定で有効。統計を使う推定は設定が必要", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "クエリ計画とグラフ結合の最適化で対象の読み取りクエリが高速化。MERGE は重複検出とメモリ管理の改善で効率化",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み・ベンチマーク", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "短いグラフ検索が最大 3,900 倍（約 1.8 秒 → 0.46 ミリ秒、LDBC SNB）", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "MERGE 取り込みは約 190 倍（100 万件処理で 906 秒 → 4.8 秒）", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "ピーク メモリは 83% 減（約 65.2 GiB → 11.0 GiB）。効果はクエリ等で変動", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "使い始め", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "2 つの読み取り最適化はどちらも既定で on（SHOW で確認可能）",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/horizondb/graph/age-performance", "locator": "Adjust query planning settings", "retrievedAt": "2026-12-14T07:38:00Z" }]
+            },
+            {
+              "text": "統計を使う推定は、プロパティの統計を作成して ANALYZE を実行する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/horizondb/graph/age-performance", "locator": "Create property statistics", "retrievedAt": "2026-12-14T07:38:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "AGE の有効化: azure.extensions と shared_preload_libraries で AGE を有効にし再起動",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/horizondb/graph/age-overview", "locator": "Azure customers can enable the AGE extension", "retrievedAt": "2026-12-14T07:38:00Z" }]
+            },
+            {
+              "text": "統計対応の推定は、文字列／ブール値の単一プロパティ フィルターが対象",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/horizondb/graph/age-performance", "locator": "Create property statistics", "retrievedAt": "2026-12-14T07:38:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "似た機能との違い", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "MERGE: 既存要素の照合または作成の増分取り込み / COPY モード等: 一括ロード",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/horizondb/graph/age-performance", "locator": "Load graph data efficiently", "retrievedAt": "2026-12-14T07:38:00Z" }]
+            },
+            {
+              "text": "統計はプランナーの見積もり用で、インデックスの代わりにはならない",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/horizondb/graph/age-performance", "locator": "Create property statistics", "retrievedAt": "2026-12-14T07:38:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "ナレッジ グラフや関係検索の遅い処理を、EXPLAIN で計画を比較して確認する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" },
+            {
+              "text": "設定変更後はプリペアド ステートメントを再準備してから比較する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/horizondb/graph/age-performance", "locator": "Adjust query planning settings", "retrievedAt": "2026-12-14T07:38:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-horizondb", "term": "Azure HorizonDB", "type": "product", "oneLine": { "text": "PostgreSQL ベースの、クラウド ネイティブなフル マネージド データベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/horizondb/graph/age-overview", "locator": "冒頭", "retrievedAt": "2026-12-14T07:38:00Z" }] } },
+        { "termKey": "apache-age", "term": "Apache AGE", "type": "feature", "oneLine": { "text": "PostgreSQL にグラフ データベース機能を追加する拡張機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/horizondb/graph/age-overview", "locator": "冒頭", "retrievedAt": "2026-12-14T07:38:00Z" }] } },
+        { "termKey": "opencypher", "term": "openCypher", "type": "term", "oneLine": { "text": "AGE が対応する、グラフ データベース向けの広く知られたクエリ言語。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/horizondb/graph/age-overview", "locator": "Key features of Apache AGE", "retrievedAt": "2026-12-14T07:38:00Z" }] } },
+        { "termKey": "merge", "term": "MERGE", "type": "term", "oneLine": { "text": "既存のグラフ要素と照合し、なければ作成するクエリ。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/horizondb/graph/age-performance", "locator": "Load graph data efficiently", "retrievedAt": "2026-12-14T07:38:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-14T07:38:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579660",
+        "learn": [
+          { "title": "Azure HorizonDB の Apache AGE パフォーマンスのベスト プラクティス", "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/graph/age-performance", "locale": "ja-jp" },
+          { "title": "Azure HorizonDB の Apache AGE 拡張機能を使用したグラフ データベース機能", "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/graph/age-overview", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "追加の設定をしないと効果は出ませんか？",
+            "a": "2 つの読み取り最適化は既定で有効です。ただし統計を使うプロパティ推定は、統計の作成と ANALYZE が必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/horizondb/graph/age-performance" }]
+          },
+          {
+            "q": "ベンチマークの倍率は保証されますか？",
+            "a": "保証されません。性能向上はクエリ、データセット、構成によって異なります。",
+            "evidence": [{ "url": "https://azure.microsoft.com/updates?id=579660" }]
+          },
+          {
+            "q": "AGE を使うには何が必要ですか？",
+            "a": "パラメーター グループで azure.extensions と shared_preload_libraries に AGE を有効化し、再起動後に CREATE EXTENSION を実行します。",
+            "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/horizondb/graph/age-overview" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
