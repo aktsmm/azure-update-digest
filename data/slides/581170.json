@@ -1,0 +1,169 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["581170"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-14T09:30:00Z"
+  },
+  "slides": [
+    {
+      "key": "581170",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Azure HorizonDB のシステム管理メンテナンスが一般提供（GA）に",
+        "subtitleJa": "計画的なアップグレードを、スケジュール設定なしで自動実施します",
+        "en": "Generally Available: Azure HorizonDB System Managed Maintenance Window"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "modifiedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure HorizonDB"],
+        "categories": ["databases"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "**Azure HorizonDB のクラスターを運用している方**", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "メンテナンス スケジュールを自分で管理せずに、クラスターを最新に保てる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "no",
+        "summary": {
+          "text": "設定は不要。メンテナンス中は接続断やダウンタイムの可能性に留意",
+          "origin": "learn", "assertion": "fact", "verification": "verified",
+          "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/configure-maintain/concepts-maintenance", "locator": "考慮事項と制限事項", "retrievedAt": "2026-12-14T09:28:00Z" }]
+        }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "計画的なサービス アップグレードが、メンテナンス スケジュールの設定・管理なしでクラスターに自動実施される。安全性と信頼性を保ちつつ運用負荷を減らせる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "サービス更新・セキュリティ パッチ・PostgreSQL マイナー更新を定期メンテナンスで適用",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/configure-maintain/concepts-maintenance", "locator": "冒頭", "retrievedAt": "2026-12-14T09:28:00Z" }]
+            },
+            {
+              "text": "リージョン現地時間 23:00〜7:00 の間で、サービスが 1 時間の枠と日を選択",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/configure-maintain/concepts-maintenance", "locator": "システム管理のメンテナンス間隔", "retrievedAt": "2026-12-14T09:28:00Z" }]
+            },
+            {
+              "text": "更新が失敗すると以前のバイナリに戻し、システム管理の枠内で再試行",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/configure-maintain/concepts-maintenance", "locator": "キャンセルされた、または正常に完了しなかったメンテナンス", "retrievedAt": "2026-12-14T09:28:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "利用の流れ", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "利用者側の設定は不要。サービスがスケジュールを選び自動で実施",
+              "origin": "mrc", "assertion": "fact", "verification": "source-only"
+            },
+            {
+              "text": "メンテナンスの完了を待ってから、構成変更などの管理操作を行う",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/configure-maintain/concepts-maintenance", "locator": "Important", "retrievedAt": "2026-12-14T09:28:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "開始時刻・日の指定、再スケジュール、延期は不可。メンテナンス通知も利用不可",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/configure-maintain/concepts-maintenance", "locator": "考慮事項と制限事項", "retrievedAt": "2026-12-14T09:28:00Z" }]
+            },
+            {
+              "text": "接続が中断されダウンタイムが発生することがある（影響はワークロード次第）",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/configure-maintain/concepts-maintenance", "locator": "考慮事項と制限事項", "retrievedAt": "2026-12-14T09:28:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "他サービスとの違い", "availability": "not-stated", "priority": "detail"
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "計画メンテナンスの間隔は通常 30 日以上。緊急パッチはそれより早く適用される場合がある",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/configure-maintain/concepts-maintenance", "locator": "システム管理のメンテナンス間隔", "retrievedAt": "2026-12-14T09:28:00Z" }]
+            },
+            { "text": "接続の再試行処理をアプリに実装しておく", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "termKey": "azure-horizondb", "term": "Azure HorizonDB", "type": "product",
+          "oneLine": { "text": "PostgreSQL 上に構築された、クラウドネイティブのフル マネージド データベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview", "locator": "冒頭", "retrievedAt": "2026-12-14T09:28:00Z" }] }
+        },
+        {
+          "termKey": "system-managed-maintenance", "term": "システム管理メンテナンス", "type": "feature",
+          "oneLine": { "text": "サービスがメンテナンスの時間枠と日を選んで更新を適用する方式。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/configure-maintain/concepts-maintenance", "locator": "システム管理のメンテナンス間隔", "retrievedAt": "2026-12-14T09:28:00Z" }] }
+        },
+        {
+          "termKey": "cluster", "term": "クラスター", "type": "term",
+          "oneLine": { "text": "HorizonDB で作成・管理するリソース。接続、保護、バックアップ、復元の単位。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview", "locator": "Azure HorizonDB クラスター", "retrievedAt": "2026-12-14T09:28:00Z" }] }
+        },
+        {
+          "termKey": "label-ga", "term": "GA（一般提供）", "type": "label",
+          "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-14T09:28:00Z" }] }
+        }
+      ],
+      "region": {
+        "stamp": "japan-east",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "Azure HorizonDB の提供リージョンに Japan East が含まれる（Japan West は含まれない）",
+        "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/horizondb/overview", "locator": "Azure regions", "retrievedAt": "2026-12-14T09:28:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=581170",
+        "learn": [
+          { "title": "Azure HorizonDB での定期メンテナンス", "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/configure-maintain/concepts-maintenance", "locale": "ja-jp" },
+          { "title": "Azure HorizonDB とは", "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "メンテナンスの日時は指定できますか？",
+            "a": "できません。サービスがクラスターのリージョン現地時間 23:00〜7:00 の間で 1 時間の枠と日を選びます。再スケジュールや延期も不可です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/configure-maintain/concepts-maintenance" }]
+          },
+          {
+            "q": "メンテナンス中に停止はありますか？",
+            "a": "接続が中断され、ダウンタイムが発生することがあります。影響はクラスターで動作するワークロードによって異なります。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/configure-maintain/concepts-maintenance" }]
+          },
+          {
+            "q": "日本のリージョンで使えますか？",
+            "a": "Azure HorizonDB の提供リージョンに Japan East が含まれます。Japan West は一覧に含まれていません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/horizondb/overview" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
