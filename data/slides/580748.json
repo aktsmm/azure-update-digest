@@ -1,0 +1,171 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["580748"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-14T08:20:00Z"
+  },
+  "slides": [
+    {
+      "key": "580748",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Azure Infrastructure Resiliency Manager が一般提供（GA）に",
+        "subtitleJa": "ゾーン復元性の評価・目標管理・ドリルを一つの体験に集約（Resiliency Agent はプレビュー）",
+        "en": "Generally Available: Azure Infrastructure Resiliency Manager"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": [],
+        "categories": ["other"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "Azure 上のアプリケーションの**ゾーン復元性**を評価・改善したい方", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "目標・推奨・ドリルで復元性を一元的に管理できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "復元性の現状把握をしたい場合に利用を検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "pricing": {
+        "kind": "paid",
+        "text": "態勢の確認・目標設定・推奨は追加費用なし。ドリルと復旧計画は有料（使用プランへの登録が必要）",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/resiliency/infrastructure-resiliency-manager-pricing", "locator": "Free and paid capabilities", "retrievedAt": "2026-12-14T08:20:00Z" }]
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "Service Groups と復元性目標でアプリを大規模に評価し、コストを踏まえた推奨、ドリフト検出、ドリルで復元性を維持できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "Service Group ごとにゾーン復元性の目標を設定し、推奨事項と進捗を確認",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/resiliency/infrastructure-resiliency-manager-overview", "locator": "サポートされている機能", "retrievedAt": "2026-12-14T08:20:00Z" }]
+            },
+            {
+              "text": "ゾーン停止をシミュレートするドリルと、復旧を調整する復旧計画に対応",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/resiliency/infrastructure-resiliency-manager-overview", "locator": "サポートされている機能", "retrievedAt": "2026-12-14T08:20:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "始め方（Azure portal）", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "「Resiliency」→ リソース別の復元性サマリーを確認（Service Group なしでも可）",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/resiliency/quickstart-infrastructure-resiliency-manager", "locator": "View the resource resiliency summary", "retrievedAt": "2026-12-14T08:20:00Z" }]
+            },
+            {
+              "text": "Service Group を作成し、[Goals and Recommendations] で目標を割り当てて評価",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/resiliency/quickstart-infrastructure-resiliency-manager", "locator": "Assign a zone resilience goal", "retrievedAt": "2026-12-14T08:20:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "対象リソースの Reader 権限が必要。目標は 1 つの Service Group あたり最大 500 リソース",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/resiliency/quickstart-infrastructure-resiliency-manager", "locator": "Prerequisites", "retrievedAt": "2026-12-14T08:20:00Z" }]
+            },
+            {
+              "text": "目標を割り当てても、ゾーン冗長は自動では有効にならない",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/resiliency/quickstart-infrastructure-resiliency-manager", "locator": "Assign a zone resilience goal", "retrievedAt": "2026-12-14T08:20:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "関連機能", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "Resiliency Agent（プレビュー）: Azure Copilot 上で設計・評価・修復スクリプト生成を支援",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/resiliency/goals-recommendations-use-agent", "locator": "冒頭", "retrievedAt": "2026-12-14T08:20:00Z" }]
+            },
+            {
+              "text": "エージェントはゾーン復元性に最適化。リージョン単位の復元性は未対応",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/resiliency/goals-recommendations-use-agent", "locator": "既知の制限", "retrievedAt": "2026-12-14T08:20:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "アプリ単位で復元性の抜け漏れを把握し、重要でないリソースは評価から除外できる",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/resiliency/infrastructure-resiliency-manager-overview", "locator": "サービスグループを使うタイミング", "retrievedAt": "2026-12-14T08:20:00Z" }]
+            },
+            {
+              "text": "Service Group を使用プランに登録すると、目標のみでも課金対象になる",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/resiliency/infrastructure-resiliency-manager-pricing", "locator": "When a service group is billed", "retrievedAt": "2026-12-14T08:20:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "irm", "term": "Infrastructure Resiliency Manager", "type": "product", "oneLine": { "text": "ゾーン復元性でアプリをインフラ障害から守るための、Azure の統合エクスペリエンス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/resiliency/infrastructure-resiliency-manager-overview", "locator": "冒頭", "retrievedAt": "2026-12-14T08:20:00Z" }] } },
+        { "termKey": "service-group", "term": "Service Group", "type": "feature", "oneLine": { "text": "アプリのリソースを、サブスクリプションやリソース グループをまたいで論理的にまとめる仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/resiliency/quickstart-infrastructure-resiliency-manager", "locator": "Create a service group", "retrievedAt": "2026-12-14T08:20:00Z" }] } },
+        { "termKey": "zone-drill", "term": "ゾーン停止ドリル", "type": "feature", "oneLine": { "text": "ゾーン停止をシミュレートし、アプリのゾーン間の耐性を評価する機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/resiliency/infrastructure-resiliency-manager-overview", "locator": "サポートされている機能", "retrievedAt": "2026-12-14T08:20:00Z" }] } },
+        { "termKey": "resiliency-agent", "term": "Resiliency Agent", "type": "feature", "oneLine": { "text": "Azure Copilot に統合された、レジリエンスの設計・評価・修復を支援する AI アシスタント。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/resiliency/goals-recommendations-use-agent", "locator": "冒頭", "retrievedAt": "2026-12-14T08:20:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-14T08:20:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "global",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "特定のリージョンから独立したグローバルな非リージョン サービス",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/resiliency/infrastructure-resiliency-manager-overview", "locator": "Note", "retrievedAt": "2026-12-14T08:20:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=580748",
+        "learn": [
+          { "title": "インフラストラクチャ・レジリエンシー・マネージャー 概要", "url": "https://learn.microsoft.com/ja-jp/azure/resiliency/infrastructure-resiliency-manager-overview", "locale": "ja-jp" },
+          { "title": "Quickstart: Get started with Azure Infrastructure Resiliency Manager", "url": "https://learn.microsoft.com/ja-jp/azure/resiliency/quickstart-infrastructure-resiliency-manager", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "費用はかかりますか？",
+            "a": "態勢確認・目標設定・推奨は追加費用なしです。ドリルと復旧計画は有料で、使用プランへの登録が必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/resiliency/infrastructure-resiliency-manager-pricing" }]
+          },
+          {
+            "q": "日本リージョンでも使えますか？",
+            "a": "特定リージョンから独立したグローバルな非リージョン サービスで、全 Azure リージョンのリソースを管理できます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/resiliency/infrastructure-resiliency-manager-overview" }]
+          },
+          {
+            "q": "利用に必要な権限は？",
+            "a": "対象リソースの Reader と、親 Service Group の Service Group Contributor または Administrator が必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/resiliency/quickstart-infrastructure-resiliency-manager" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
