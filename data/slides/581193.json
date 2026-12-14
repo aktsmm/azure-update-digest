@@ -1,0 +1,87 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["581193"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-14T09:43:00Z"
+  },
+  "slides": [
+    {
+      "key": "581193",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Project Nova: ゼロ知識証明で主張を検証",
+        "subtitleJa": "基になるデータを明かさずに、特定の主張を独立して検証できます（プライベート プレビュー）",
+        "en": "Private Preview: Project Nova"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Private Preview", "year": 2026, "month": "November" }],
+        "status": "In development",
+        "products": [],
+        "categories": ["other"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "金融・医療・サプライ チェーンなど、**機密情報を守りつつ信頼を確立したい規制業界の組織**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "データを開示せずに条件の成立を第三者が検証できる可能性を探る取り組み", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "neutral"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "該当する用途があれば動向を確認", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "基になるデータを明かさずに、特定の主張を独立して検証できる。組織の境界をまたぐ取引・相互運用・規制対応での活用を探る",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "想定される活用例", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "金融: クロスチェーン決済、機密情報の選択的開示、規制当局への独立した保証", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "医療: 病歴を共有せずに患者の資格を検証", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "AI・サプライ チェーン: 入力を明かさず計算を証明／取引先を明かさず来歴を実証", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "位置づけ・注意", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "Learn では機密コンピューティングの「テック ショーケース」として掲載。テック ショーケースは一般提供サービスではない",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/confidential-computing/overview-azure-products", "locator": "共同作業と信頼", "retrievedAt": "2026-12-14T09:43:00Z" }]
+            },
+            { "text": "MRC の状態は In development（開発中）。プライベート プレビューとして提供", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "自社に「データを見せずに証明したい」要件があるかを整理し、今後の情報公開を注視する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "zero-knowledge-proof", "term": "ゼロ知識証明", "type": "term", "oneLine": { "text": "基になるデータを明かさずに、特定の主張が正しいことを検証できる仕組み。", "origin": "mrc", "assertion": "fact", "verification": "source-only" } },
+        { "termKey": "tech-showcase", "term": "テック ショーケース", "type": "label", "oneLine": { "text": "新しい技術を紹介する位置づけで、一般提供サービスではないもの。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/confidential-computing/overview-azure-products", "locator": "冒頭", "retrievedAt": "2026-12-14T09:43:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-14T09:43:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=581193",
+        "learn": [
+          { "title": "Azure の機密コンピューティング オファリング", "url": "https://learn.microsoft.com/ja-jp/azure/confidential-computing/overview-azure-products", "locale": "ja-jp" }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
