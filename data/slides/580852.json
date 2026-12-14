@@ -1,0 +1,126 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["580852"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-14T08:50:00Z"
+  },
+  "slides": [
+    {
+      "key": "580852",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "DDoS Protection のカスタム ポリシーが一般提供（GA）に",
+        "subtitleJa": "プロトコルごとに固定のしきい値を設定でき、設定した分だけ自動チューニングを置き換え",
+        "en": "Generally Available: Azure DDoS Protection custom policy"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure DDoS Protection"],
+        "categories": ["networking", "security"],
+        "importance": "high"
+      },
+      "audience": {
+        "who": { "text": "**Azure DDoS Protection（Network Protection / IP Protection）** で、パブリック IP のワークロードを保護している方", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "遅延に敏感なアプリや計画的なスパイクがある環境で、固定のしきい値を自分で設定できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "自動チューニングで合わない場合に検討。まず非本番で検証", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/manage-ddos-custom-policy-portal", "locator": "Note", "retrievedAt": "2026-12-14T08:50:00Z" }] }
+      },
+      "beforeAfter": {
+        "before": { "text": "既定では、機械学習の自動チューニングが保護リソースごとに検出しきい値を設定する", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "after": { "text": "TCP / UDP / TCP SYN ごとにパケット毎秒の固定しきい値を設定できる。設定したプロトコルのみ自動チューニングが無効になる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "ルールで指定: プロトコル（TCP / UDP / TCP SYN）、方向（インバウンド）、パケット毎秒のしきい値", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-custom-policy-overview", "locator": "カスタムポリシーの仕組み", "retrievedAt": "2026-12-14T08:50:00Z" }] },
+            { "text": "しきい値を設定したプロトコルは自動チューニングが無効になり、未設定のプロトコルは機械学習による緩和を継続", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-custom-policy-overview", "locator": "カスタムポリシーの仕組み", "retrievedAt": "2026-12-14T08:50:00Z" }] },
+            { "text": "1 つのポリシーを最大 1,000 リソースにリンクでき、先に作成して後から関連付けも可能", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "設定の流れ（Azure portal）", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "「DDoS カスタム ポリシー」で作成 → 基本タブ入力 → カスタム ルールでプロトコルとしきい値を追加 → 作成", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/manage-ddos-custom-policy-portal", "locator": "カスタム ポリシーの作成", "retrievedAt": "2026-12-14T08:50:00Z" }] },
+            { "text": "作成後、Azure CLI または Azure PowerShell で、サポート対象のパブリック IP などに関連付ける", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/manage-ddos-custom-policy-portal", "locator": "サポートされているリソースの関連付け", "retrievedAt": "2026-12-14T08:50:00Z" }] }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "設定範囲（パケット/秒）: TCP 50,000〜2,000,000、UDP 20,000〜200,000、TCP SYN 1,000〜100,000", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-custom-policy-overview", "locator": "スコープと制限事項", "retrievedAt": "2026-12-14T08:50:00Z" }] },
+            { "text": "インバウンドのみ対象。パブリック IP プレフィックスや NAT Gateway StandardV2 の IP は非対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-custom-policy-overview", "locator": "スコープと制限事項", "retrievedAt": "2026-12-14T08:50:00Z" }] }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "似た機能との違い", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "自動チューニングを置き換えず補完する。ルールのないプロトコルは引き続き機械学習で保護", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-custom-policy-overview", "locator": "カスタムポリシーと適応チューニング", "retrievedAt": "2026-12-14T08:50:00Z" }] }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "遅延に敏感なアプリ、高パケットレートのサービス、イベント前後の計画的な増加などで有効", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-custom-policy-overview", "locator": "カスタムポリシーを使うべきタイミング", "retrievedAt": "2026-12-14T08:50:00Z" }] },
+            { "text": "パブリック IP を置き換えても関連付けは引き継がれないため、切り替え前に再関連付けを確認", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-custom-policy-overview", "locator": "パブリックIPアドレス変更時のDDoS保護の考慮事項", "retrievedAt": "2026-12-14T08:50:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-ddos-protection", "term": "Azure DDoS Protection", "type": "product", "oneLine": { "text": "DDoS 攻撃を検出して緩和し、パブリック IP を持つワークロードを保護するサービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-custom-policy-overview", "locator": "冒頭", "retrievedAt": "2026-12-14T08:50:00Z" }] } },
+        { "termKey": "custom-policy", "term": "カスタム ポリシー", "type": "feature", "oneLine": { "text": "自動チューニングの検出しきい値を、プロトコルごとの固定値で上書きできるポリシー。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-custom-policy-overview", "locator": "冒頭", "retrievedAt": "2026-12-14T08:50:00Z" }] } },
+        { "termKey": "auto-tuning", "term": "自動チューニング", "type": "term", "oneLine": { "text": "機械学習で、保護リソースごとの検出しきい値を自動で設定する既定の動作。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-custom-policy-overview", "locator": "冒頭", "retrievedAt": "2026-12-14T08:50:00Z" }] } },
+        { "termKey": "tcp-syn", "term": "TCP SYN", "type": "term", "oneLine": { "text": "ルールで、TCP・UDP と並ぶ独立したプロトコルとして指定できるトラフィックの種類。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-custom-policy-overview", "locator": "カスタムポリシーの仕組み", "retrievedAt": "2026-12-14T08:50:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-14T08:50:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "Azure DDoS Protection はメインストリーム サービス。機能単位のリージョン制限は確認できず、親サービスの提供状況に準拠",
+        "evidence": [
+          { "url": "https://learn.microsoft.com/en-us/azure/reliability/availability-service-by-category", "locator": "Mainstream services", "retrievedAt": "2026-12-14T08:50:00Z" },
+          { "url": "https://learn.microsoft.com/azure/reliability/availability-zones-overview", "locator": "Regions with availability zones", "retrievedAt": "2026-12-14T08:50:00Z" }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=580852",
+        "learn": [
+          { "title": "Azure DDoS Protection カスタムポリシーとは何ですか?", "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-custom-policy-overview", "locale": "ja-jp" },
+          { "title": "Azure ポータルを使用して Azure DDoS Protection のカスタムポリシーを作成および管理する", "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/manage-ddos-custom-policy-portal", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "どのリソースが対象ですか？",
+            "a": "VM、VM スケール セット、AKS、Standard Load Balancer、Azure Firewall、Bastion、Application Gateway のパブリック エンドポイントが対象です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-custom-policy-overview", "locator": "サポートされているリソース", "retrievedAt": "2026-12-14T08:50:00Z" }]
+          },
+          {
+            "q": "しきい値を設定すると、他のプロトコルの保護はどうなりますか？",
+            "a": "設定したプロトコルのみ自動チューニングが無効になります。ルールを定義していないプロトコルは機械学習による保護が続きます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-custom-policy-overview", "locator": "カスタムポリシーと適応チューニング", "retrievedAt": "2026-12-14T08:50:00Z" }]
+          },
+          {
+            "q": "設定時に気をつける点は？",
+            "a": "予想されるトラフィックのベースラインに基づき、保守的な値から始めます。非本番で検証し、緩和テレメトリを監視してください。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/manage-ddos-custom-policy-portal", "locator": "Note", "retrievedAt": "2026-12-14T08:50:00Z" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
