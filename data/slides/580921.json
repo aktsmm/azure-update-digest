@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["580921"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-14T08:55:00Z"
+  },
+  "slides": [
+    {
+      "key": "580921",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "AKS の Pod Snapshot クラスター拡張機能",
+        "subtitleJa": "Pod の実行状態を取得して復元し、コールドスタートを回避（パブリック プレビュー）",
+        "en": "Public Preview: Pod snapshot cluster extension"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure Kubernetes Service (AKS)"],
+        "categories": ["compute", "containers"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "AKS でサンドボックス化した **AI エージェントなどのワークロード** を動かす利用者", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "メモリ・プロセスの状態を復元でき、再初期化の待ち時間を減らせる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "プレビューのため運用環境向けではない。評価用途で試す", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/aks/pod-snapshot-cluster-extension", "locator": "プレビュー機能", "retrievedAt": "2026-12-14T08:55:00Z" }] }
+      },
+      "beforeAfter": {
+        "before": {
+          "text": "サンドボックスのワークロードを再起動すると、メモリ内の状態が失われ、モデルの再読み込みや JVM ウォームアップなどの初期化を繰り返す必要があった",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        },
+        "after": {
+          "text": "サポート対象 Pod の実行状態を取得し、必要に応じて復元できる。メモリとプロセスの状態を Azure Blob に保存し、初期化の繰り返しを減らせる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Pod サンドボックスを使う Pod の実行状態を、Kata ランタイム上でキャプチャして復元できる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/aks/pod-snapshot-cluster-extension", "locator": "冒頭", "retrievedAt": "2026-12-14T08:55:00Z" }] },
+            { "text": "Kata ランタイムでは Azure Blob Storage を使用。ACI 利用のサーバーレス サンドボックスはマネージド ストレージ", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/aks/pod-snapshot-cluster-extension", "locator": "冒頭", "retrievedAt": "2026-12-14T08:55:00Z" }] },
+            { "text": "Agent Sandbox 拡張機能とは別にも、両方併用しても復元できる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/aks/pod-snapshot-cluster-extension", "locator": "冒頭", "retrievedAt": "2026-12-14T08:55:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Kata は Kubernetes 1.35 以降、Pod サンドボックスと Kata VM 分離 v2 が必要。AKS Automatic は未対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/aks/pod-snapshot-cluster-extension", "locator": "前提条件・制限事項", "retrievedAt": "2026-12-14T08:55:00Z" }] },
+            { "text": "Deployment・ReplicaSet・ジョブでの復元は非対応。復元先の VM SKU は取得元と一致が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/aks/pod-snapshot-cluster-extension", "locator": "制限事項", "retrievedAt": "2026-12-14T08:55:00Z" }] },
+            { "text": "スナップショットにはメモリ内の資格情報が含まれ得る。ストレージと復元の権限を制限する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/aks/pod-snapshot-cluster-extension", "locator": "セキュリティ", "retrievedAt": "2026-12-14T08:55:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "初期化に時間がかかるワークロードか、Kata 構成の AKS クラスターがあるかを確認し、検証環境で試す", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "aks", "term": "Azure Kubernetes Service (AKS)", "type": "product", "oneLine": { "text": "Azure 上でマネージドな Kubernetes クラスターを実行するサービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/aks/pod-snapshot-cluster-extension", "locator": "冒頭", "retrievedAt": "2026-12-14T08:55:00Z" }] } },
+        { "termKey": "pod-snapshot", "term": "ポッド スナップショット", "type": "feature", "oneLine": { "text": "サンドボックス Pod のランタイム状態をキャプチャし、復元できるようにする機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/aks/pod-snapshot-cluster-extension", "locator": "冒頭", "retrievedAt": "2026-12-14T08:55:00Z" }] } },
+        { "termKey": "agent-sandbox", "term": "エージェント サンドボックス", "type": "feature", "oneLine": { "text": "AKS で分離された AI エージェント ワークロードを実行するクラスター拡張機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/aks/agent-sandbox-cluster-extension", "locator": "タイトル", "retrievedAt": "2026-12-14T08:55:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-14T08:55:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=580921",
+        "learn": [
+          { "title": "ポッド スナップショット クラスター拡張機能を使用して起動を高速化するためにポッドの状態をキャプチャする (プレビュー)", "url": "https://learn.microsoft.com/ja-jp/azure/aks/pod-snapshot-cluster-extension", "locale": "ja-jp" },
+          { "title": "エージェント サンドボックス クラスター拡張機能を使用して分離された AI エージェント ワークロードを実行する (プレビュー)", "url": "https://learn.microsoft.com/ja-jp/azure/aks/agent-sandbox-cluster-extension", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "本番環境で使えますか？",
+            "a": "プレビュー機能は現状有姿で提供され、SLA の対象外です。運用環境での使用を目的としていません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/aks/pod-snapshot-cluster-extension" }]
+          },
+          {
+            "q": "自分のクラスターは対象ですか？",
+            "a": "Kata では Pod サンドボックスと Kata VM 分離 v2 が有効な Kubernetes 1.35 以降の AKS クラスターが必要です。AKS Automatic は未対応です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/aks/pod-snapshot-cluster-extension" }]
+          },
+          {
+            "q": "Deployment でも復元できますか？",
+            "a": "このプレビューでは Deployment・ReplicaSet・ジョブでの復元は非対応です。Pod を直接作成するか、Agent Sandbox の復元ワークフローを使います。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/aks/pod-snapshot-cluster-extension" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
