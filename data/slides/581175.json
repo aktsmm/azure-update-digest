@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["581175"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-14T09:40:00Z"
+  },
+  "slides": [
+    {
+      "key": "581175",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "DDoS Protection の平常時テレメトリがパブリック プレビュー",
+        "subtitleJa": "攻撃がない通常時でも、保護対象 IP の DDoS メトリックでトラフィックを確認できます",
+        "en": "Public Preview: Azure DDoS Protection peacetime telemetry"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "modifiedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure DDoS Protection"],
+        "categories": ["networking", "security"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "DDoS Network Protection / IP Protection を使う**ネットワーク・セキュリティ運用担当者**", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "通常時のトラフィック傾向を把握し、ワークロード固有のしきい値でアラートを作れる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "評価向け。既存アラートが「メトリックの有無＝攻撃」と見なしていないか確認する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/ddos-protection/alerts", "locator": "Review existing alerts and automation", "retrievedAt": "2026-12-14T09:40:00Z" }] }
+      },
+      "pricing": {
+        "kind": "free",
+        "text": "DDoS Protection の既存料金以外の追加費用なし（アラート ルールには Azure Monitor の通常料金）",
+        "origin": "mrc", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://azure.microsoft.com/updates?id=581175", "locator": "本文", "retrievedAt": "2026-12-14T09:40:00Z" }]
+      },
+      "beforeAfter": {
+        "before": { "text": "緩和が動作していない間は、保護対象 IP にはミティゲーション トリガー系のメトリックしか表示されなかった", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "after": { "text": "既存の受信トラフィック メトリック（合計・TCP・SYN・UDP・その他）が通常時もデータを表示する", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "対象は DDoS Network / IP Protection で保護された IP。自動で有効（登録不要）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/ddos-protection/monitor-ddos-protection", "locator": "Peacetime telemetry availability (preview)", "retrievedAt": "2026-12-14T09:40:00Z" }] },
+            { "text": "既存のメトリック名と画面をそのまま使用。保護・緩和の動作は変わらない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/ddos-protection/monitor-ddos-protection", "locator": "Peacetime telemetry availability (preview)", "retrievedAt": "2026-12-14T09:40:00Z" }] },
+            { "text": "メトリックの表示に Log Analytics や診断設定は不要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/ddos-protection/monitor-ddos-protection", "locator": "View peace time traffic telemetry", "retrievedAt": "2026-12-14T09:40:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "対象は適格な保護済みパブリック IP。リージョン・クラウド・IP バージョンは保護だけでは保証されない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/ddos-protection/monitor-ddos-protection", "locator": "Important", "retrievedAt": "2026-12-14T09:40:00Z" }] },
+            { "text": "プレビュー期間中は Azure パブリック クラウドで利用可能", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "トラフィック データがあっても攻撃の証拠ではない。攻撃判定は「Under DDoS attack or not」で行う", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/ddos-protection/alerts", "locator": "Review existing alerts and automation", "retrievedAt": "2026-12-14T09:40:00Z" }] }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "「Inbound TCP packets DDoS」を最大値で監視し、通常時の傾向に基づくしきい値でアラートを作成できる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/ddos-protection/alerts", "locator": "Traffic-condition alerts during peacetime (preview)", "retrievedAt": "2026-12-14T09:40:00Z" }] },
+            { "text": "動作確認に攻撃のシミュレーションは不要。通常のアプリ トラフィックで確認する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/ddos-protection/test-through-simulations", "locator": "冒頭", "retrievedAt": "2026-12-14T09:40:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "ddos-protection", "term": "Azure DDoS Protection", "type": "product", "oneLine": { "text": "DDoS 攻撃を 24 時間 365 日監視し、検出後に自動で緩和するサービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/ddos-protection/ddos-protection-overview", "locator": "Key Features", "retrievedAt": "2026-12-14T09:40:00Z" }] } },
+        { "termKey": "peacetime", "term": "平常時テレメトリ", "type": "feature", "oneLine": { "text": "緩和が動作していない通常時にも、既存の DDoS メトリックが利用できるようになる機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/ddos-protection/monitor-ddos-protection", "locator": "Peacetime telemetry availability (preview)", "retrievedAt": "2026-12-14T09:40:00Z" }] } },
+        { "termKey": "metric-alert", "term": "メトリック アラート", "type": "term", "oneLine": { "text": "Azure Monitor のメトリックが条件を満たしたとき、ポータルやメール等で通知する仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/ddos-protection/alerts", "locator": "冒頭", "retrievedAt": "2026-12-14T09:40:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-14T09:40:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=581175",
+        "learn": [
+          { "title": "Azure DDoS Protection を監視する", "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/monitor-ddos-protection", "locale": "ja-jp" },
+          { "title": "チュートリアル: ポータルを使用して Azure DDoS Protection のメトリック アラートを構成する", "url": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/alerts", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "追加料金はかかりますか？",
+            "a": "DDoS Protection の既存料金以外の追加費用はありません。アラート ルールには Azure Monitor の通常料金がかかります。",
+            "evidence": [{ "url": "https://azure.microsoft.com/updates?id=581175" }]
+          },
+          {
+            "q": "有効化の手続きや Log Analytics は必要ですか？",
+            "a": "対象の保護済み IP では自動で有効になります。メトリックの表示に Log Analytics や診断設定は不要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/ddos-protection/monitor-ddos-protection", "locator": "Peacetime telemetry availability (preview)", "retrievedAt": "2026-12-14T09:40:00Z" }]
+          },
+          {
+            "q": "動作確認に攻撃のシミュレーションは必要ですか？",
+            "a": "不要です。通常のアプリケーション トラフィックで確認します。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/ddos-protection/test-through-simulations", "locator": "冒頭", "retrievedAt": "2026-12-14T09:40:00Z" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
