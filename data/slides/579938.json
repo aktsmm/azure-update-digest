@@ -1,0 +1,153 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579938"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-14T07:50:00Z"
+  },
+  "slides": [
+    {
+      "key": "579938",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Azure HorizonDB が Azure Advisor と統合され GA に",
+        "subtitleJa": "HorizonDB リソースへの推奨事項を Advisor で確認できます",
+        "en": "Generally Available:  Azure HorizonDB now integrates with Azure Advisor "
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure HorizonDB"],
+        "categories": ["databases"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "**Azure HorizonDB** を利用している／検討している方", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "データベース環境を最適化するための推奨事項を Advisor で受け取れる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "HorizonDB を使っていれば Advisor の推奨事項を確認", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "Advisor が HorizonDB リソースを分析し、信頼性・性能・セキュリティ・運用効率向上のための推奨事項を提示する",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Advisor が HorizonDB リソースを分析し、改善のための具体的な推奨事項を提示", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            {
+              "text": "Advisor はリソースの構成と利用統計情報を分析して推奨事項を出す",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/advisor/advisor-overview", "locator": "Advisor とは", "retrievedAt": "2026-12-14T07:48:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "確認の流れ", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "Azure portal で [Advisor] を開き、カテゴリごとの推奨事項を確認して推奨アクションを実施",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/advisor/advisor-overview", "locator": "Advisor とは", "retrievedAt": "2026-12-14T07:48:00Z" }]
+            },
+            {
+              "text": "推奨事項の状態は 延期 / 無視 / 完了 に変更して管理できる",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/advisor/advisor-overview", "locator": "推奨事項の状態を変更できますか?", "retrievedAt": "2026-12-14T07:48:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・権限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "閲覧にはサブスクリプション、リソース グループ、リソースの所有者・共同作成者・閲覧者のいずれかの権限が必要",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/advisor/advisor-overview", "locator": "Advisor にアクセスするために必要なアクセス許可は?", "retrievedAt": "2026-12-14T07:48:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "関連する機能", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "Advisor の推奨は 信頼性・セキュリティ・パフォーマンス・コスト・オペレーショナル エクセレンス の 5 カテゴリ",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/advisor/advisor-overview", "locator": "Advisor とは", "retrievedAt": "2026-12-14T07:48:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "HorizonDB クラスターの定期的な見直しに Advisor の推奨事項を活用する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "termKey": "azure-horizondb", "term": "Azure HorizonDB", "type": "product",
+          "oneLine": { "text": "PostgreSQL をベースにした、クラウド ネイティブなフル マネージドの AI 対応データベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/horizondb/overview", "locator": "冒頭", "retrievedAt": "2026-12-14T07:48:00Z" }] }
+        },
+        {
+          "termKey": "azure-advisor", "term": "Azure Advisor", "type": "product",
+          "oneLine": { "text": "ベスト プラクティスに従って Azure デプロイを最適化する、デジタル クラウド アシスタント。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/advisor/advisor-overview", "locator": "Advisor とは", "retrievedAt": "2026-12-14T07:48:00Z" }] }
+        },
+        {
+          "termKey": "horizondb-cluster", "term": "クラスター", "type": "term",
+          "oneLine": { "text": "HorizonDB で作成・管理するリソースで、接続・保護・バックアップ・復元の単位。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/horizondb/overview", "locator": "Azure HorizonDB cluster", "retrievedAt": "2026-12-14T07:48:00Z" }] }
+        },
+        {
+          "termKey": "label-ga", "term": "GA（一般提供）", "type": "label",
+          "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-14T07:48:00Z" }] }
+        }
+      ],
+      "region": {
+        "stamp": "japan-east",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "HorizonDB の提供リージョンに Japan East が含まれる（Japan West は含まれない）",
+        "evidence": [{ "url": "https://learn.microsoft.com/azure/horizondb/overview", "locator": "Azure regions", "retrievedAt": "2026-12-14T07:48:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579938",
+        "learn": [
+          { "title": "Azure Advisor の概要", "url": "https://learn.microsoft.com/ja-jp/azure/advisor/advisor-overview", "locale": "ja-jp" },
+          { "title": "What is Azure HorizonDB?", "url": "https://learn.microsoft.com/en-us/azure/horizondb/overview", "locale": "en-us" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "日本リージョンで使えますか？",
+            "a": "HorizonDB の提供リージョンに Japan East が含まれます。Japan West は一覧に含まれていません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/horizondb/overview", "locator": "Azure regions" }]
+          },
+          {
+            "q": "推奨事項を見るのに必要な権限は？",
+            "a": "サブスクリプション、リソース グループ、リソースの所有者・共同作成者・閲覧者のいずれかで確認できます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/advisor/advisor-overview", "locator": "必要なアクセス許可" }]
+          },
+          {
+            "q": "推奨事項はどこで確認できますか？",
+            "a": "Azure portal の Advisor で確認できます。推奨事項は延期・無視・完了の状態で管理できます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/advisor/advisor-overview", "locator": "Advisor にアクセスする方法は?" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
