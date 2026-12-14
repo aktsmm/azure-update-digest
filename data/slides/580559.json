@@ -1,0 +1,106 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["580559"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-14T08:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "580559",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Logic Apps Automation の開発者体験が強化（パブリック プレビュー）",
+        "subtitleJa": "刷新デザイナー・再利用テンプレート・高速な環境作成・提供リージョン拡大",
+        "en": "Public Preview: Enhanced developer experience in Azure Logic Apps Automation"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Logic Apps"],
+        "categories": ["integration", "iot"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "**Logic Apps Automation** でワークフローを作る開発者", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "ワークフローを素早く作り、テンプレートで再利用できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "評価向け。プレビューの使用条件に従う", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction", "locator": "Note", "retrievedAt": "2026-12-14T08:00:00Z" }] }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "刷新されたデザイナーとテンプレートで、ワークフローを速く作成・管理・再利用できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "刷新デザイナー: 視覚的なナビゲーションと分岐表示を改善", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "統合・Azure 運用・エージェント自動化向けテンプレート。既存ワークフローもテンプレート化可能", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "環境とアプリケーションの作成を高速化。提供リージョンを拡大中", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Microsoft Azure プレビューの使用条件に従う", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction", "locator": "Note", "retrievedAt": "2026-12-14T08:00:00Z" }] },
+            { "text": "利用には Microsoft の職場または学校アカウントが必要。作成には共同作成者ロールが必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/quickstart-create-dynamic-automation-workflows", "locator": "前提条件", "retrievedAt": "2026-12-14T08:00:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "手順が固定されないプロセスは Automation、安定したプロセスは Standard / 従量課金が目安", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction", "locator": "使用する理由", "retrievedAt": "2026-12-14T08:00:00Z" }] },
+            { "text": "まず検証環境でデザイナーとテンプレートの使い勝手を確認する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "logic-apps-automation", "term": "Azure Logic Apps Automation", "type": "product", "oneLine": { "text": "実行時に最適な次のステップを選ぶ、動的な AI 駆動ワークフローを構築・実行するサービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction", "locator": "使用する理由", "retrievedAt": "2026-12-14T08:00:00Z" }] } },
+        { "termKey": "workflow", "term": "ワークフロー", "type": "term", "oneLine": { "text": "常にイベント トリガーで始まる一連のタスク。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction", "locator": "重要な概念と用語", "retrievedAt": "2026-12-14T08:00:00Z" }] } },
+        { "termKey": "workflow-template", "term": "ワークフロー テンプレート", "type": "feature", "oneLine": { "text": "トリガーとアクションを事前設定した、一般的な自動化シナリオ向けの構築済みパターン。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction", "locator": "使用を開始する", "retrievedAt": "2026-12-14T08:00:00Z" }] } },
+        { "termKey": "application", "term": "アプリケーション", "type": "term", "oneLine": { "text": "ワークフローの定義と設定を格納する展開パッケージ。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction", "locator": "重要な概念と用語", "retrievedAt": "2026-12-14T08:00:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-14T08:00:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=580559",
+        "learn": [
+          { "title": "Azure Logic Apps Automation とは (プレビュー)", "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction", "locale": "ja-jp" },
+          { "title": "クイック スタート: Azure Logic Apps Automation で動的ワークフローを作成する (プレビュー)", "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/quickstart-create-dynamic-automation-workflows", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "本番環境で使えますか？",
+            "a": "パブリック プレビューは、特に明記がない限り本番ワークロード向けではありません。プレビューの使用条件に従います。",
+            "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure" }, { "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction" }]
+          },
+          {
+            "q": "Logic Apps Standard / 従量課金とどう使い分けますか？",
+            "a": "変動が大きく判断要素の多いプロセスは Automation、安定して予測可能なプロセスは Standard や従量課金が適しています。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction" }]
+          },
+          {
+            "q": "始めるための前提条件は？",
+            "a": "Microsoft の職場または学校アカウントと、プロジェクト・アプリケーション、およびワークフロー作成用の共同作成者ロールが必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/quickstart-create-dynamic-automation-workflows" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
