@@ -1,0 +1,131 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579388"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-14T07:30:00Z"
+  },
+  "slides": [
+    {
+      "key": "579388",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Azure HorizonDB が一般提供（GA）に",
+        "subtitleJa": "PostgreSQL 互換の次世代フルマネージド DB。低遅延・高スケール・AI 機能を備えます",
+        "en": "Generally Available: Azure HorizonDB"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure HorizonDB"],
+        "categories": ["databases"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": {
+          "text": "セルフマネージド PostgreSQL などから移行を検討している**データベース担当・開発者**",
+          "origin": "learn", "assertion": "fact", "verification": "verified",
+          "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "ユース ケース", "retrievedAt": "2026-12-14T07:30:00Z" }]
+        },
+        "change": { "text": "低遅延・高スケールで AI 機能を内蔵した PostgreSQL サービスを本番で利用できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "PostgreSQL の性能・可用性要件が高い案件で検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "pricing": {
+        "kind": "paid",
+        "text": "プロビジョニング済みコンピューティング（コア時間）、使用ストレージ（GB/月）、バックアップ ストレージに課金",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "価格", "retrievedAt": "2026-12-14T07:30:00Z" }]
+      },
+      "beforeAfter": {
+        "after": { "text": "高性能・AI 駆動・大規模ワークロード向けのクラウドネイティブな PostgreSQL サービスが GA になった", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "コンピューティングとストレージを分離し、ノードはステートレス", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "アーキテクチャ", "retrievedAt": "2026-12-14T07:30:00Z" }] },
+            { "text": "WAL のみをストレージへ書き込む「ログとしてのデータベース」設計", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "アーキテクチャ", "retrievedAt": "2026-12-14T07:30:00Z" }] },
+            { "text": "全ノードがゾーン冗長の共有ストレージを使用、リーダーは最大 15", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "Azure HorizonDB クラスター", "retrievedAt": "2026-12-14T07:30:00Z" }] }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "始め方", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Azure portal でクラスターを作成すると既定プール（defaultpool）が自動作成される", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "コンピューティング プール", "retrievedAt": "2026-12-14T07:30:00Z" }] },
+            { "text": "作成時に PostgreSQL メジャー バージョン・暗号化・geo 冗長バックアップを選択（後から変更不可）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "各レベルで管理する内容", "retrievedAt": "2026-12-14T07:30:00Z" }] }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "CMK と geo 冗長バックアップは併用不可、仮想ネットワーク インジェクションは非対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "Limitations", "retrievedAt": "2026-12-14T07:30:00Z" }] },
+            { "text": "インプレースのメジャー バージョン アップグレードやカスタム メンテナンス ウィンドウは非対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "Limitations", "retrievedAt": "2026-12-14T07:30:00Z" }] }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "連携・互換性", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "PostgreSQL と完全互換で、既存アプリを移行しやすい", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "概要", "retrievedAt": "2026-12-14T07:30:00Z" }] },
+            { "text": "ベクトル埋め込みと Microsoft Foundry 連携、Fabric OneLake へミラーリング", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "概要・ユース ケース", "retrievedAt": "2026-12-14T07:30:00Z" }] }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "OLTP、RAG・セマンティック検索などの AI アプリ、読み取りスケールアウト", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "ユース ケース", "retrievedAt": "2026-12-14T07:30:00Z" }] },
+            { "text": "セルフマネージド PostgreSQL の置き換え候補として評価", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "horizondb", "term": "Azure HorizonDB", "type": "product", "oneLine": { "text": "PostgreSQL 上に構築された、クラウドネイティブのフル マネージドな AI 対応データベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "冒頭", "retrievedAt": "2026-12-14T07:30:00Z" }] } },
+        { "termKey": "postgresql", "term": "PostgreSQL", "type": "term", "oneLine": { "text": "HorizonDB が完全な互換性を維持している、オープンソースのリレーショナル データベース。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "冒頭", "retrievedAt": "2026-12-14T07:30:00Z" }] } },
+        { "termKey": "wal", "term": "WAL", "type": "term", "oneLine": { "text": "データへの変更を順序立てて記録する、PostgreSQL の先行書き込みログ。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "WAL ストレージ", "retrievedAt": "2026-12-14T07:30:00Z" }] } },
+        { "termKey": "cluster", "term": "クラスター", "type": "term", "oneLine": { "text": "作成・管理するリソースで、接続・保護・バックアップ・復元の単位。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "Azure HorizonDB クラスター", "retrievedAt": "2026-12-14T07:30:00Z" }] } },
+        { "termKey": "rag", "term": "RAG", "type": "term", "oneLine": { "text": "取得拡張生成。ベクトル検索などで取得した情報を AI の回答に活用する手法。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "ユース ケース", "retrievedAt": "2026-12-14T07:30:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-14T07:30:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-east",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "リージョン一覧に日本東部あり（日本西部は一覧になし）",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locator": "Azure リージョン", "retrievedAt": "2026-12-14T07:30:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579388",
+        "learn": [{ "title": "Azure HorizonDB とは", "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "日本リージョンで使えますか？",
+            "a": "リージョン一覧に日本東部が含まれます。日本西部は一覧に含まれていません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview" }]
+          },
+          {
+            "q": "費用は？",
+            "a": "コンピューティング（コア時間）、使用ストレージ（GB/月）、バックアップ ストレージが課金対象です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview" }]
+          },
+          {
+            "q": "既存の PostgreSQL アプリは移行できますか？",
+            "a": "既存アプリを移行しやすいよう、PostgreSQL の完全な互換性を維持しています。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/overview/overview" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
