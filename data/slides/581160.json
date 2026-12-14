@@ -1,0 +1,144 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["581160"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-14T09:20:00Z"
+  },
+  "slides": [
+    {
+      "key": "581160",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Azure Ebsv6 / Ebdsv6 VM が一般提供（GA）に",
+        "subtitleJa": "第 5 世代 Intel Xeon と Azure Boost で、リモート ストレージ性能を強化した VM",
+        "en": "Generally Available: Azure Ebsv6 and Ebdsv6"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Virtual Machines"],
+        "categories": ["compute"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "リレーショナル DB やデータ ウェアハウスなど、**ストレージ I/O が重いワークロードを VM で動かす方**", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "前世代より高いリモート ストレージ性能（最大 800K IOPS / 12.5 GB/s）を選べる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "ストレージ性能がボトルネックなら、サイズ候補として検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "第 5 世代 Intel Xeon と Azure Boost 搭載で、最大 800K IOPS・12.5 GB/s のリモート ストレージ性能を提供。リモート ストレージ性能は vCPU あたり最大 15% 向上",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "特長", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Premium SSD v2 / Ultra Disk に対応し、最大 200 Gbps のネットワーク", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "CPU 性能は前世代比 15〜30% 向上。Intel Total Memory Encryption が既定で有効", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            {
+              "text": "Ebsv6 はローカル ストレージなし、Ebdsv6 はローカル NVMe 一時ストレージ付き（1〜6 ディスク）",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/sizes/memory-optimized/ebdsv6-series", "locator": "ホストの仕様", "retrievedAt": "2026-12-14T09:18:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "サイズの選び方", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "Ebsv6 は Standard_E2bs_v6〜E192ibs_v6、Ebdsv6 は Standard_E2bds_v6〜E192ibds_v6（2〜192 vCPU、16〜1,832 GiB）",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/sizes/memory-optimized/ebsv6-series", "locator": "シリーズにおけるサイズ", "retrievedAt": "2026-12-14T09:18:00Z" }]
+            },
+            {
+              "text": "最大 800K IOPS / 12.5 GB/s は最大サイズ（E192ibs_v6）の Ultra Disk / Premium SSD v2 利用時の値",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/sizes/memory-optimized/ebsv6-series", "locator": "リモート ストレージ", "retrievedAt": "2026-12-14T09:18:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "第 2 世代 VM のみ。高速ネットワークは必須。ライブ マイグレーション非対応",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/sizes/memory-optimized/ebsv6-series", "locator": "機能のサポート", "retrievedAt": "2026-12-14T09:18:00Z" }]
+            },
+            {
+              "text": "Ebdsv6 は Azure Disk Encryption（Linux / Windows）非対応",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/sizes/memory-optimized/ebdsv6-series", "locator": "機能のサポート", "retrievedAt": "2026-12-14T09:18:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "Ebsv6 と Ebdsv6 の違い", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "Ebsv6 は一時ディスクなし。Ebdsv6 はローカル一時ディスクあり（最大 3.6M IOPS）で、エフェメラル OS ディスクに対応",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [
+                { "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/sizes/memory-optimized/ebdsv6-series", "locator": "ローカル ストレージ / 機能のサポート", "retrievedAt": "2026-12-14T09:18:00Z" },
+                { "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/sizes/memory-optimized/ebsv6-series", "locator": "機能のサポート", "retrievedAt": "2026-12-14T09:18:00Z" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "リレーショナル データベース、インメモリ分析、データ ウェアハウス", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "メモリ重視なら Ebsv6、一時データの高速処理が要るなら Ebdsv6", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "ebsv6", "term": "Ebsv6 / Ebdsv6", "type": "product", "oneLine": { "text": "第 5 世代 Intel Xeon 搭載の、リモート ストレージ性能に優れた VM シリーズ。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/sizes/memory-optimized/ebsv6-series", "locator": "冒頭", "retrievedAt": "2026-12-14T09:18:00Z" }] } },
+        { "termKey": "iops", "term": "IOPS", "type": "term", "oneLine": { "text": "1 秒あたりの入出力操作数。ディスク性能の指標。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/sizes/memory-optimized/ebsv6-series", "locator": "テーブル定義", "retrievedAt": "2026-12-14T09:18:00Z" }] } },
+        { "termKey": "premium-ssd-v2", "term": "Premium SSD v2 / Ultra Disk", "type": "feature", "oneLine": { "text": "高い IOPS とスループットを提供する Azure マネージド ディスクの種類。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/sizes/memory-optimized/ebsv6-series", "locator": "冒頭", "retrievedAt": "2026-12-14T09:18:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-14T09:18:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=581160",
+        "learn": [
+          { "title": "Ebsv6 サイズシリーズ", "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/sizes/memory-optimized/ebsv6-series", "locale": "ja-jp" },
+          { "title": "Ebdsv6 サイズ シリーズ", "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/sizes/memory-optimized/ebdsv6-series", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "Ebsv6 と Ebdsv6 の違いは？",
+            "a": "Ebsv6 はローカル ストレージなし、Ebdsv6 は 1〜6 ディスクのローカル一時ストレージ付きです。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/sizes/memory-optimized/ebdsv6-series" }]
+          },
+          {
+            "q": "利用するための前提条件は？",
+            "a": "第 2 世代 VM が必要で、第 1 世代は非対応です。高速ネットワークは必須です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/sizes/memory-optimized/ebsv6-series" }]
+          },
+          {
+            "q": "最大サイズはどこまで？",
+            "a": "Learn では最大 192 vCPU・1,832 GiB のサイズが掲載されています。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/sizes/memory-optimized/ebsv6-series" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
