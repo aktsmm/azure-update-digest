@@ -1,0 +1,108 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": { "mode": "ids", "basis": "created", "ids": ["580753"], "coverage": "complete", "snapshotAt": "2026-12-14T08:30:00Z" },
+  "slides": [
+    {
+      "key": "580753",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Azure SRE Agent が Microsoft Teams の会話に参加",
+        "subtitleJa": "1 対 1・グループ・チャネル・会議チャットで調査を進められます（パブリック プレビュー）",
+        "en": "Public Preview: Microsoft Teams integration for Azure SRE Agent"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure SRE Agent", "Microsoft Teams"],
+        "categories": ["ai"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "Azure SRE Agent を使い、**Teams で障害対応・調査をするエンジニアや管理者**", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "Teams を離れずにエージェントへ調査を依頼し、承認もその場で行える", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "Teams から使いたい場合に、検証環境で設定を試す", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": { "text": "Teams の 1 対 1・グループ・チャネル・会議チャットでエージェントと調査でき、承認が必要な操作は承認カードが会話に投稿される", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "できること", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "1 対 1 は送信のみ、グループ・会議チャットはメンションで開始。チャネルは投稿ごとに別スレッド", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/sre-agent/teams-integration", "locator": "Start a conversation", "retrievedAt": "2026-12-14T08:30:00Z" }] },
+            { "text": "/new・/agent・/cancel・/mute などのコマンドで操作。会話はポータルのスレッドに対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/sre-agent/teams-integration", "locator": "Use commands", "retrievedAt": "2026-12-14T08:30:00Z" }] },
+            { "text": "ツール承認・認可は Teams のカードで実行（承認できるのは SRE Agent Administrator のみ）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/sre-agent/teams-integration", "locator": "Approve tool calls", "retrievedAt": "2026-12-14T08:30:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "前提・アクセス制御", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "共有会話では、管理者が /grant で対象者を許可しないとエージェントは応答しない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/sre-agent/teams-integration", "locator": "Allow access in shared conversations", "retrievedAt": "2026-12-14T08:30:00Z" }] },
+            { "text": "設定には SRE Agent Administrator、Teams 付きライセンスのエージェント ユーザー、スポンサーが必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/set-up-teams-integration", "locator": "Prerequisites", "retrievedAt": "2026-12-14T08:30:00Z" }] },
+            { "text": "Agent ID の会話内容が Agent 365 に送られる場合があり、エージェント単位のオプトアウトはない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/set-up-teams-integration", "locator": "Important", "retrievedAt": "2026-12-14T08:30:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "許可範囲は最小の対象者にし、検証用チャットで読み取り専用の質問から試す", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" },
+            { "text": "定期レポートの投稿には通知コネクタを使う", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/set-up-teams-integration", "locator": "冒頭", "retrievedAt": "2026-12-14T08:30:00Z" }] }
+          ]
+        },
+        {
+          "id": "limits", "heading": "制限・注意", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "1 つの承認は 1 回の呼び出しにのみ有効。会話の許可は承認権限を与えない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/sre-agent/teams-integration", "locator": "Approve tool calls", "retrievedAt": "2026-12-14T08:30:00Z" }] },
+            { "text": "セキュリティ グループはスポンサーに使えない。ID 作成後はテナントとスポンサーを変更できない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/set-up-teams-integration", "locator": "Prerequisites / 注意", "retrievedAt": "2026-12-14T08:30:00Z" }] }
+          ]
+        },
+        {
+          "id": "setup-flow", "heading": "設定の流れ", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "Communication Hub で Teams 用に設定 → ライセンス割り当て → Teams でエージェント追加 → /grant で許可", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/set-up-teams-integration", "locator": "エージェントの識別子とユーザーを設定する", "retrievedAt": "2026-12-14T08:30:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-sre-agent", "term": "Azure SRE Agent", "type": "product", "oneLine": { "text": "運用上の問題の調査や対応を支援する、Azure の AI エージェント。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/sre-agent/teams-integration", "locator": "冒頭", "retrievedAt": "2026-12-14T08:30:00Z" }] } },
+        { "termKey": "agent-user", "term": "エージェント ユーザー", "type": "term", "oneLine": { "text": "Teams に接続するためにエージェントへ割り当てる、Teams 付きライセンスを持つユーザー。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/set-up-teams-integration", "locator": "冒頭", "retrievedAt": "2026-12-14T08:30:00Z" }] } },
+        { "termKey": "communication-hub", "term": "Communication Hub", "type": "feature", "oneLine": { "text": "SRE Agent ポータルで Teams 接続や共有会話の許可を管理する画面。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/set-up-teams-integration", "locator": "設定", "retrievedAt": "2026-12-14T08:30:00Z" }] } },
+        { "termKey": "grant", "term": "/grant", "type": "feature", "oneLine": { "text": "共有会話でエージェントが応答できる対象者を管理者が許可するコマンド。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/sre-agent/teams-integration", "locator": "Allow access in shared conversations", "retrievedAt": "2026-12-14T08:30:00Z" }] } },
+        { "termKey": "approval-card", "term": "承認カード", "type": "term", "oneLine": { "text": "エージェントが操作の承認・認可を求めるときに会話へ表示されるカード。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/sre-agent/teams-integration", "locator": "Approve tool calls", "retrievedAt": "2026-12-14T08:30:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-14T08:30:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "Azure SRE Agent は Japan East / Japan West にデプロイ可能（サービス単位の記載）",
+        "evidence": [{ "url": "https://learn.microsoft.com/azure/sre-agent/supported-regions", "locator": "Available regions", "retrievedAt": "2026-12-14T08:30:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=580753",
+        "learn": [
+          { "title": "Microsoft Teams で Azure SRE Agent とチャットする（プレビュー）", "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/teams-integration", "locale": "ja-jp" },
+          { "title": "Azure SRE エージェントの Teams 統合(プレビュー)を設定する", "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/set-up-teams-integration", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          { "q": "共有チャットで誰でも使えますか？", "a": "いいえ。SRE Agent Administrator が /grant で対象者を許可した参加者のみ使えます。Teams のメンバーであるだけでは許可されません。", "evidence": [{ "url": "https://learn.microsoft.com/azure/sre-agent/teams-integration", "locator": "Allow access in shared conversations", "retrievedAt": "2026-12-14T08:30:00Z" }] },
+          { "q": "承認カードは誰が承認できますか？", "a": "承認権限を持つ SRE Agent Administrator のみです。会話の許可（grant）では承認権限は付与されません。", "evidence": [{ "url": "https://learn.microsoft.com/azure/sre-agent/user-roles", "locator": "Roles for Teams conversations", "retrievedAt": "2026-12-14T08:30:00Z" }] },
+          { "q": "日本リージョンのエージェントで使えますか？", "a": "Azure SRE Agent 自体は Japan East / Japan West にデプロイできます。Teams 連携の機能単位のリージョン記載はありません。", "evidence": [{ "url": "https://learn.microsoft.com/azure/sre-agent/supported-regions", "locator": "Available regions", "retrievedAt": "2026-12-14T08:30:00Z" }] },
+          { "q": "設定に必要なものは？", "a": "SRE Agent Administrator ロール、同一テナントのスポンサー、Teams 付きライセンスのエージェント ユーザーが必要です。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/set-up-teams-integration", "locator": "Prerequisites", "retrievedAt": "2026-12-14T08:30:00Z" }] }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
