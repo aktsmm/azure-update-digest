@@ -1,0 +1,104 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["580554"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-14T08:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "580554",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Logic Apps Automation にマネージド AI モデル",
+        "subtitleJa": "モデルのデプロイや基盤管理なしで AI を組み込める（パブリック プレビュー）",
+        "en": "Public Preview: Managed AI Models in Logic Apps Automation"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Logic Apps"],
+        "categories": ["ai", "integration", "iot"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "Logic Apps Automation で **AI 活用ワークフローやエージェントを作る開発者**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "モデルのデプロイ設定や資格情報管理なしで AI 機能を使い始められる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "評価向け。プレビューは Azure プレビューの使用条件に従う", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction", "locator": "Note", "retrievedAt": "2026-12-14T08:00:00Z" }] }
+      },
+      "beforeAfter": {
+        "before": {
+          "text": "AI 活用の自動化では、ワークフロー作成の前にモデルのデプロイ構成、資格情報の管理、関連インフラの維持が必要になることが多かった",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        },
+        "after": {
+          "text": "Logic Apps Automation が基盤のモデル インフラを管理し、すぐに使える AI モデルをワークフローやエージェントで利用できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Logic Apps Automation 内で、モデルの準備なしに AI をワークフローやエージェントへ追加できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "AI の推論と決定論的なワークフロー アクションを組み合わせ、課題の仕分けや要約、運用分析などを自動化できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "Logic Apps Automation 側が基盤のモデル インフラを管理する", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Logic Apps Automation 自体がプレビュー機能で、Azure プレビューの使用条件に従う", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction", "locator": "Note", "retrievedAt": "2026-12-14T08:00:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "動的に次の手順を選ぶ業務か（Automation）、固定手順か（Standard / 従量課金）を見極める", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/compare-automation-services", "locator": "シナリオに基づいて自動化プラットフォームを選択する", "retrievedAt": "2026-12-14T08:00:00Z" }] },
+            { "text": "まず検証用ワークフローで、課題の仕分けや要約など小さな用途から試す", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "logic-apps-automation", "term": "Azure Logic Apps Automation", "type": "product", "oneLine": { "text": "実行時に適応する、動的な AI 駆動型ワークフローを構築するための自動化サービス（プレビュー）。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction", "locator": "冒頭", "retrievedAt": "2026-12-14T08:00:00Z" }] } },
+        { "termKey": "agent", "term": "エージェント", "type": "term", "oneLine": { "text": "ワークフロー内で、ツールを呼び出してタスクを進める AI エージェント。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction", "locator": "重要な概念と用語", "retrievedAt": "2026-12-14T08:00:00Z" }] } },
+        { "termKey": "workflow", "term": "ワークフロー", "type": "term", "oneLine": { "text": "常にイベント トリガーで始まる一連のタスク。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction", "locator": "重要な概念と用語", "retrievedAt": "2026-12-14T08:00:00Z" }] } },
+        { "termKey": "mcp", "term": "MCP", "type": "term", "oneLine": { "text": "Model Context Protocol。エージェントとツールをつなぐ AI プロトコルの一つ。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/compare-automation-services", "locator": "AI の深さ", "retrievedAt": "2026-12-14T08:00:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-14T08:00:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=580554",
+        "learn": [
+          { "title": "Azure Logic Apps Automation とは (プレビュー)", "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction", "locale": "ja-jp" },
+          { "title": "Logic Apps Automation と他の自動化プラットフォームの比較 (プレビュー)", "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/compare-automation-services", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "Logic Apps Standard や従量課金とどう使い分けますか？",
+            "a": "実行ごとに手順が変わる業務は Automation、手順が安定し予測可能な業務は Standard または従量課金が向きます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/compare-automation-services" }]
+          },
+          {
+            "q": "本番で使っても大丈夫ですか？",
+            "a": "Logic Apps Automation はプレビュー機能で、Azure プレビューの使用条件に従います。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/logic-apps/automation/dynamic-workflow-automation-introduction" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
