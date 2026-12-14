@@ -1,0 +1,121 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["580768"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-14T00:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "580768",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Azure SRE Agent の Slack 連携（プライベート プレビュー）",
+        "subtitleJa": "Slack の障害対応チャンネルからエージェントに調査を依頼できるようになります",
+        "en": "Private Preview: Slack integration for Azure SRE Agent"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Private Preview", "year": 2026, "month": "November" }],
+        "status": "In development",
+        "products": ["Azure SRE Agent"],
+        "categories": ["ai"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "インシデント対応を Slack で行っている **Azure SRE Agent の利用者**", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "ツールを切り替えずに、Slack 上でエージェントの調査結果を共有できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "Slack で障害対応をしているなら、プレビューの案内を確認", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "対応メンバーが普段使う Slack のチャンネルでエージェントをメンションし、調査の開始や追加の依頼ができ、結果も同じ会話で受け取れる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "エージェントをメンションして調査を開始・追加依頼できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "調査結果は同じ会話に返り、対応チーム全体が追従できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "提供形態はプライベート プレビュー（2026 年 11 月、開発中）", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            {
+              "text": "現行でも MCP コネクタ等で Slack などの SaaS サービスに接続可能",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/faq", "locator": "統合機能 / VNet なしでできること", "retrievedAt": "2026-12-14T08:40:00Z" }]
+            }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "障害対応の主な窓口が Slack か確認し、参加可否を検討する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "termKey": "azure-sre-agent", "term": "Azure SRE Agent", "type": "product",
+          "oneLine": { "text": "インシデントの調査やトラブルシューティング、修復の自動化を支援する AI サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/faq", "locator": "サービスの概要", "retrievedAt": "2026-12-14T08:40:00Z" }] }
+        },
+        {
+          "termKey": "mcp", "term": "MCP", "type": "term",
+          "oneLine": { "text": "カスタム ツールや API をエージェントにつなぐための Model Context Protocol。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/faq", "locator": "統合機能", "retrievedAt": "2026-12-14T08:40:00Z" }] }
+        },
+        {
+          "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label",
+          "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-14T08:40:00Z" }] }
+        }
+      ],
+      "region": {
+        "stamp": "japan-none",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "Azure SRE Agent 本体の提供先は Sweden Central / East US 2 / Australia East。デプロイ後は全リージョンのリソースを調査できる",
+        "evidence": [
+          { "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/faq", "locator": "リージョン別の提供状況", "retrievedAt": "2026-12-14T08:40:00Z" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "日本リージョンで使えますか？",
+            "a": "Azure SRE Agent は現在 Sweden Central、East US 2、Australia East で利用できます。デプロイ後は全リージョンのリソースを調査できます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/faq" }]
+          },
+          {
+            "q": "エージェントの作成に必要な権限は？",
+            "a": "サブスクリプションの所有者またはユーザー アクセス管理者の権限と、Microsoft.App リソース プロバイダーの登録が必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/faq" }]
+          },
+          {
+            "q": "データは AI モデルの学習に使われますか？",
+            "a": "いいえ。Azure SRE Agent はデータを AI モデルのトレーニングに使用しません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/faq" }]
+          }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=580768",
+        "learn": [{ "title": "Azure SRE エージェントの一般的な FAQ", "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/faq", "locale": "ja-jp" }]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
