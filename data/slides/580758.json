@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["580758"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-14T08:30:00Z"
+  },
+  "slides": [
+    {
+      "key": "580758",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Azure SRE Agent が A2A プロトコルに対応",
+        "subtitleJa": "他チームのエージェントへ調査を引き継げます。権限は各エージェントのまま（パブリック プレビュー）",
+        "en": "Public Preview: Agent-to-Agent (A2A) protocol support in Azure SRE Agent"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure SRE Agent"],
+        "categories": ["ai"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "複数チームで **Azure SRE Agent** を運用している管理者・SRE", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "チームをまたぐ調査を、1 つの調査の流れの中で他のエージェントに依頼できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "評価向け。呼び出し先と受け入れ元の設定を管理者が検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "pricing": {
+        "kind": "paid",
+        "text": "SRE Agent は AAU で課金（常時稼働は 4 AAU／エージェント時間、加えてアクティブ フローの従量）",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/pricing-billing", "locator": "常時稼働フロー / アクティブ フロー", "retrievedAt": "2026-12-14T08:30:00Z" }]
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "SRE エージェントが他のエージェントへタスクを渡し、他のエージェントからのタスクも受けられる。各エージェントは自チームの権限を保つ",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "できること", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "他のエージェントへタスクを渡し、結果を同じ調査に取り込める", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "例: アプリ チームのエージェントが DB チームのエージェントにクエリ性能の確認を依頼", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "A2A は、エージェント同士が探索・連携するためのオープン プロトコル", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/agent-framework/journey/agent-to-agent", "locator": "冒頭", "retrievedAt": "2026-12-14T08:30:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制御と安全性", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "呼び出せるエージェントは管理者が決定。受信側は同一 Entra テナントの呼び出し元を承認", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "接続はマネージド ID を使用。リモート側に呼び出し元のツール・権限は渡らない", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "要求を処理するカスタム エージェントを選択できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "引き継ぎたいチーム間の調査を洗い出し、呼び出し先と承認する呼び出し元を検証環境で試す", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" },
+            { "text": "パブリック プレビューは、明記がない限り本番ワークロード向けではない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-14T08:30:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-sre-agent", "term": "Azure SRE Agent", "type": "product", "oneLine": { "text": "インシデントの調査や運用タスクの自動化を支援する、AI を利用したサービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/overview", "locator": "冒頭", "retrievedAt": "2026-12-14T08:30:00Z" }] } },
+        { "termKey": "a2a", "term": "A2A（Agent-to-Agent）", "type": "feature", "oneLine": { "text": "エージェント同士が互いを探索し、メッセージを交換してタスクを連携するためのオープン プロトコル。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/agent-framework/journey/agent-to-agent", "locator": "冒頭", "retrievedAt": "2026-12-14T08:30:00Z" }] } },
+        { "termKey": "custom-agent", "term": "カスタム エージェント", "type": "feature", "oneLine": { "text": "特定の運用領域に特化した、オンデマンドで呼び出せるスペシャリスト エージェント。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/sub-agents", "locator": "冒頭", "retrievedAt": "2026-12-14T08:30:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、すべての Azure 利用者が評価とフィードバックのために使える段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-14T08:30:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "Azure SRE Agent は東日本・西日本を含むリージョンにデプロイ可能（A2A 固有の制限の記載はない）",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/supported-regions", "locator": "対応リージョン", "retrievedAt": "2026-12-14T08:30:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=580758",
+        "learn": [
+          { "title": "Azure SRE エージェントの概要", "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/overview", "locale": "ja-jp" },
+          { "title": "Azure SRE エージェントにおけるカスタム エージェント", "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/sub-agents", "locale": "ja-jp" },
+          { "title": "Azure SRE エージェントの価格と課金", "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/pricing-billing", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "日本リージョンで使えますか？",
+            "a": "Azure SRE Agent は東日本・西日本のリージョンにデプロイできます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/supported-regions", "locator": "対応リージョン", "retrievedAt": "2026-12-14T08:30:00Z" }]
+          },
+          {
+            "q": "費用はどのくらいかかりますか？",
+            "a": "SRE Agent は AAU で課金され、常時稼働は 4 AAU／エージェント時間、加えて作業量に応じたアクティブ フローがかかります。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/pricing-billing", "locator": "常時稼働フロー", "retrievedAt": "2026-12-14T08:30:00Z" }]
+          },
+          {
+            "q": "本番で使ってよいですか？",
+            "a": "パブリック プレビューは、特に明記がない限り本番ワークロード向けではなく、SLA も通常ありません。まず評価での利用を想定します。",
+            "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-14T08:30:00Z" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
