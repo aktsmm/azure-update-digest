@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["581145"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-14T09:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "581145",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Azure Compute Spot plus がパブリック プレビューに",
+        "subtitleJa": "Spot VM の強化ティア。60 分の実行目標と、より早い退避・リバランス通知を提供",
+        "en": "Public Preview: Azure Compute Spot plus"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Virtual Machines"],
+        "categories": ["compute"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "中断を許容できる処理に **Azure Spot VM** を使っている／検討している方", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "標準の Spot より実行の予測しやすさが上がり、中断への対応時間も増える", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "評価したい場合のみ、サブスクリプションの機能登録とデプロイを行う", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/spot-plus-public-preview-azure-compute-technical", "locator": "概要", "retrievedAt": "2026-12-14T09:05:00Z" }] }
+      },
+      "pricing": {
+        "kind": "paid",
+        "text": "Spot plus は標準の Spot より割高だが、従量課金制を大きく下回る。最初の 60 分以内に Azure が削除した VM の使用料金は請求されない",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/spot-plus-public-preview-azure-compute-technical", "locator": "透明性の高い価格とコストの可視化", "retrievedAt": "2026-12-14T09:05:00Z" }]
+      },
+      "beforeAfter": {
+        "before": { "text": "標準の Spot は最小ランタイムの目標がなく、削除通知は最大 30 秒前", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/spot-plus-public-preview-azure-compute-technical", "locator": "Spot と Spot Plus の違い", "retrievedAt": "2026-12-14T09:05:00Z" }] },
+        "after": { "text": "Spot plus は少なくとも 60 分の実行を努力目標とし、最大 2 分前の削除通知とリバランス通知を提供する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/spot-plus-public-preview-azure-compute-technical", "locator": "主な Spot Plus 機能", "retrievedAt": "2026-12-14T09:05:00Z" }] }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Spot VM の強化ティア。中断容認ワークロード向けに、ランタイムの一貫性と早い通知を提供", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/spot-plus-public-preview-azure-compute-technical", "locator": "冒頭", "retrievedAt": "2026-12-14T09:05:00Z" }] },
+            { "text": "削除通知は 30 秒〜2 分、リバランス通知は通常 30 秒〜15 分前（リスク上昇の早期シグナル）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/spot-plus-public-preview-azure-compute-technical", "locator": "Spot と Spot Plus の違い", "retrievedAt": "2026-12-14T09:05:00Z" }] },
+            { "text": "単一インスタンス VM と、Flexible / Uniform の Virtual Machine Scale Sets に対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/spot-plus-public-preview-azure-compute-technical", "locator": "使い慣れたデプロイ サーフェス", "retrievedAt": "2026-12-14T09:05:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "60 分の実行は努力目標で、引き続き削除される可能性がある", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/spot-plus-public-preview-azure-compute-technical", "locator": "Spot と Spot Plus の違い", "retrievedAt": "2026-12-14T09:05:00Z" }] },
+            { "text": "事前に Microsoft.Compute/SpotPlus の機能登録と、リソース プロバイダーの登録が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/spot-plus-public-preview-azure-compute-technical", "locator": "概要", "retrievedAt": "2026-12-14T09:05:00Z" }] },
+            { "text": "SpotPlus 優先度でのデプロイは API バージョン 2026-04-01 以降が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/spot-plus-public-preview-azure-compute-technical", "locator": "概要", "retrievedAt": "2026-12-14T09:05:00Z" }] }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "スケジュール イベントでリバランス シグナルを監視し、チェックポイントやドレインの処理を検証する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/spot-plus-public-preview-azure-compute-technical", "locator": "概要", "retrievedAt": "2026-12-14T09:05:00Z" }] },
+            { "text": "標準 Spot と料金・実行時間・通知の差を比べ、ワークロードに合うか確認する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-spot-vm", "term": "Azure Spot Virtual Machines", "type": "product", "oneLine": { "text": "未使用の容量を大幅に安く使える VM。Azure が容量を必要とすると削除される。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/spot-vms", "locator": "冒頭", "retrievedAt": "2026-12-14T09:05:00Z" }] } },
+        { "termKey": "spot-plus", "term": "Spot plus", "type": "term", "oneLine": { "text": "Spot VM の強化レベル。実行時間の目標と早い削除シグナルを提供する。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/spot-vms", "locator": "冒頭", "retrievedAt": "2026-12-14T09:05:00Z" }] } },
+        { "termKey": "eviction", "term": "削除（エビクション）", "type": "term", "oneLine": { "text": "Azure が容量を回収するために Spot VM を停止または削除すること。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/spot-vms", "locator": "排除ポリシー", "retrievedAt": "2026-12-14T09:05:00Z" }] } },
+        { "termKey": "vmss", "term": "Virtual Machine Scale Sets", "type": "product", "oneLine": { "text": "複数の VM をまとめて管理するスケール セット。Flexible と Uniform の 2 つのオーケストレーションがある。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/spot-plus-public-preview-azure-compute-technical", "locator": "使い慣れたデプロイ サーフェス", "retrievedAt": "2026-12-14T09:05:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-14T09:05:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=581145",
+        "learn": [
+          { "title": "Azure スポット プラス VM: パブリック プレビュー", "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/spot-plus-public-preview-azure-compute-technical", "locale": "ja-jp" },
+          { "title": "Azure Spot Virtual Machines", "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/spot-vms", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "標準の Spot と何が違いますか？",
+            "a": "Spot plus は 60 分以上の実行を努力目標とし、削除通知は 30 秒〜2 分です。標準の Spot は最小ランタイムの目標がなく、通知は最大 30 秒です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/spot-plus-public-preview-azure-compute-technical" }]
+          },
+          {
+            "q": "料金はどうなりますか？",
+            "a": "標準の Spot より高く、従量課金制を大きく下回ります。最初の 60 分以内に Azure が削除した場合、その VM の使用料金は請求されません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/spot-plus-public-preview-azure-compute-technical" }]
+          },
+          {
+            "q": "使い始めるには何が必要ですか？",
+            "a": "Microsoft.Compute/SpotPlus の機能登録と、Microsoft.Compute / Microsoft.Resources プロバイダーの登録が必要です。SpotPlus 優先度で API バージョン 2026-04-01 以降を使ってデプロイします。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/spot-plus-public-preview-azure-compute-technical" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
