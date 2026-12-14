@@ -1,0 +1,168 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579440"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-14T07:30:00Z"
+  },
+  "slides": [
+    {
+      "key": "579440",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Azure Functions のマネージド コネクタが一般提供（GA）に",
+        "subtitleJa": "Microsoft 365 や SaaS のイベントを、Functions のトリガーとして扱えます",
+        "en": "Generally Available: Managed Connectors in Azure Functions"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Logic Apps"],
+        "categories": ["integration", "iot"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "**Azure Functions** で Microsoft 365 や SaaS と連携するアプリを作る開発者", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "認証・Webhook・再試行を Azure 側に任せ、業務ロジックに集中できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "外部サービス連携のイベント駆動アプリを作るときに検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "pricing": {
+        "kind": "paid",
+        "text": "Functions の通常料金に加え、Connector Namespace は別の従量課金",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/azure/azure-functions/functions-connectors-overview", "locator": "Support / Pricing", "retrievedAt": "2026-12-14T07:30:00Z" }]
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "Azure Connector Namespace のマネージド コネクタを、Functions のトリガーと SDK から直接使える。既存のトリガーやバインドとも併用できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "コネクタ トリガー: 外部サービスのイベントで関数を起動",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/azure-functions/functions-connectors-overview", "locator": "How connectors enhance Functions", "retrievedAt": "2026-12-14T07:30:00Z" }]
+            },
+            {
+              "text": "SDK アクション: 型付き SDK クライアントでコネクタ操作を呼び出す",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/azure-functions/functions-connectors-overview", "locator": "How connectors enhance Functions", "retrievedAt": "2026-12-14T07:30:00Z" }]
+            },
+            {
+              "text": "配信方式は Webhook とポーリングから選択でき、自動スケールに対応",
+              "origin": "mrc", "assertion": "fact", "verification": "source-only"
+            }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "設定の流れ（ポータル）", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "Connector Namespace を作成し、ポータルの [Triggers] → [Create] でコネクタとイベントを選択",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/azure-functions/functions-bindings-connector-trigger", "locator": "Webhook mode / Portal", "retrievedAt": "2026-12-14T07:30:00Z" }]
+            },
+            {
+              "text": "接続を作成（外部サービスで 1 回認証）し、送信先に Azure Functions と配信方式を指定して作成",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/azure-functions/functions-bindings-connector-trigger", "locator": "Polling mode", "retrievedAt": "2026-12-14T07:30:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "言語: .NET 10 / 11（isolated）、Python 3.13 以降、Node.js 24 以降。Java・PowerShell・Go は非対応",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/azure-functions/functions-connectors-overview", "locator": "Support", "retrievedAt": "2026-12-14T07:30:00Z" }]
+            },
+            {
+              "text": "ホスティング: Flex Consumption（推奨）、Premium、Dedicated、Container Apps",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/azure-functions/functions-connectors-overview", "locator": "Support", "retrievedAt": "2026-12-14T07:30:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "似た機能との違い", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "HTTP・タイマー・キュー・Service Bus・Event Grid・Durable Functions などの従来トリガーと併用できる",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/azure-functions/functions-connectors-overview", "locator": "How connectors enhance Functions", "retrievedAt": "2026-12-14T07:30:00Z" }]
+            },
+            {
+              "text": "SDK モデルが未提供のコネクタは HTTP エンドポイントとして呼び出せる",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/azure-functions/functions-connectors-overview", "locator": "Connector SDK actions", "retrievedAt": "2026-12-14T07:30:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "新着メール、SharePoint のファイル追加、Salesforce の更新などをきっかけに処理する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/azure-functions/functions-bindings-connector-trigger", "locator": "冒頭", "retrievedAt": "2026-12-14T07:30:00Z" }]
+            },
+            {
+              "text": "ポーリングは関数アプリのマネージド ID に接続へのアクセス ポリシーが必要",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/azure/azure-functions/functions-bindings-connector-trigger", "locator": "Polling authentication", "retrievedAt": "2026-12-14T07:30:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-functions", "term": "Azure Functions", "type": "product", "oneLine": { "text": "イベントに応じてコードを実行できる、サーバーレスのコンピューティング サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/azure-functions/functions-overview", "locator": "冒頭", "retrievedAt": "2026-12-14T07:30:00Z" }] } },
+        { "termKey": "managed-connector", "term": "マネージド コネクタ", "type": "feature", "oneLine": { "text": "外部サービスの API を包み、認証・Webhook・再試行などを代行する仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/azure-functions/functions-connectors-overview", "locator": "冒頭", "retrievedAt": "2026-12-14T07:30:00Z" }] } },
+        { "termKey": "connector-namespace", "term": "Azure Connector Namespace", "type": "product", "oneLine": { "text": "マネージド コネクタの接続やトリガー構成を管理する Azure のリソース。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/azure-functions/functions-bindings-connector-trigger", "locator": "冒頭", "retrievedAt": "2026-12-14T07:30:00Z" }] } },
+        { "termKey": "webhook-polling", "term": "Webhook / ポーリング", "type": "term", "oneLine": { "text": "Webhook は Namespace が関数へイベントを送り、ポーリングは関数側が取りに行く方式。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/azure-functions/functions-bindings-connector-trigger", "locator": "Delivery modes", "retrievedAt": "2026-12-14T07:30:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-14T07:30:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579440",
+        "learn": [
+          { "title": "Azure Functions でマネージド コネクタを使用する", "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-connectors-overview", "locale": "ja-jp" },
+          { "title": "Azure Functions 向けコネクタ 拡張の概要", "url": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-bindings-connector", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "どの言語・ホスティング プランで使えますか？",
+            "a": ".NET 10/11 isolated、Python 3.13 以降、Node.js 24 以降で、Flex Consumption・Premium・Dedicated・Container Apps に対応します。Java などは非対応です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/azure-functions/functions-connectors-overview", "locator": "Support", "retrievedAt": "2026-12-14T07:30:00Z" }]
+          },
+          {
+            "q": "費用はどうなりますか？",
+            "a": "Functions の通常料金と関連リソース（Storage、Application Insights など）の料金がかかり、Connector Namespace は別の従量課金です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/azure-functions/functions-connectors-overview", "locator": "Support / Pricing", "retrievedAt": "2026-12-14T07:30:00Z" }]
+          },
+          {
+            "q": "既存の関数に追加できますか？",
+            "a": "既存の HTTP・タイマー・キューなどのトリガーやバインドと併用できるため、新規・既存のアプリに段階的に追加できます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/azure-functions/functions-connectors-overview", "locator": "How connectors enhance Functions", "retrievedAt": "2026-12-14T07:30:00Z" }, { "url": "https://azure.microsoft.com/updates?id=579440" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
