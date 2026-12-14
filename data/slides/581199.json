@@ -1,0 +1,104 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["581199"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-14T09:50:00Z"
+  },
+  "slides": [
+    {
+      "key": "581199",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "第 5 世代 AMD EPYC 搭載の Azure 機密 VM（DCasv7 / ECasv7 シリーズ）",
+        "subtitleJa": "AMD SEV-SNP でホストからも VM を分離（プライベート プレビュー）",
+        "en": "Private Preview: Azure confidential VMs on 5th Gen AMD EPYC processors (DCasv7 and ECasv7 series)"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Private Preview", "year": 2026, "month": "November" }],
+        "status": "In development",
+        "products": ["Virtual Machines"],
+        "categories": ["compute"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "機密性や規制対応が必要なワークロードを動かす **Azure Virtual Machines の利用者**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "コード変更なしで、機密データを処理中も保護できる次世代 VM を評価できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "プライベート プレビューは招待制で、本番ワークロード向けではない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Private preview", "retrievedAt": "2026-12-14T09:50:00Z" }] }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "第 5 世代 AMD EPYC と AMD SEV-SNP を搭載した DCasv7 / ECasv7 系の機密 VM シリーズがプライベート プレビューで登場",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "対象シリーズ: DCasv7、DCadsv7、DCalsv7、DCaldsv7、ECasv7、ECadsv7", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "汎用・低メモリ・メモリ最適化のサイズを、ローカル ディスクの有無を選んで利用できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "各 VM をハイパーバイザー、ホスト運用者、他のテナントからハードウェアで分離する", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "プライベート プレビューは招待制で、機能が大きく変わる可能性があり、SLA は通常ない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Private preview", "retrievedAt": "2026-12-14T09:50:00Z" }] },
+            { "text": "機密 VM は、非機密 VM からのサイズ変更はできない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/confidential-computing/virtual-machine-options", "locator": "サイズ変更中", "retrievedAt": "2026-12-14T09:50:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "機密 OS ディスク暗号化の要否や、利用中の OS が対応しているかを現行シリーズで先に確認する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "confidential-vm", "term": "機密 VM", "type": "product", "oneLine": { "text": "ワークロードと仮想化スタックの間にハードウェアで境界を作り、VM の状態を保護する VM。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/confidential-computing/confidential-vm-overview", "locator": "冒頭", "retrievedAt": "2026-12-14T09:50:00Z" }] } },
+        { "termKey": "amd-sev-snp", "term": "AMD SEV-SNP", "type": "term", "oneLine": { "text": "AMD ベースの機密 VM が使う高信頼実行環境 (TEE) の技術。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/confidential-computing/virtual-machine-options", "locator": "冒頭", "retrievedAt": "2026-12-14T09:50:00Z" }] } },
+        { "termKey": "tee", "term": "高信頼実行環境 (TEE)", "type": "term", "oneLine": { "text": "AMD と Intel が提供する、機密 VM を支えるハードウェア側の保護環境。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/confidential-computing/virtual-machine-options", "locator": "冒頭", "retrievedAt": "2026-12-14T09:50:00Z" }] } },
+        { "termKey": "label-private-preview", "term": "Private preview", "type": "label", "oneLine": { "text": "限られた顧客が正式リリース前に機能を評価する、招待制の段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Private preview", "retrievedAt": "2026-12-14T09:50:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=581199",
+        "learn": [
+          { "title": "Azure 機密 VM のオプション", "url": "https://learn.microsoft.com/ja-jp/azure/confidential-computing/virtual-machine-options", "locale": "ja-jp" },
+          { "title": "Azure の機密 VM について", "url": "https://learn.microsoft.com/ja-jp/azure/confidential-computing/confidential-vm-overview", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "プライベート プレビューは誰でも使えますか？",
+            "a": "招待制で、限られた顧客が対象です。本番ワークロード向けではなく、通常 SLA もありません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure" }]
+          },
+          {
+            "q": "既存の VM を機密 VM にできますか？",
+            "a": "非機密 VM を機密 VM にサイズ変更することはできません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/confidential-computing/virtual-machine-options" }]
+          },
+          {
+            "q": "アプリのコード変更は必要ですか？",
+            "a": "コードを変更せずに機密性の高い規制対象ワークロードを移行できると案内されています。",
+            "evidence": [{ "url": "https://azure.microsoft.com/updates?id=581199" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
