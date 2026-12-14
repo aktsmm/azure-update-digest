@@ -1,0 +1,107 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["581140"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-14T09:10:00Z"
+  },
+  "slides": [
+    {
+      "key": "581140",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Azure Database for MySQL のサーバー名変更が一般提供（GA）に",
+        "subtitleJa": "サーバーを作り直さず、データ移行もせずに名前を変更できます（ほぼダウンタイムなし）",
+        "en": "Generally Available: Rename Server in Azure Database for MySQL"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure Database for MySQL"],
+        "categories": ["databases"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "**Azure Database for MySQL** のサーバー名を変更したい運用担当者", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "再作成やデータ移行なしで、一貫した名前付けに揃えられる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "名前の変更が必要な場合に利用を検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": { "text": "既存サーバーの名前を、再作成・データ移行・アプリの中断なしに更新できる。新しいホスト名へほぼダウンタイムなしで移行できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "新規サーバー作成・データ移行・バックアップ復元をせず、既存サーバーの名前を変更する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/mysql/flexible-server/concept-servers", "locator": "サーバーの名前を変更する", "retrievedAt": "2026-12-14T09:10:00Z" }] },
+            { "text": "既存のサーバーとデータを保持したまま、ダウンタイムがほぼゼロになる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/mysql/flexible-server/concept-servers", "locator": "サーバーの名前を変更する", "retrievedAt": "2026-12-14T09:10:00Z" }] }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "設定の流れ（Azure portal）", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "[概要] → [名前の変更] を選択し、新しいサーバー名を入力して内容を確認、操作を確定", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/mysql/flexible-server/how-to-manage-server-portal", "locator": "サーバーの名前を変更する", "retrievedAt": "2026-12-14T09:10:00Z" }] },
+            { "text": "[要点] の [エンドポイント] 横の [変更] からも名前変更できる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/mysql/flexible-server/how-to-manage-server-portal", "locator": "サーバーの名前を変更する", "retrievedAt": "2026-12-14T09:10:00Z" }] }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "Burstable コンピューティング レベルのサーバーは名前変更に非対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/mysql/flexible-server/concept-servers", "locator": "サーバーの名前を変更する", "retrievedAt": "2026-12-14T09:10:00Z" }] },
+            { "text": "CMK 暗号化・Entra 認証・Private Link・リーダー エンドポイント構成済みは非対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/mysql/flexible-server/how-to-manage-server-portal", "locator": "Limitations", "retrievedAt": "2026-12-14T09:10:00Z" }] }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "似た機能との違い", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "再作成・移行・復元が必要な従来の方法に対し、既存サーバーをそのまま改名できる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/mysql/flexible-server/concept-servers", "locator": "サーバーの名前を変更する", "retrievedAt": "2026-12-14T09:10:00Z" }] }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "命名規則の標準化や、開発・テスト・運用環境の変更管理に役立つ", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/mysql/flexible-server/concept-servers", "locator": "サーバーの名前を変更する", "retrievedAt": "2026-12-14T09:10:00Z" }] },
+            { "text": "読み取りレプリカが複数あると、完了まで時間がかかる場合がある（通常は数分以内）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/mysql/flexible-server/concept-servers", "locator": "サーバーの名前を変更する", "retrievedAt": "2026-12-14T09:10:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "mysql-flexible", "term": "Azure Database for MySQL", "type": "product", "oneLine": { "text": "MySQL コミュニティ版が動作する、フル マネージドのデータベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/mysql/flexible-server/concept-servers", "locator": "冒頭", "retrievedAt": "2026-12-14T09:10:00Z" }] } },
+        { "termKey": "server-rename", "term": "サーバー名の変更", "type": "feature", "oneLine": { "text": "既存サーバーを作り直さずに、サーバー名を更新できる機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/mysql/flexible-server/concept-servers", "locator": "サーバーの名前を変更する", "retrievedAt": "2026-12-14T09:10:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-14T09:10:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "サーバー名変更に固有のリージョン制限は確認できず、Azure Database for MySQL は Japan East / Japan West で提供",
+        "evidence": [{ "url": "https://learn.microsoft.com/azure/mysql/flexible-server/overview", "locator": "Azure regions", "retrievedAt": "2026-12-14T09:10:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=581140",
+        "learn": [
+          { "title": "Azure Database for MySQL - フレキシブル サーバーでのサーバーの概念", "url": "https://learn.microsoft.com/ja-jp/azure/mysql/flexible-server/concept-servers", "locale": "ja-jp" },
+          { "title": "Azure portal を使用して Azure Database for MySQL を管理する", "url": "https://learn.microsoft.com/ja-jp/azure/mysql/flexible-server/how-to-manage-server-portal", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          { "q": "名前変更できないサーバーはありますか？", "a": "Burstable レベル、CMK・Entra 認証・Private Link・リーダー エンドポイント構成済みのサーバーは対象外です。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/mysql/flexible-server/concept-servers" }, { "url": "https://learn.microsoft.com/ja-jp/azure/mysql/flexible-server/how-to-manage-server-portal" }] },
+          { "q": "日本リージョンで使えますか？", "a": "Azure Database for MySQL は Japan East / Japan West で提供されています。", "evidence": [{ "url": "https://learn.microsoft.com/azure/mysql/flexible-server/overview" }] },
+          { "q": "名前変更にかかる時間は？", "a": "通常は数分以内に完了しますが、読み取りレプリカが複数あると時間がかかる場合があります。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/mysql/flexible-server/concept-servers" }] }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
