@@ -1,0 +1,118 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["581165"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-14T09:30:00Z"
+  },
+  "slides": [
+    {
+      "key": "581165",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Azure Linux 4.0 が VM / VM Scale Sets で一般提供（GA）に",
+        "subtitleJa": "Azure 向けに作られた Microsoft 製オープンソース Linux。追加の OS ライセンス費用なし",
+        "en": "Generally Available: Azure Linux 4.0"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "modifiedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure Linux"],
+        "categories": ["other"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "Azure VM / **VM Scale Sets で Linux を動かす方**、軽量でセキュアな OS を探している方", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "新しいカーネルとパッケージ群を備えた Azure 最適化 OS を、追加の OS ライセンス費用なしで使える", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "新規 VM や Linux の見直し時に評価", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "pricing": {
+        "kind": "free",
+        "text": "追加の OS ライセンス費用・サポート契約は不要（Azure コンピューティングに含まれる）",
+        "origin": "mrc", "assertion": "fact", "verification": "source-only",
+        "evidence": [{ "url": "https://azure.microsoft.com/updates?id=581165", "locator": "No additional OS licensing cost", "retrievedAt": "2026-12-14T09:30:00Z" }]
+      },
+      "beforeAfter": {
+        "after": { "text": "Linux カーネル 6.18 LTS、dnf5、glibc 2.42、OpenSSL 3.5、Python 3.14 を備えた Azure Linux 4.0 を VM / VM Scale Sets で本番利用できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み・特長", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Azure 向けに最適化した Linux 6.18 LTS カーネル。Hyper-V 連携、GPU / AI アクセラレーター対応を強化", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "Secure Boot、Trusted Launch、SELinux、カーネル強化。SBOM を公開（SLSA レベル 3 を目標）", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "クラウド用途に必要なパッケージのみを搭載し、攻撃対象領域を縮小", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "始め方", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Azure Marketplace の microsoftazurelinux パブリッシャーのイメージから VM を作成", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-linux/create-vm-azure-linux-4-0", "locator": "Azure Linux 4.0 VM を作成する", "retrievedAt": "2026-12-14T09:30:00Z" }] },
+            { "text": "ポータル、Azure CLI、ARM テンプレート、Terraform で作成可能。x86_64 の URN は microsoftazurelinux:azurelinux-4:4:latest", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-linux/azure-linux-vm-vmss-overview", "locator": "使用可能なイメージ", "retrievedAt": "2026-12-14T09:30:00Z" }] }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "Azure Linux 4.0 は第 2 世代 VM のみ対応。ARM64 は 4-arm64 の URN を使う", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-linux/azure-linux-vm-vmss-overview", "locator": "使用可能なイメージ", "retrievedAt": "2026-12-14T09:30:00Z" }] },
+            { "text": "既定の OS ディスク サイズは 5 GB。拡張は --os-disk-size-gb などで指定", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-linux/azure-linux-vm-vmss-overview", "locator": "ディスク サイズ", "retrievedAt": "2026-12-14T09:30:00Z" }] }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "関連する機能", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "コア イメージはそのまま、またはカスタム ビルドの出発点として利用。Image Customizer で自動化できる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-linux/azure-linux-vm-vmss-overview", "locator": "Azure Linux の概要", "retrievedAt": "2026-12-14T09:30:00Z" }] },
+            { "text": "コンテナー用に Base と distroless のイメージを Microsoft Container Registry で提供", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "単一ワークロードは個別の VM、需要に応じた自動スケールアウトは VM Scale Sets", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-linux/azure-linux-vm-vmss-overview", "locator": "Azure Linux の概要", "retrievedAt": "2026-12-14T09:30:00Z" }] },
+            { "text": "カーネルから CVE 対応まで Microsoft が管理し、毎月のセキュリティ更新を提供", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-linux", "term": "Azure Linux", "type": "product", "oneLine": { "text": "軽量でセキュリティが強化された、Azure ワークロード向けの Linux ディストリビューション。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-linux/azure-linux-vm-vmss-overview", "locator": "Azure Linux の概要", "retrievedAt": "2026-12-14T09:30:00Z" }] } },
+        { "termKey": "vm-vmss", "term": "Virtual Machine Scale Sets", "type": "product", "oneLine": { "text": "需要に応じて VM を自動的にスケールアウトできる仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-linux/azure-linux-vm-vmss-overview", "locator": "Azure Linux の概要", "retrievedAt": "2026-12-14T09:30:00Z" }] } },
+        { "termKey": "gen2", "term": "第 2 世代 VM", "type": "term", "oneLine": { "text": "Azure Linux 4.0 が対応する VM の世代（Gen2）。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-linux/azure-linux-vm-vmss-overview", "locator": "使用可能なイメージ", "retrievedAt": "2026-12-14T09:30:00Z" }] } },
+        { "termKey": "image-customizer", "term": "Image Customizer", "type": "feature", "oneLine": { "text": "Azure Linux イメージのカスタマイズを自動化するツール。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-linux/azure-linux-vm-vmss-overview", "locator": "Azure Linux の概要", "retrievedAt": "2026-12-14T09:30:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-14T09:30:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "Azure Virtual Machines / VM Scale Sets は基盤サービスとして全リージョンで提供される",
+        "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/reliability/availability-service-by-category", "locator": "Foundational services", "retrievedAt": "2026-12-14T09:30:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=581165",
+        "learn": [
+          { "title": "Azure VM と Virtual Machine Scale Sets に Azure Linux をデプロイする", "url": "https://learn.microsoft.com/ja-jp/azure/azure-linux/azure-linux-vm-vmss-overview", "locale": "ja-jp" },
+          { "title": "Azure Linux 4.0 を使用して Azure 仮想マシン (VM) を作成する", "url": "https://learn.microsoft.com/ja-jp/azure/azure-linux/create-vm-azure-linux-4-0", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          { "q": "どの VM で使えますか？", "a": "第 2 世代 VM のみ対応です。x86_64 と ARM64 のイメージがあり、汎用・メモリ最適化・GPU など多くの VM サイズで動作します。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-linux/azure-linux-vm-vmss-overview" }] },
+          { "q": "日本リージョンで使えますか？", "a": "VM と VM Scale Sets は基盤サービスとして全リージョンで提供される位置付けです。個別の VM サイズはリージョンごとにご確認ください。", "evidence": [{ "url": "https://learn.microsoft.com/en-us/azure/reliability/availability-service-by-category" }] },
+          { "q": "どうやって作成しますか？", "a": "Marketplace の microsoftazurelinux イメージを指定し、ポータル、CLI、ARM テンプレート、Terraform で作成できます。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-linux/create-vm-azure-linux-4-0" }] }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
