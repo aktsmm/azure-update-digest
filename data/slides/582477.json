@@ -1,0 +1,113 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["582477"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-14T07:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "582477",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "PostgreSQL 19 で AI 拡張スタックが利用可能に",
+        "subtitleJa": "azure_ai・pg_diskann・Apache AGE・pgvector が PostgreSQL 19 に対応（パブリック プレビュー）",
+        "en": "Public Preview: PostgreSQL 19 support for the AI extension stack on Azure Database for PostgreSQL"
+      },
+      "meta": {
+        "publishedJst": "2026-12-10",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "December" }],
+        "status": "In preview",
+        "products": ["Azure Database for PostgreSQL"],
+        "categories": ["databases", "ai", "ops-governance"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "**PostgreSQL 19 で** ベクトル検索・生成 AI・グラフ処理を使いたい Azure Database for PostgreSQL フレキシブル サーバーの利用者", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "AI モデル連携・埋め込み・ベクトル検索・グラフ処理を PostgreSQL 内で完結できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "PostgreSQL 19 を使う場合に、拡張機能の対応状況を確認して評価する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "azure_ai・pg_diskann・Apache AGE・pgvector を、PostgreSQL 19 の環境でも組み合わせて使える",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "対象は azure_ai・pg_diskann・Apache AGE・pgvector の 4 拡張機能", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "azure_ai は Azure OpenAI などの AI サービスの呼び出しを、データベース内から可能にする", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/azure-ai/generative-ai-azure-overview", "locator": "冒頭", "retrievedAt": "2026-12-14T07:00:00Z" }] },
+            { "text": "pg_diskann は DiskANN による効率的なベクトル検索、AGE はグラフ データベース機能を提供する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/extensions/concepts-extensions-versions", "locator": "pg_diskann / age", "retrievedAt": "2026-12-14T07:00:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "拡張機能は許可リストへの登録後、データベースごとに CREATE EXTENSION が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/extensions/how-to-use-pgvector", "locator": "拡張機能を有効にする", "retrievedAt": "2026-12-14T07:00:00Z" }] },
+            { "text": "pg_diskann v0.6.x は v0.5.x で作成したインデックスへの挿入と互換性がない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/extensions/how-to-use-pgdiskann", "locator": "インデックスのアップグレード", "retrievedAt": "2026-12-14T07:00:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "検証環境の PostgreSQL 19 で、使う拡張機能の動作とベクトル検索の性能を確認する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-database-for-postgresql", "term": "Azure Database for PostgreSQL", "type": "product", "oneLine": { "text": "データベース管理と構成設定を細かく制御できる、フル マネージドのデータベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/flexible-server/overview", "locator": "冒頭", "retrievedAt": "2026-12-14T07:00:00Z" }] } },
+        { "termKey": "pgvector", "term": "pgvector", "type": "term", "oneLine": { "text": "オープンソースのベクトル類似性検索を PostgreSQL に追加する拡張機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/extensions/how-to-use-pgvector", "locator": "冒頭", "retrievedAt": "2026-12-14T07:00:00Z" }] } },
+        { "termKey": "diskann", "term": "DiskANN", "type": "term", "oneLine": { "text": "あらゆる規模で効率的なベクトル検索を行う、スケーラブルな最近傍探索アルゴリズム。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/extensions/how-to-use-pgdiskann", "locator": "冒頭", "retrievedAt": "2026-12-14T07:00:00Z" }] } },
+        { "termKey": "embedding", "term": "埋め込み", "type": "term", "oneLine": { "text": "テキストや画像などの関連性を評価し、機械学習モデルがデータ間の類似性を扱えるようにする手法。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/extensions/how-to-use-pgvector", "locator": "埋め込み", "retrievedAt": "2026-12-14T07:00:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-14T07:00:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "Azure Database for PostgreSQL フレキシブル サーバー自体は東日本・西日本で提供。この更新に固有のリージョン制限の記載はない",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/flexible-server/overview", "locator": "Azure リージョン", "retrievedAt": "2026-12-14T07:00:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=582477",
+        "learn": [
+          { "title": "Azure Database for PostgreSQL フレキシブル サーバーにおける azure_ai 拡張機能", "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/azure-ai/generative-ai-azure-overview", "locale": "ja-jp" },
+          { "title": "DiskANN 拡張機能を有効にして使用する", "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/extensions/how-to-use-pgdiskann", "locale": "ja-jp" },
+          { "title": "pgvector を有効にして使用する", "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/extensions/how-to-use-pgvector", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "どの拡張機能が PostgreSQL 19 に対応しますか？",
+            "a": "azure_ai、pg_diskann、Apache AGE、pgvector の 4 つです。パブリック プレビューとして提供されます。",
+            "evidence": [{ "url": "https://azure.microsoft.com/updates?id=582477" }]
+          },
+          {
+            "q": "日本リージョンで使えますか？",
+            "a": "フレキシブル サーバー自体は東日本・西日本で提供されています。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/flexible-server/overview" }]
+          },
+          {
+            "q": "使い始めるのに必要な手順は？",
+            "a": "拡張機能を許可リストに追加し、対象データベースで CREATE EXTENSION を実行します。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/extensions/how-to-use-pgvector" }, { "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/azure-ai/generative-ai-azure-overview" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
