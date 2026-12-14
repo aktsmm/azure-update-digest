@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["580763"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-14T08:40:00Z"
+  },
+  "slides": [
+    {
+      "key": "580763",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Azure SRE Agent が Entra Agent ID と Agent 365 に対応",
+        "subtitleJa": "エージェント専用の ID を持たせ、Agent 365 から活動を監視できます（パブリック プレビュー）",
+        "en": "Public Preview: Microsoft Entra Agent ID and Agent 365 for Azure SRE Agent"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": [],
+        "categories": ["ai"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "Azure SRE Agent を使う、または管理する**セキュリティ / IT 管理者**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "SRE エージェントを他のエージェントと並べて可視化・統制できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "エージェントの ID 統制が必要なら、新規作成時に評価する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": { "text": "エージェントごとに Agent ID を持たせ、Azure ロールを割り当てて操作を本人名義で記録できる。Agent 365 で登録・監視もできる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "対応内容", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "管理 ID に加え、エージェントごとに Entra Agent ID を持てる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "Agent ID に Azure ロールを割り当てると、操作が Entra と Azure のログに本人名義で残る", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "Agent 365 のレジストリで確認し、Purview と Defender で活動を監視できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "既定では作成されず、作成時の [詳細設定] でオプトイン。UAMI は置き換わらない",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/agent-identity", "locator": "Microsoft Entra エージェント ID (プレビュー)", "retrievedAt": "2026-12-14T08:40:00Z" }]
+            },
+            {
+              "text": "スポンサー（ユーザー / M365 グループ / 動的グループ。セキュリティ グループは不可）が必要",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/set-up-entra-agent-id", "locator": "Prerequisites", "retrievedAt": "2026-12-14T08:40:00Z" }]
+            },
+            {
+              "text": "データが顧客の登録リージョンに送信される場合がある",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/set-up-entra-agent-id", "locator": "Important", "retrievedAt": "2026-12-14T08:40:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "プレビューのため、まず検証用エージェントで ID・監視の挙動を確認する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" },
+            {
+              "text": "設定すると Agent 365 のコンテンツ エクスポートが既定で有効。エージェント単位のオプトアウトなし",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/agent-identity", "locator": "Microsoft Entra エージェント ID (プレビュー)", "retrievedAt": "2026-12-14T08:40:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-sre-agent", "term": "Azure SRE Agent", "type": "product", "oneLine": { "text": "調査・インシデント対応・運用自動化を行う AI エージェント。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/data-privacy", "locator": "冒頭", "retrievedAt": "2026-12-14T08:40:00Z" }] } },
+        { "termKey": "entra-agent-id", "term": "Microsoft Entra Agent ID", "type": "feature", "oneLine": { "text": "エージェントを Entra で管理する ID。スポンサーやサインイン ログで統制できる。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/agent-identity", "locator": "Microsoft Entra エージェント ID (プレビュー)", "retrievedAt": "2026-12-14T08:40:00Z" }] } },
+        { "termKey": "agent-365", "term": "Microsoft Agent 365", "type": "product", "oneLine": { "text": "Purview や Defender との連携で、エージェントの活動を監視する仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/set-up-entra-agent-id", "locator": "冒頭", "retrievedAt": "2026-12-14T08:40:00Z" }] } },
+        { "termKey": "uami", "term": "ユーザー割り当てマネージド ID", "type": "term", "oneLine": { "text": "リソース グループ内の独立した ID で、RBAC ロールの割り当てに使う。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/agent-identity", "locator": "何が作成されるか", "retrievedAt": "2026-12-14T08:40:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-14T08:40:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=580763",
+        "learn": [
+          { "title": "Azure SRE エージェントのエージェント ID", "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/agent-identity", "locale": "ja-jp" },
+          { "title": "Microsoft Agent 365 統合用の Microsoft Entra エージェント ID を設定する", "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/set-up-entra-agent-id", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "Agent ID は自動で作られますか？既存の ID はどうなりますか？",
+            "a": "既定では作成されず、作成時の [詳細設定] でオプトインします。UAMI は置き換わらず、Azure アクセスには引き続き UAMI を使います。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/agent-identity" }]
+          },
+          {
+            "q": "設定に必要な前提は？",
+            "a": "SRE エージェント作成の権限と、スポンサーのオブジェクト ID が必要です。スポンサーはユーザー、Microsoft 365 グループ、動的グループで、セキュリティ グループは不可です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/set-up-entra-agent-id" }]
+          },
+          {
+            "q": "Agent 365 のデータはどこで処理されますか？",
+            "a": "プロンプトと応答は、サインアップ場所に応じた地域で処理・保存されます。日本の顧客は日本で処理・保存されます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/data-privacy" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
