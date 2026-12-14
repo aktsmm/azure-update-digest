@@ -1,0 +1,103 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["581135"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-14T09:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "581135",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Windows Server 2028 がパブリック プレビューに",
+        "subtitleJa": "次期 LTSC リリースの新機能を事前に評価できる",
+        "en": "Public Preview: Windows Server 2028"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": [],
+        "categories": ["other"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "Windows Server の導入を計画している**管理者・技術的な意思決定者**", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/windows-server/get-started/whats-new-windows-server-2028", "locator": "冒頭", "retrievedAt": "2026-12-14T09:00:00Z" }] },
+        "change": { "text": "リリース前に新機能を評価し、テストや展開計画に値するか見極められる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/windows-server/get-started/whats-new-windows-server-2028", "locator": "冒頭", "retrievedAt": "2026-12-14T09:00:00Z" }] },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "評価向けのプレリリース製品。リリース前に大幅に変更される可能性がある", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/windows-server/get-started/whats-new-windows-server-2028", "locator": "Important", "retrievedAt": "2026-12-14T09:00:00Z" }] }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "次期 LTSC の Windows Server 2028 を、セキュリティ・仮想化・ハイブリッド クラウド管理・ハイブリッド インテリジェンスの強化とともに評価できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの主な機能", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "PowerShell 7 を同梱。Windows PowerShell 5.1 も並行して利用できる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/windows-server/get-started/whats-new-windows-server-2028", "locator": "PowerShell 7", "retrievedAt": "2026-12-14T09:00:00Z" }] },
+            { "text": "Microsoft Entra ID 参加と Intune 管理。Azure Arc と同一サーバーで併用可能", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/windows-server/get-started/whats-new-windows-server-2028", "locator": "Windows Server 向け Microsoft Entra ID および Microsoft Intune 管理", "retrievedAt": "2026-12-14T09:00:00Z" }] },
+            { "text": "Server Core の既定でのセキュリティ強化、Gen2 VM のトラステッド起動、ReFS ブート", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/windows-server/get-started/whats-new-windows-server-2028", "locator": "Server Core は既定で安全", "retrievedAt": "2026-12-14T09:00:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "プレリリース製品で、情報はリリース前に大幅に変更される可能性がある", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/windows-server/get-started/whats-new-windows-server-2028", "locator": "Important", "retrievedAt": "2026-12-14T09:00:00Z" }] },
+            { "text": "トラステッド起動 VM は別サーバーへの移動、フェールオーバー クラスター、Hyper-V レプリカに未対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/windows-server/get-started/whats-new-windows-server-2028", "locator": "第 2 世代仮想マシンのトラステッド起動", "retrievedAt": "2026-12-14T09:00:00Z" }] },
+            { "text": "NVMe-oF はコマンドラインのみ。ReFS ブートは UEFI が必須で第 1 世代 VM は非対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/windows-server/get-started/whats-new-windows-server-2028", "locator": "NVMe over Fabrics / ReFS ブート", "retrievedAt": "2026-12-14T09:00:00Z" }] }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "Intune サーバー登録は既定でオフ。グループ ポリシーや Arc などと設定が競合しないよう注意", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/windows-server/get-started/whats-new-windows-server-2028", "locator": "Microsoft Entra ID および Microsoft Intune 管理", "retrievedAt": "2026-12-14T09:00:00Z" }] },
+            { "text": "ハード化された既定値は新規インストールのみが対象。まず非本番環境で検証する", "origin": "learn", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "windows-server-2028", "term": "Windows Server 2028", "type": "product", "oneLine": { "text": "Windows Server の次期 LTSC リリースで、現在プレビュー段階にある。", "origin": "mrc", "assertion": "fact", "verification": "source-only" } },
+        { "termKey": "ltsc", "term": "LTSC", "type": "term", "oneLine": { "text": "Long-Term Servicing Channel の略で、長期サービス提供のリリース チャネル。", "origin": "mrc", "assertion": "fact", "verification": "source-only" } },
+        { "termKey": "entra-id", "term": "Microsoft Entra ID", "type": "product", "oneLine": { "text": "サーバーが参加でき、サインインや条件付きアクセスに使う ID サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/windows-server/get-started/whats-new-windows-server-2028", "locator": "Microsoft Entra ID および Microsoft Intune 管理", "retrievedAt": "2026-12-14T09:00:00Z" }] } },
+        { "termKey": "azure-arc", "term": "Azure Arc", "type": "product", "oneLine": { "text": "サーバーのインフラ管理、監視、ガバナンスを提供するサービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/windows-server/get-started/whats-new-windows-server-2028", "locator": "Microsoft Entra ID および Microsoft Intune 管理", "retrievedAt": "2026-12-14T09:00:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-14T09:00:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=581135",
+        "learn": [{ "title": "Windows Server 2028 プレビューの新機能", "url": "https://learn.microsoft.com/ja-jp/windows-server/get-started/whats-new-windows-server-2028", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "本番環境で使ってよいですか？",
+            "a": "プレビューはリリース前の製品で、情報は大幅に変更される可能性があります。Microsoft は明示・黙示を問わず保証しないとされています。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/windows-server/get-started/whats-new-windows-server-2028" }]
+          },
+          {
+            "q": "プレビューで問題があったときの連絡先は？",
+            "a": "Microsoft サポートではなく、Windows Server Insiders コミュニティなどのフィードバック チャネルを利用するよう案内されています。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/windows-server/get-started/whats-new-windows-server-2028" }]
+          },
+          {
+            "q": "既存の PowerShell スクリプトは動かなくなりますか？",
+            "a": "PowerShell 7 が含まれますが、Windows PowerShell 5.1 も並行して利用できるため、強制的な移行なしで既存の自動化を使い続けられます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/windows-server/get-started/whats-new-windows-server-2028" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
