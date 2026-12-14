@@ -1,0 +1,113 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["580975"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-14T09:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "580975",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Azure SRE Agent が AWS と Google Cloud にネイティブ対応",
+        "subtitleJa": "組み込みコネクタでクラウドをまたいで調査（パブリック プレビュー）",
+        "en": "Public Preview: Native AWS and Google Cloud support in Azure SRE Agent"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure SRE Agent"],
+        "categories": ["ai"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "AWS / Google Cloud を併用し、**Azure SRE Agent** を使う運用・SRE チーム", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "キー管理なしで、Azure と他クラウドの運用情報をまとめて調査できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "マルチクラウド運用なら、検証環境で接続を試す", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "組み込みコネクタで AWS・Google Cloud に接続し、Azure と合わせて自然言語や自動化で調査できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "AWS IAM ロールと Google Cloud Workload Identity Federation で接続", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "AWS は複数アカウントを別接続、Google Cloud は1接続で複数プロジェクト", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "チャット、インシデント対応プラン、スケジュール タスク、ワークフローで利用", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "アクセスと操作は、各クラウドの IAM、実行モード、ツール承認で制御", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "コネクタの設定には、エージェントへの書き込み権限（SRE Agent Administrator）が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/sre-agent/connectors", "locator": "Who can configure connectors", "retrievedAt": "2026-12-14T09:00:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "監査は AWS CloudTrail / Google Cloud Audit Logs で確認可能（ログ設定時）", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "対象環境の権限は最小限にし、まず検証環境で調査を試す", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-sre-agent", "term": "Azure SRE Agent", "type": "product", "oneLine": { "text": "Azure や監視ツールに接続し、インシデントの調査と対応を支援するエージェント。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/overview", "locator": "概要", "retrievedAt": "2026-12-14T09:00:00Z" }] } },
+        { "termKey": "connector", "term": "コネクタ", "type": "term", "oneLine": { "text": "エージェントを外部システムへ接続し、データや操作を使えるようにする仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/sre-agent/connectors", "locator": "冒頭", "retrievedAt": "2026-12-14T09:00:00Z" }] } },
+        { "termKey": "run-mode", "term": "実行モード", "type": "term", "oneLine": { "text": "エージェントが緩和策を自動適用するか承認を待つかを決める設定。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/overview", "locator": "実行可能事項", "retrievedAt": "2026-12-14T09:00:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-14T09:00:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "Azure SRE Agent のデプロイ先として Japan East / Japan West が掲載されている",
+        "evidence": [{ "url": "https://learn.microsoft.com/azure/sre-agent/supported-regions", "locator": "Available regions", "retrievedAt": "2026-12-14T09:00:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=580975",
+        "learn": [
+          { "title": "Azure SRE エージェントの概要", "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/overview", "locale": "ja-jp" },
+          { "title": "Connectors in Azure SRE Agent", "url": "https://learn.microsoft.com/azure/sre-agent/connectors", "locale": "en-us" },
+          { "title": "Supported regions for Azure SRE Agent", "url": "https://learn.microsoft.com/azure/sre-agent/supported-regions", "locale": "en-us" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "日本リージョンで使えますか？",
+            "a": "Azure SRE Agent は Japan East / Japan West にデプロイできます。エージェントは単一リージョンに作成され、権限があれば他リージョンのリソースも扱えます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/sre-agent/supported-regions" }]
+          },
+          {
+            "q": "誰がコネクタを設定できますか？",
+            "a": "エージェントへの書き込み権限が必要で、SRE Agent Administrator が設定できます。Standard User と Reader は閲覧のみです。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/sre-agent/connectors" }]
+          },
+          {
+            "q": "エージェントが勝手に変更を実行しませんか？",
+            "a": "緩和策を自動適用するか承認を待つかは実行モードで決まります。レビュー モードでは管理者が承認します。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/sre-agent/overview" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
