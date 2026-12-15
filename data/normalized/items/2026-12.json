@@ -77,6 +77,82 @@
     {
       "availabilities": [
         {
+          "month": "December",
+          "ring": "General Availability",
+          "year": 2026
+        }
+      ],
+      "availabilityDates": {
+        "general": "2026-12",
+        "preview": null,
+        "privatePreview": null
+      },
+      "canonicalKey": "580100",
+      "categories": [
+        "storage",
+        "databases",
+        "ops-governance"
+      ],
+      "created": "2026-12-14T18:39:50.1564149Z",
+      "createdJst": "2026-12-15",
+      "description": "Azure Database for PostgreSQL now offers storage autogrow for Premium SSD v2, helping you accommodate growing data volumes without manually resizing storage or interrupting your workload. Unlike Premium SSD, which doubles storage capacity with each automatic increase, Premium SSD v2 lets you tune the percentage of currently allocated storage added during each growth event. This finer control helps you match capacity increases to your workload while reducing unnecessary overprovisioningYou can also define a maximum total storage size, giving you a clear upper limit on automatic capacity growth and greater control over storage spending. For example, you can configure storage to grow in 20% incrementally increasing up to a defined maximum of 4 TiB. Together, these settings let you automate storage expansion while keeping both individual increases and overall capacity within your defined limits.\n\nLearn more.  ",
+      "descriptionSource": "detail",
+      "detailState": "ok",
+      "fingerprint": "b7e616092122c0a8bd0d229d2682d02424f5f453dbd276cbd19d0864af80d0f6",
+      "history": [
+        {
+          "changedFields": [
+            "initial"
+          ],
+          "fetchedAt": "2026-12-15T15:16:44.765Z",
+          "fingerprint": "f7e7b876ade977fd822bca2e6d6ae0a82a93bd3a214ac5e8d1d73b38ca79b9e7",
+          "modifiedAfter": "2026-12-14T18:39:50.1564149Z",
+          "modifiedBefore": null,
+          "rawRef": "20261215T151644765Z_list_sweep_o0.json#580100"
+        },
+        {
+          "changedFields": [],
+          "fetchedAt": "2026-12-15T15:16:50.403Z",
+          "fingerprint": "b7e616092122c0a8bd0d229d2682d02424f5f453dbd276cbd19d0864af80d0f6",
+          "modifiedAfter": "2026-12-14T18:39:50.1564149Z",
+          "modifiedBefore": "2026-12-14T18:39:50.1564149Z",
+          "rawRef": "20261215T151650403Z_detail_580100.json#580100"
+        }
+      ],
+      "ids": [
+        "580100"
+      ],
+      "importance": {
+        "level": "notable",
+        "reasons": [
+          "ga-ring",
+          "ga-title"
+        ],
+        "score": 5,
+        "topics": [
+          "ga"
+        ]
+      },
+      "latestId": "580100",
+      "modified": "2026-12-14T18:39:50.1564149Z",
+      "modifiedJst": "2026-12-15",
+      "productCategories": [
+        "Databases",
+        "Hybrid + multicloud"
+      ],
+      "products": [
+        "Azure Database for PostgreSQL"
+      ],
+      "sourceUrl": "https://azure.microsoft.com/updates?id=580100",
+      "status": "Launched",
+      "tags": [
+        "Feature"
+      ],
+      "title": "Generally Available: Azure Database for PostgreSQL storage autogrow for Premium SSD v2"
+    },
+    {
+      "availabilities": [
+        {
           "month": "November",
           "ring": "General Availability",
           "year": 2026

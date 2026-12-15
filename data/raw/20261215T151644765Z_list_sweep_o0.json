@@ -1,0 +1,47 @@
+{
+  "args": {
+    "filter": "modified ge 2026-12-13T09:22:42Z and modified lt 2026-12-15T15:16:44Z",
+    "skip": 0
+  },
+  "fetchedAt": "2026-12-15T15:16:44.765Z",
+  "ok": true,
+  "response": {
+    "hasMore": false,
+    "items": [
+      {
+        "availabilities": [
+          {
+            "month": "December",
+            "ring": "General Availability",
+            "year": 2026
+          }
+        ],
+        "baseId": "580100",
+        "created": "2026-12-14T18:39:50.1564149Z",
+        "description": "Azure Database for PostgreSQL now offers storage autogrow for Premium SSD v2, helping you accommodate growing data volumes without manually resizing storage or interrupting your workload. Unlike Premi...",
+        "generalAvailabilityDate": "2026-12",
+        "id": "580100",
+        "modified": "2026-12-14T18:39:50.1564149Z",
+        "productCategories": [
+          "Databases",
+          "Hybrid + multicloud"
+        ],
+        "products": [
+          "Azure Database for PostgreSQL"
+        ],
+        "status": "Launched",
+        "tags": [
+          "Feature"
+        ],
+        "title": "Generally Available: Azure Database for PostgreSQL storage autogrow for Premium SSD v2"
+      }
+    ],
+    "limit": 50,
+    "offset": 0,
+    "returnedCount": 1,
+    "totalCount": 1
+  },
+  "scan": "sweep",
+  "schema": 1,
+  "tool": "get_recent_azure_updates"
+}
