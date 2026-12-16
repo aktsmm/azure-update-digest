@@ -6,6 +6,15 @@ import { validateDeck } from "../src/lib/slide-validate.js";
 const load = (k: string) => JSON.parse(readFileSync(`data/slides/${k}.json`, "utf8"));
 
 describe("repairSlide", () => {
+  it("rewords the forbidden phrases the agent keeps writing (推定 / AI 生成) and the result validates", () => {
+    const deck = load("573415");
+    deck.slides[0].title.subtitleJa = "推定値と AI 生成";
+    expect(validateDeck(deck).length).toBeGreaterThan(0);
+    repairSlide(deck);
+    expect(deck.slides[0].title.subtitleJa).toBe("概算値と AI 作成");
+    expect(validateDeck(deck)).toEqual([]);
+  });
+
   it("fixes the vocabulary slips seen in real agent output and the result validates", () => {
     const deck = load("573415");
     deck.slides[0].audience.changeNature = "risk";
