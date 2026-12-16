@@ -1,0 +1,148 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["580100"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-17T00:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "580100",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "PostgreSQL の Premium SSD v2 でストレージ自動拡張が GA に",
+        "subtitleJa": "増加率と最大サイズを指定して、容量不足を自動で防げます",
+        "en": "Generally Available: Azure Database for PostgreSQL storage autogrow for Premium SSD v2"
+      },
+      "meta": {
+        "publishedJst": "2026-12-15",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "December" }],
+        "status": "Launched",
+        "products": ["Azure Database for PostgreSQL"],
+        "categories": ["storage", "databases", "ops-governance"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "Premium SSD v2 を使う **Azure Database for PostgreSQL** の運用担当者", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "手動のリサイズなしで、増加率と上限を調整しながら容量を自動拡張できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "容量逼迫の運用負荷があれば有効化を検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": { "text": "Premium SSD v2 でも自動拡張が GA。1 回あたりの増加率と最大サイズを指定できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "空き領域が合計の 10%（1 TiB 未満は 20%）または 64 GiB を下回ると作動",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/scale/how-to-auto-grow-storage", "locator": "冒頭", "retrievedAt": "2026-12-17T00:00:00Z" }]
+            },
+            {
+              "text": "Premium SSD v2 は割合ベースで増加。Premium SSD は常に 2 倍",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/scale/how-to-auto-grow-storage", "locator": "注", "retrievedAt": "2026-12-17T00:00:00Z" }]
+            },
+            { "text": "最大サイズを設定でき、自動増加の上限と費用を管理できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "設定の流れ", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "ポータル: [コンピューティングとストレージ] で [ストレージの自動拡張] をオン",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/scale/how-to-auto-grow-storage", "locator": "既存のサーバーに対してストレージの自動拡張を有効にする手順", "retrievedAt": "2026-12-17T00:00:00Z" }]
+            },
+            {
+              "text": "CLI: az postgres flexible-server update に --storage-auto-grow enabled",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/scale/how-to-auto-grow-storage", "locator": "CLI", "retrievedAt": "2026-12-17T00:00:00Z" }]
+            },
+            {
+              "text": "増加率・最大サイズは autoGrowIncrementPercent / autoGrowMaxThresholdMb で指定",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/scale/how-to-auto-grow-storage", "locator": "サーバーのプロビジョニング中にストレージの自動拡張を有効にする手順", "retrievedAt": "2026-12-17T00:00:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "スケールアップのみ（縮小なし）。WAL 使用率が高い場合は作動しない",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/scale/how-to-auto-grow-storage", "locator": "制限事項と考慮事項 / FAQ", "retrievedAt": "2026-12-17T00:00:00Z" }]
+            },
+            {
+              "text": "Premium SSD v2 は General Purpose / メモリ最適化レベルのみ。容量は 1 GiB～64 TiB",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/compute-storage/concepts-storage-premium-ssd-v2", "locator": "制限事項と考慮事項", "retrievedAt": "2026-12-17T00:00:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "似た機能との違い", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "Premium SSD: 増加のたびに容量とコストが 2 倍。v2: 割合ベースで細かく増加",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/scale/how-to-auto-grow-storage", "locator": "注", "retrievedAt": "2026-12-17T00:00:00Z" }]
+            },
+            {
+              "text": "Premium SSD から v2 へのオンライン移行は不可。移行前に自動拡張を無効化",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/compute-storage/concepts-storage-premium-ssd-v2", "locator": "制限事項と考慮事項", "retrievedAt": "2026-12-17T00:00:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "例: 20% ずつ増やし、最大 4 TiB まで拡張する構成", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "上限は予算と想定データ量から決める", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "postgres", "term": "Azure Database for PostgreSQL", "type": "product", "oneLine": { "text": "Azure で PostgreSQL を提供するマネージド データベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/compute-storage/concepts-storage-premium-ssd-v2", "locator": "冒頭", "retrievedAt": "2026-12-17T00:00:00Z" }] } },
+        { "termKey": "premium-ssd-v2", "term": "Premium SSD v2", "type": "feature", "oneLine": { "text": "容量・スループット・IOPS を個別に調整できる、高性能なストレージ。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/compute-storage/concepts-storage-premium-ssd-v2", "locator": "冒頭", "retrievedAt": "2026-12-17T00:00:00Z" }] } },
+        { "termKey": "autogrow", "term": "ストレージの自動拡張", "type": "feature", "oneLine": { "text": "空き領域が少なくなると、ワークロードに影響を与えずストレージを拡張する機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/scale/how-to-auto-grow-storage", "locator": "冒頭", "retrievedAt": "2026-12-17T00:00:00Z" }] } },
+        { "termKey": "iops", "term": "IOPS", "type": "term", "oneLine": { "text": "1 秒あたりの入出力操作数。ストレージ性能の指標。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/compute-storage/concepts-storage-premium-ssd-v2", "locator": "冒頭", "retrievedAt": "2026-12-17T00:00:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-17T00:00:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "Premium SSD v2 の対応リージョンに東日本・西日本が含まれる",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/compute-storage/concepts-storage-premium-ssd-v2", "locator": "サポートされているリージョン", "retrievedAt": "2026-12-17T00:00:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=580100",
+        "learn": [
+          { "title": "ストレージの自動拡張を構成する", "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/scale/how-to-auto-grow-storage", "locale": "ja-jp" },
+          { "title": "Premium SSD v2 ストレージ オプション", "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/compute-storage/concepts-storage-premium-ssd-v2", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          { "q": "自動拡張でダウンタイムは発生しますか？", "a": "発生しません。オンラインのディスク スケーリングに依存します。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/scale/how-to-auto-grow-storage" }] },
+          { "q": "日本リージョンで使えますか？", "a": "Premium SSD v2 の対応リージョンに東日本と西日本が含まれています。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/compute-storage/concepts-storage-premium-ssd-v2" }] },
+          { "q": "Premium SSD から v2 へ移行できますか？", "a": "オンライン移行は非対応です。ポイントインタイム リストアか読み取りレプリカで移行し、事前に自動拡張を無効化します。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/compute-storage/concepts-storage-premium-ssd-v2" }] }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
