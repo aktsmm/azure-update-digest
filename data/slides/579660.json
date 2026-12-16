@@ -34,7 +34,7 @@
       },
       "action": {
         "required": "optional",
-        "summary": { "text": "読み取り最適化は既定で有効。統計を使う推定のみ追加設定が必要", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+        "summary": { "text": "読み取り最適化は既定で有効。統計を使う見積もりのみ追加設定が必要", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
       },
       "beforeAfter": {
         "before": {
@@ -60,13 +60,13 @@
           "items": [
             { "text": "パラメーター グループで azure.extensions と shared_preload_libraries に AGE を設定し、CREATE EXTENSION age", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/graph/age-overview", "locator": "Azure のお客様は AGE 拡張機能を有効にすることができます", "retrievedAt": "2026-12-15T02:46:00Z" }] },
             { "text": "2 つの読み取り最適化は既定で有効（age.enable_selectivity_optimization / age.enable_undirected_optimization）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/graph/age-performance", "locator": "クエリ計画の設定を調整する", "retrievedAt": "2026-12-15T02:46:00Z" }] },
-            { "text": "統計を使う推定は CREATE STATISTICS でプロパティ統計を作成し、ANALYZE を実行", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/graph/age-performance", "locator": "プロパティ統計の作成", "retrievedAt": "2026-12-15T02:46:00Z" }] }
+            { "text": "統計を使う見積もりは CREATE STATISTICS でプロパティ統計を作成し、ANALYZE を実行", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/graph/age-performance", "locator": "プロパティ統計の作成", "retrievedAt": "2026-12-15T02:46:00Z" }] }
           ]
         },
         {
           "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
           "items": [
-            { "text": "統計対応の推定は、文字列値／ブール値の単一プロパティ フィルターが対象。未対応は従来の推定", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/graph/age-performance", "locator": "プロパティ統計の作成", "retrievedAt": "2026-12-15T02:46:00Z" }] },
+            { "text": "統計対応の見積もりは、文字列値／ブール値の単一プロパティ フィルターが対象。未対応は従来の見積もり", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/graph/age-performance", "locator": "プロパティ統計の作成", "retrievedAt": "2026-12-15T02:46:00Z" }] },
             { "text": "設定変更後はキャッシュ済みプランが自動で無効にならず、準備済みステートメントの再準備が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/graph/age-performance", "locator": "クエリ計画の設定を調整する", "retrievedAt": "2026-12-15T02:46:00Z" }] }
           ]
         },
@@ -117,7 +117,7 @@
           },
           {
             "q": "最適化を使うのに設定は必要ですか？",
-            "a": "2 つの読み取り最適化は既定で有効です。統計を使うプロパティ推定は、統計の作成と ANALYZE の実行が別途必要です。",
+            "a": "2 つの読み取り最適化は既定で有効です。統計を使うプロパティ見積もりは、統計の作成と ANALYZE の実行が別途必要です。",
             "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/graph/age-performance" }]
           },
           {
