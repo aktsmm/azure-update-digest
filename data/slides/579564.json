@@ -1,0 +1,120 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579564"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-17T00:35:00Z"
+  },
+  "slides": [
+    {
+      "key": "579564",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "DMS で PostgreSQL から Azure HorizonDB への移行が可能に",
+        "subtitleJa": "Azure portal のガイド付き手順で移行（パブリック プレビュー）",
+        "en": "Public Preview: Migrate PostgreSQL servers to Azure HorizonDB"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Azure HorizonDB"],
+        "categories": ["databases"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "PostgreSQL を **Azure HorizonDB へ移行したい**方（Azure / オンプレミス / AWS / Google Cloud）", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "接続設定・DB 選択・監視を含む移行を、ポータルで一貫して行える", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": {
+          "text": "評価向け。本番移行の前に制限事項と対応状況を確認する",
+          "origin": "learn", "assertion": "fact", "verification": "verified",
+          "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/migrate/how-to-migrate-postgresql-using-database-migration-service", "locator": "Important", "retrievedAt": "2026-12-17T00:35:00Z" }]
+        }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "Azure Database Migration Service のガイド付き手順で、対応する PostgreSQL ワークロードを HorizonDB へ移行できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "移行元: Azure Database for PostgreSQL、VM / オンプレミス、Amazon RDS・Aurora、Google Cloud SQL など",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/migrate/how-to-migrate-postgresql-using-database-migration-service", "locator": "冒頭", "retrievedAt": "2026-12-17T00:35:00Z" }]
+            },
+            {
+              "text": "この記事の手順は、DMS によるオフライン移行（ソースの書き込み停止が必要）",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/migrate/how-to-migrate-postgresql-using-database-migration-service", "locator": "移行を構成して開始する", "retrievedAt": "2026-12-17T00:35:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "オフライン移行では移行開始後のソース変更は同期されない",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/migrate/how-to-migrate-postgresql-using-database-migration-service", "locator": "移行を構成して開始する", "retrievedAt": "2026-12-17T00:35:00Z" }]
+            },
+            {
+              "text": "ロール パスワードは移行されず、復元後に別途設定する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/migrate/how-to-migrate-postgresql-using-database-migration-service", "locator": "ユーザー、ロール、およびアクセス許可をエクスポートする", "retrievedAt": "2026-12-17T00:35:00Z" }]
+            },
+            {
+              "text": "拡張機能は、ターゲットの許可リスト追加と事前構成が必要",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/migrate/how-to-migrate-postgresql-using-database-migration-service", "locator": "HorizonDB ターゲットを作成して構成する", "retrievedAt": "2026-12-17T00:35:00Z" }]
+            }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "検証環境でソース バージョン・拡張機能の互換性と移行時間を確認する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "horizondb", "term": "Azure HorizonDB", "type": "product", "oneLine": { "text": "ミッション クリティカルで AI 対応のワークロード向けの、フル マネージドの PostgreSQL 互換データベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/migrate/how-to-migrate-postgresql-using-database-migration-service", "locator": "冒頭", "retrievedAt": "2026-12-17T00:35:00Z" }] } },
+        { "termKey": "dms", "term": "Azure Database Migration Service", "type": "product", "oneLine": { "text": "データベースの移行を支援する Azure のサービス。HorizonDB への移行にも使える。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/migrate/how-to-migrate-postgresql-using-database-migration-service", "locator": "移行の計画", "retrievedAt": "2026-12-17T00:35:00Z" }] } },
+        { "termKey": "offline-migration", "term": "オフライン移行", "type": "term", "oneLine": { "text": "ソースへの書き込みを止めてデータをコピーする方式で、移行開始後の変更は同期されない。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/migrate/how-to-migrate-postgresql-using-database-migration-service", "locator": "移行を構成して開始する", "retrievedAt": "2026-12-17T00:35:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-17T00:35:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-east",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "Azure HorizonDB の提供リージョンに Japan East が含まれる（Japan West は含まれない）",
+        "evidence": [{ "url": "https://learn.microsoft.com/azure/horizondb/overview/overview", "locator": "Azure regions", "retrievedAt": "2026-12-17T00:35:00Z" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          { "q": "どの PostgreSQL から移行できますか？", "a": "Azure Database for PostgreSQL フレキシブル サーバー、VM・オンプレミス、Amazon RDS / Aurora、Google Cloud SQL などが対象です。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/migrate/how-to-migrate-postgresql-using-database-migration-service" }] },
+          { "q": "日本リージョンで使えますか？", "a": "HorizonDB の提供リージョンに Japan East が含まれます。Japan West は一覧にありません。", "evidence": [{ "url": "https://learn.microsoft.com/azure/horizondb/overview/overview" }] },
+          { "q": "移行中のダウンタイムは？", "a": "オフライン移行のため、開始前にアプリの書き込みを停止し、切り替え完了までソースへの書き込みを止めたままにします。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/migrate/how-to-migrate-postgresql-using-database-migration-service" }] }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579564",
+        "learn": [{ "title": "Azure Database Migration Serviceを使用して PostgreSQL を Azure HorizonDB に移行する", "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/migrate/how-to-migrate-postgresql-using-database-migration-service", "locale": "ja-jp" }]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
