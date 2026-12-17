@@ -1,0 +1,135 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["581259"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-17T00:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "581259",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "IBM Spectrum LSF が Azure Compute Fleet と連携（GA）",
+        "subtitleJa": "LSF のジョブ需要に応じて Azure VM を自動で確保・解放し、HPC を柔軟に拡張",
+        "en": "Generally Available: IBM Spectrum LSF integration with Azure Compute Fleet"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "modifiedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": [],
+        "categories": ["other"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "オンプレミスまたはクラウドで **IBM Spectrum LSF による HPC クラスター**を運用している方", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "ジョブ投入の方法を変えずに、需要に応じた Azure の計算容量を使える", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "ピーク時の容量不足やオンプレミス拡張を検討中なら評価", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "pricing": {
+        "kind": "free",
+        "text": "Azure Compute Fleet の使用に追加料金はなく、起動した VM に対してのみ課金される",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-compute-fleet/overview", "locator": "機能とメリット", "retrievedAt": "2026-12-17T00:30:00Z" }]
+      },
+      "beforeAfter": {
+        "after": { "text": "LSF の Resource Connector が需要に応じて Azure VM を自動で確保・解放。キュー階層やフェアシェア、ライセンス対応スケジューリングも維持できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "LSF がスケジューリング・キュー・ポリシーを管理し、Fleet が指定の VM ファミリ・サイズで容量を確保", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "1 回の Fleet 要求に複数の VM ファミリとサイズを指定し、ピーク時の確保率を高める", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "再開可能なジョブは Spot VM、継続性が必要なものは従量課金の容量で実行", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "導入の流れ", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Azure Marketplace から IBM Spectrum LSF 向け Azure Compute Fleet プラグインをダウンロード", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "IBM の構成ガイダンスに従って設定する", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "1 サブスクリプション・リージョンあたり最大 5,000 フリート、1 フリートは最大 10,000 VM / 100,000 vCPU",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-compute-fleet/overview", "locator": "Compute Fleet のクォータ", "retrievedAt": "2026-12-17T00:30:00Z" }]
+            },
+            {
+              "text": "既存の VM・vCPU クォータが引き続き適用され、Compute Fleet では引き上げられない",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-compute-fleet/overview", "locator": "Compute Fleet のクォータ", "retrievedAt": "2026-12-17T00:30:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "似た機能との違い", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "Scale Sets は VM のライフサイクルを管理、Compute Fleet は複数サイズ・価格モデルで容量を確保する構成要素",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-compute-fleet/overview", "locator": "Virtual Machine Scale SetsとCompute Fleetのどちらかを選んでください", "retrievedAt": "2026-12-17T00:30:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "半導体設計・EDA、ゲノム解析、自動車シミュレーション、エネルギー研究、金融リスク モデリング", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            {
+              "text": "Spot VM と Standard VM を組み合わせ、最低価格と最大容量の VM を起動できる",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-compute-fleet/overview", "locator": "冒頭", "retrievedAt": "2026-12-17T00:30:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "lsf", "term": "IBM Spectrum LSF", "type": "product", "oneLine": { "text": "HPC のスケジューリング、キュー、ポリシーを管理するワークロード管理ソフトウェア。", "origin": "mrc", "assertion": "fact", "verification": "source-only" } },
+        { "termKey": "compute-fleet", "term": "Azure Compute Fleet", "type": "product", "oneLine": { "text": "特定のリージョンの Azure 容量に高速にアクセスするための構成要素。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-compute-fleet/overview", "locator": "冒頭", "retrievedAt": "2026-12-17T00:30:00Z" }] } },
+        { "termKey": "resource-connector", "term": "Resource Connector", "type": "feature", "oneLine": { "text": "ワークロード需要に応じて計算容量を確保・解放する、LSF 側の連携機能。", "origin": "mrc", "assertion": "fact", "verification": "source-only" } },
+        { "termKey": "hpc", "term": "HPC", "type": "term", "oneLine": { "text": "半導体設計やシミュレーションなどに使う、高性能コンピューティング。", "origin": "mrc", "assertion": "fact", "verification": "source-only" } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-17T00:30:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=581259",
+        "learn": [{ "title": "Azure コンピューティング フリートとは", "url": "https://learn.microsoft.com/ja-jp/azure/azure-compute-fleet/overview", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "追加料金はかかりますか？",
+            "a": "Azure Compute Fleet の使用に追加料金はなく、Compute Fleet が起動する VM にのみ課金されます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-compute-fleet/overview", "locator": "機能とメリット" }]
+          },
+          {
+            "q": "従量課金の VM でも使えますか？",
+            "a": "はい。Compute Fleet は Spot VM と従量課金など、複数の価格モデルを組み合わせられます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-compute-fleet/overview", "locator": "機能" }]
+          },
+          {
+            "q": "クォータは増えますか？",
+            "a": "増えません。標準の VM・vCPU クォータがサブスクリプション・リージョン・VM ファミリごとに適用されます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-compute-fleet/overview", "locator": "Compute Fleet のクォータ" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
