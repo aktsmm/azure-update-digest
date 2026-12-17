@@ -1,0 +1,122 @@
+{
+  "$schema": "../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["581249"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-17T00:22:00Z"
+  },
+  "slides": [
+    {
+      "key": "581249",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "VM イメージ向け Azure Artifact Validation",
+        "subtitleJa": "自分のサブスクリプションで認定レベルの品質・セキュリティ検査を実行（パブリック プレビュー）",
+        "en": "Public Preview: Azure Artifact Validation for VM images"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Virtual Machines"],
+        "categories": ["compute"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "Azure Marketplace やギャラリー向けに **VM イメージを作成・配布する発行者／プラットフォーム チーム**", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "ビルド工程の途中でイメージの問題を早期に見つけられる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "プレビューのため、まず検証環境で試用。Marketplace 認定は引き続き Partner Center で実施", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "pricing": {
+        "kind": "paid",
+        "text": "検証で使うコンピュート、ストレージ、ネットワーク、Microsoft Defender などのリソース料金は利用者の負担",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/azure/artifact-validation/overview", "locator": "Preview availability", "retrievedAt": "2026-12-17T00:20:00Z" }]
+      },
+      "beforeAfter": {
+        "before": {
+          "text": "これらの検査は、Partner Center で Azure Marketplace オファーを送信したときにのみ実行されていた",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        },
+        "after": {
+          "text": "自分のサブスクリプションで、ビルドの任意の時点に、テストとタイミングを選んで検証できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "起動可否・OS 構成・プラットフォーム互換性と、Defender によるマルウェア／脆弱性スキャン", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "ネイティブ Azure リソース。REST API・ARM テンプレート・SDK から CI/CD のリリース ゲートに組み込める", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "テストごとの結果を安定したエラー コードと理由付きで取得できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Marketplace 認定の代替ではない。最終認定は Partner Center 経由", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "対象は VHD 形式のイメージ。Compute Gallery や Marketplace 参照は範囲外", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/artifact-validation/overview", "locator": "プレビュー範囲", "retrievedAt": "2026-12-17T00:20:00Z" }] },
+            { "text": "認証バッジやコンプライアンス判定は提供されず、SLA もない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/artifact-validation/overview", "locator": "プレビューの可用性", "retrievedAt": "2026-12-17T00:20:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "自社のビルド パイプラインに検証を組み込み、リリース ゲートとして使えるか検証環境で確認する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" },
+            { "text": "利用前にサブスクリプションで Microsoft.PlatformValidation の登録が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/artifact-validation/overview", "locator": "プレビューの可用性", "retrievedAt": "2026-12-17T00:20:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "artifact-validation", "term": "Azure Artifact Validation", "type": "product", "oneLine": { "text": "VM イメージなどの検証を定義して実行する Azure のコントロール プレーン サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/artifact-validation/overview", "locator": "冒頭", "retrievedAt": "2026-12-17T00:20:00Z" }] } },
+        { "termKey": "vm-image", "term": "VM イメージ", "type": "term", "oneLine": { "text": "仮想マシンを作成する元になるディスク イメージ（このサービスでは VHD を検証する）。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/artifact-validation/overview", "locator": "冒頭", "retrievedAt": "2026-12-17T00:20:00Z" }] } },
+        { "termKey": "partner-center", "term": "Partner Center", "type": "product", "oneLine": { "text": "Azure Marketplace オファーの送信と最終認定を行うポータル。", "origin": "mrc", "assertion": "fact", "verification": "source-only" } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-17T00:20:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-east",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "プレビューは日本東部を含む 6 リージョンで利用可能",
+        "evidence": [{ "url": "https://learn.microsoft.com/azure/artifact-validation/overview", "locator": "冒頭（リージョン一覧）", "retrievedAt": "2026-12-17T00:20:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=581249",
+        "learn": [
+          { "title": "Azure Artifact Validation Service の概要", "url": "https://learn.microsoft.com/ja-jp/azure/artifact-validation/overview", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "日本のリージョンで使えますか？",
+            "a": "プレビューは日本東部を含む 6 リージョン（オーストラリア東部、中部米国、北中部米国、南中部米国、スウェーデン中部）で利用できます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/artifact-validation/overview", "locator": "冒頭", "retrievedAt": "2026-12-17T00:20:00Z" }]
+          },
+          {
+            "q": "費用はかかりますか？",
+            "a": "検証で使うコンピュート、ストレージ、ネットワーク、Microsoft Defender などのリソース料金は利用者の負担です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/artifact-validation/overview", "locator": "プレビューの可用性", "retrievedAt": "2026-12-17T00:20:00Z" }]
+          },
+          {
+            "q": "Marketplace の認定は不要になりますか？",
+            "a": "不要にはなりません。本サービスは認定を補完するもので、最終認定は引き続き Partner Center で行います。",
+            "evidence": [{ "url": "https://azure.microsoft.com/updates?id=581249", "locator": "本文", "retrievedAt": "2026-12-17T00:20:00Z" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
