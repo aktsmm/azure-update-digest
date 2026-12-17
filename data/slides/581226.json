@@ -1,0 +1,111 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["581226"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-17T00:15:00Z"
+  },
+  "slides": [
+    {
+      "key": "581226",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Sovereign Control Panel から Data Guardian を確認できるように",
+        "subtitleJa": "ソブリン性の評価から、アクセス監視のコントロール確認まで同じ画面で",
+        "en": "Generally Available: Discover Data Guardian from Sovereign Control Panel"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "modifiedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": [],
+        "categories": ["other"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "**EU データ境界**でソブリン性を評価・管理する Azure 利用者", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "Sovereign Control Panel から Data Guardian を知り、関連コントロールの確認へ進める", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "ソブリン性の評価を行う場合に Data Guardian を確認", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": { "text": "Sovereign Control Panel で姿勢を確認しながら、Data Guardian を把握し、アクセス監視要件への対応を確認できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "信頼できる EU パートナーの EU 居住の担当者が、Microsoft エンジニアの対象リモート アクセスを監視", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/data-guardian", "locator": "冒頭", "retrievedAt": "2026-12-17T00:15:00Z" }] },
+            { "text": "対象は EU / EFTA リージョンのスコープ内の本番システム", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/data-guardian", "locator": "冒頭", "retrievedAt": "2026-12-17T00:15:00Z" }] },
+            { "text": "Production Touch Ledger が改ざん検知可能な記録を保持", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/data-guardian", "locator": "主要な機能", "retrievedAt": "2026-12-17T00:15:00Z" }] }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "確認の流れ", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "ソブリン コントロール パネルでソブリン ビューを作成し、評価結果を確認", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/sovereign-control-panel", "locator": "発見する", "retrievedAt": "2026-12-17T00:15:00Z" }] },
+            { "text": "同じ画面から Data Guardian の内容と関連コントロールを確認できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "SCP はパブリック プレビュー。RBAC 権限とリソース プロバイダー登録が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/sovereign-control-panel", "locator": "パブリック プレビューの可用性と制限事項", "retrievedAt": "2026-12-17T00:15:00Z" }] },
+            { "text": "Data Guardian は段階的にロールアウト中で、EU / EFTA リージョンの顧客向け", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/data-guardian", "locator": "冒頭", "retrievedAt": "2026-12-17T00:15:00Z" }] }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "関連機能", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "Production Touch Ledger: 対象アクセスの改ざん検知可能な記録を提供", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/data-guardian", "locator": "主要な機能", "retrievedAt": "2026-12-17T00:15:00Z" }] },
+            { "text": "ソブリン ランディング ゾーン: 展開前にコントロールを設定するガイダンス", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/sovereign-control-panel", "locator": "状態", "retrievedAt": "2026-12-17T00:15:00Z" }] }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "ソブリン性の評価から関連コントロールの検討へ、別ツールを探さず進める", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "評価は非強制のポリシー割り当てで、リソースの構成や強制はされない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/sovereign-control-panel", "locator": "状態", "retrievedAt": "2026-12-17T00:15:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "scp", "term": "ソブリン コントロール パネル", "type": "product", "oneLine": { "text": "Azure リソース全体の主権体制を評価する Azure ポータルのエクスペリエンス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/sovereign-control-panel", "locator": "冒頭", "retrievedAt": "2026-12-17T00:15:00Z" }] } },
+        { "termKey": "data-guardian", "term": "Data Guardian", "type": "feature", "oneLine": { "text": "EU 居住者が Microsoft エンジニアの対象リモート アクセスを監視し、運用上の監視を強化する仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/data-guardian", "locator": "冒頭", "retrievedAt": "2026-12-17T00:15:00Z" }] } },
+        { "termKey": "ptl", "term": "Production Touch Ledger", "type": "feature", "oneLine": { "text": "対象アクセスの改ざん検知可能な記録を提供する台帳。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/data-guardian", "locator": "冒頭", "retrievedAt": "2026-12-17T00:15:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-17T00:15:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "global",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "SCP はスウェーデンでホストされるグローバル サービス。Data Guardian の対象は EU / EFTA リージョン",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/sovereign-control-panel", "locator": "Important", "retrievedAt": "2026-12-17T00:15:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=581226",
+        "learn": [
+          { "title": "データ ガーディアンとは", "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/data-guardian", "locale": "ja-jp" },
+          { "title": "ソブリン コントロール パネル (プレビュー) とは", "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/sovereign-control-panel", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          { "q": "Data Guardian の対象リージョンは？", "a": "EU および EFTA リージョンのスコープ内の本番システムが対象で、段階的にロールアウトされています。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/data-guardian", "locator": "冒頭", "retrievedAt": "2026-12-17T00:15:00Z" }] },
+          { "q": "Sovereign Control Panel の利用条件は？", "a": "パブリック プレビューで、RBAC のアクセス許可とリソース プロバイダーの登録が必要です。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/sovereign-control-panel", "locator": "パブリック プレビューの可用性と制限事項", "retrievedAt": "2026-12-17T00:15:00Z" }] },
+          { "q": "コントロールを選ぶと強制されますか？", "a": "いいえ。プレビューでは非強制のポリシー割り当てが使われ、リソースは構成されません。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/sovereign-control-panel", "locator": "状態", "retrievedAt": "2026-12-17T00:15:00Z" }] }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
