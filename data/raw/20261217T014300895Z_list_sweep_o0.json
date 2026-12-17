@@ -1,0 +1,47 @@
+{
+  "args": {
+    "filter": "modified ge 2026-12-15T09:26:42Z and modified lt 2026-12-17T01:43:00Z",
+    "skip": 0
+  },
+  "fetchedAt": "2026-12-17T01:43:00.895Z",
+  "ok": true,
+  "response": {
+    "hasMore": false,
+    "items": [
+      {
+        "availabilities": [
+          {
+            "month": "December",
+            "ring": "General Availability",
+            "year": 2026
+          }
+        ],
+        "baseId": "583252",
+        "created": "2026-12-15T19:03:39.8384388Z",
+        "description": "Use the *replication_lag_seconds* metric in Azure Monitor to determine the length of time a secondary lags behind the primary database.Learn\nmore.",
+        "generalAvailabilityDate": "2026-12",
+        "id": "583252",
+        "modified": "2026-12-15T19:03:39.8384388Z",
+        "productCategories": [
+          "Databases",
+          "Hybrid + multicloud"
+        ],
+        "products": [
+          "Azure SQL Database"
+        ],
+        "status": "Launched",
+        "tags": [
+          "Feature"
+        ],
+        "title": "Generally Available: Measure Synchronization Lag for Azure SQL Database Geo Replicas in the Azure Portal"
+      }
+    ],
+    "limit": 50,
+    "offset": 0,
+    "returnedCount": 1,
+    "totalCount": 1
+  },
+  "scan": "sweep",
+  "schema": 1,
+  "tool": "get_recent_azure_updates"
+}
