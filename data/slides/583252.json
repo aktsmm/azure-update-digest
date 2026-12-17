@@ -1,0 +1,107 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["583252"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-17T00:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "583252",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "SQL Database の geo レプリカの同期遅延を Azure Monitor で測定可能に（GA）",
+        "subtitleJa": "replication_lag_seconds メトリックで、セカンダリがプライマリにどれだけ遅れているかを確認できます",
+        "en": "Generally Available: Measure Synchronization Lag for Azure SQL Database Geo Replicas in the Azure Portal"
+      },
+      "meta": {
+        "publishedJst": "2026-12-16",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "December" }],
+        "status": "Launched",
+        "products": ["Azure SQL Database"],
+        "categories": ["databases", "ops-governance"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "Azure SQL Database で **geo レプリカ（アクティブ geo レプリケーション）** を運用している方", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "Azure Monitor のメトリックで、レプリカの遅れを把握できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "geo レプリカを使っていれば、遅延の監視・アラートに活用を検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": { "text": "replication_lag_seconds メトリックを使い、セカンダリがプライマリに対して遅れている時間を Azure Monitor で測定できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Azure Monitor の replication_lag_seconds メトリックで、セカンダリの遅れの長さを確認する", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "遅延が大きいと、プライマリ障害時に失われうるトランザクションが増える（RPO に関わる）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/active-geo-replication-overview", "locator": "ジオレプリケーションの遅延を監視する", "retrievedAt": "2026-12-17T00:00:00Z" }] }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "使い始め方", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Azure portal の Azure Monitor で、geo レプリカのメトリックとして replication_lag_seconds を選ぶ", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "しきい値を決めてメトリック アラートを設定すると、遅延拡大に気付きやすい", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・補足", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "プライマリとセカンダリは同じサービス レベルが必要。計算リソースもそろえることが推奨される", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/active-geo-replication-overview", "locator": "geo セカンダリの構成", "retrievedAt": "2026-12-17T00:00:00Z" }] }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "従来の確認方法との違い", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "T-SQL では sys.dm_geo_replication_link_status の replication_lag_sec 列でも遅延を確認できる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/active-geo-replication-overview", "locator": "ジオレプリケーションの遅延を監視する", "retrievedAt": "2026-12-17T00:00:00Z" }] }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "セカンダリの計算サイズが小さいと追いつけず、レプリケーション ラグが発生しうる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/active-geo-replication-overview", "locator": "geo セカンダリの構成", "retrievedAt": "2026-12-17T00:00:00Z" }] },
+            { "text": "DR 構成の RPO 目標に対する遅延の監視に使う", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "azure-sql-database", "term": "Azure SQL Database", "type": "product", "oneLine": { "text": "Azure で提供される、フル マネージドの SQL データベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/active-geo-replication-overview", "locator": "冒頭", "retrievedAt": "2026-12-17T00:00:00Z" }] } },
+        { "termKey": "geo-replica", "term": "geo レプリカ", "type": "feature", "oneLine": { "text": "プライマリとは別のリージョンなどに置く、読み取り可能なセカンダリ データベース。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/active-geo-replication-overview", "locator": "冒頭", "retrievedAt": "2026-12-17T00:00:00Z" }] } },
+        { "termKey": "replication-lag", "term": "レプリケーション ラグ", "type": "term", "oneLine": { "text": "プライマリでコミットされた内容が、セカンダリのログに書き込まれるまでの遅れ。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/active-geo-replication-overview", "locator": "ジオレプリケーションの遅延を監視する", "retrievedAt": "2026-12-17T00:00:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-17T00:00:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "Azure SQL Database は基盤サービスとして、推奨・代替の全リージョンで提供される",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/reliability/availability-service-by-category", "locator": "基本サービス", "retrievedAt": "2026-12-17T00:00:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=583252",
+        "learn": [
+          { "title": "アクティブな地理的レプリケーション", "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/active-geo-replication-overview", "locale": "ja-jp" },
+          { "title": "geoレプリケーションと再実行遅延のトラブルシューティング", "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/troubleshoot-geo-replication-redo", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          { "q": "遅延は T-SQL でも確認できますか？", "a": "はい。プライマリで sys.dm_geo_replication_link_status の replication_lag_sec 列を参照すると、秒単位の遅延を確認できます。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/active-geo-replication-overview" }] },
+          { "q": "セカンダリで遅延が大きくなる原因は？", "a": "プライマリの書き込み負荷が高く、セカンダリの計算リソースが小さいと追いつけず、レプリケーション ラグが発生することがあります。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/active-geo-replication-overview" }] },
+          { "q": "日本のリージョンで使えますか？", "a": "Azure SQL Database は基盤サービスとして、推奨・代替の全リージョンで提供されます。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/reliability/availability-service-by-category" }] }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
