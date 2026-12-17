@@ -1,0 +1,98 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["581221"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-17T00:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "581221",
+      "kind": "announcement",
+      "kindSource": "tags",
+      "label": "アナウンス",
+      "title": {
+        "ja": "Production Touch Ledger（PTL）の第三者評価レポートが公開",
+        "subtitleJa": "Capgemini が PTL の設計を検証。監査や規制対応の独立した証拠に",
+        "en": "Announcing: Production Touch Ledger (PTL) Assessment Report"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Effective", "year": 2026, "month": "November" }],
+        "status": null,
+        "products": [],
+        "categories": ["other"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "**セキュリティ・コンプライアンス・リスク管理チーム**（EU Data Boundary の利用者）", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "Microsoft の主張だけでなく、第三者による PTL の評価結果を確認できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "規制対応や内部監査で必要な場合に、評価レポートを入手して証拠として利用する", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "beforeAfter": {
+        "after": { "text": "独立した第三者（Capgemini）による PTL の設計検証結果を、評価レポートとして利用できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "適用範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Capgemini が、本番アクセス記録の完全性・改ざん検知性・否認防止を保つ PTL の設計を検証", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "PTL は EU Data Boundary で段階的に提供。記録は Azure Confidential Ledger に書き込まれる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "permissions", "heading": "PTL の記録内容", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Microsoft 担当者が対象の本番システムにアクセスした時期と方法の、検証可能な記録を提供", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "記録後に変更・削除を試みると検出できる（改ざん検知）", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "impact-check", "heading": "影響・アクション", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "PTL は、本番アクセスが許可されるかを決める既存の制御の代わりにはならない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/production-touch-ledger", "locator": "Important", "retrievedAt": "2026-12-17T00:05:00Z" }] },
+            { "text": "監査・規制レビューで使う場合は、レポートの対象範囲が自社要件に合うか確認する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "ptl", "term": "Production Touch Ledger（PTL）", "type": "feature", "oneLine": { "text": "対象の本番システムへの Microsoft エンジニアのアクセスについて、改ざんが明らかになる記録を保持する機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/production-touch-ledger", "locator": "冒頭", "retrievedAt": "2026-12-17T00:05:00Z" }] } },
+        { "termKey": "confidential-ledger", "term": "Azure Confidential Ledger", "type": "product", "oneLine": { "text": "PTL がイベントの暗号化整合性の証明を記録するために使うサービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/production-touch-ledger", "locator": "PTL のしくみ", "retrievedAt": "2026-12-17T00:05:00Z" }] } },
+        { "termKey": "tamper-evident", "term": "改ざん検知（tamper-evident）", "type": "term", "oneLine": { "text": "記録が変更されると指紋が変わり、検証時に変更を検出できること。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/production-touch-ledger", "locator": "改ざん防止レコード", "retrievedAt": "2026-12-17T00:05:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-none",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "PTL は EU および EFTA クラウド リージョンのスコープ内システムが対象",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/production-touch-ledger", "locator": "冒頭", "retrievedAt": "2026-12-17T00:05:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=581221",
+        "learn": [{ "title": "本番 Touch Ledger", "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/production-touch-ledger", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "PTL は日本リージョンでも使えますか？",
+            "a": "Learn では、PTL は EU および EFTA クラウド リージョンのスコープ内の運用システムが対象と説明されています。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/production-touch-ledger" }]
+          },
+          {
+            "q": "PTL は本番アクセスの許可を制御しますか？",
+            "a": "いいえ。PTL はアクセス活動の記録と検証を提供するもので、アクセスを許可するかを決める制御の代わりにはなりません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/production-touch-ledger" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
