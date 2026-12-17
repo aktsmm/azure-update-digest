@@ -1,0 +1,103 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["580423"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-16T23:58:00Z"
+  },
+  "slides": [
+    {
+      "key": "580423",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Application Gateway の高度な負荷分散がパブリック プレビューに",
+        "subtitleJa": "プールの優先度・重みと、プール内の最小接続／加重ラウンド ロビンを選択可能",
+        "en": "Public Preview: Advanced load balancing in Azure Application Gateway"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Application Gateway"],
+        "categories": ["networking", "security"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "AI アプリや Web アプリを **Application Gateway v2** で分散している方", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "バックエンドの容量や用途に合わせ、トラフィック配分を細かく制御できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "評価向け。プレビューは SLA なしで、運用環境での利用は非推奨", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-load-balancing", "locator": "重要", "retrievedAt": "2026-12-16T23:59:00Z" }] }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "プール間は優先度または重みで、プール内は最小接続や加重ラウンド ロビンでトラフィックを分散できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "プール選択: 加重分布、または優先度ベース（プライマリ／スタンバイ）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-load-balancing", "locator": "プール選択アルゴリズム", "retrievedAt": "2026-12-16T23:59:00Z" }] },
+            { "text": "サーバー選択: ラウンド ロビン（既定）、加重ラウンド ロビン、最小接続", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-load-balancing", "locator": "サーバー選択アルゴリズム", "retrievedAt": "2026-12-16T23:59:00Z" }] },
+            { "text": "AI では優先する LLM デプロイのプールを優先できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Standard_v2 / WAF_v2 のみ。Basic SKU と L4（TCP/TLS プロキシ）は非対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-load-balancing", "locator": "Limitations", "retrievedAt": "2026-12-16T23:59:00Z" }] },
+            { "text": "1 ルールにつき最大 5 プール。重みと優先度の併用は不可", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-load-balancing", "locator": "Limitations", "retrievedAt": "2026-12-16T23:59:00Z" }] },
+            { "text": "加重ラウンド ロビンは IP / FQDN のみ。Cookie アフィニティ有効中は最小接続が無効", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-load-balancing", "locator": "セッション アフィニティ", "retrievedAt": "2026-12-16T23:59:00Z" }] }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "加重分布は正常性を見ない。フェイルオーバーが必要なら優先度ベースを選ぶ", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-load-balancing", "locator": "加重分布", "retrievedAt": "2026-12-16T23:59:00Z" }] },
+            { "text": "検証環境で、新バージョンへの段階的な振り分けなどの挙動を確認する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "application-gateway", "term": "Application Gateway", "type": "product", "oneLine": { "text": "Web リクエストを受け取り、アプリをホストするサーバーに転送するサービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-load-balancing", "locator": "冒頭", "retrievedAt": "2026-12-16T23:59:00Z" }] } },
+        { "termKey": "backend-pool", "term": "バックエンド プール", "type": "term", "oneLine": { "text": "リクエストの転送先となるサーバーの集合体。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-load-balancing", "locator": "冒頭", "retrievedAt": "2026-12-16T23:59:00Z" }] } },
+        { "termKey": "least-connections", "term": "最小接続", "type": "feature", "oneLine": { "text": "アクティブな接続が最も少ない正常なサーバーに新しい要求を送る方式。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-load-balancing", "locator": "最小接続数", "retrievedAt": "2026-12-16T23:59:00Z" }] } },
+        { "termKey": "weighted-round-robin", "term": "加重ラウンド ロビン", "type": "feature", "oneLine": { "text": "重みの高いサーバーにより多くのトラフィックを割り当てる方式。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-load-balancing", "locator": "重み付けラウンド ロビン", "retrievedAt": "2026-12-16T23:59:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-16T23:59:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=580423",
+        "learn": [{ "title": "Azure Application Gateway の高度な負荷分散 (Preview)", "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-load-balancing", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "本番環境で使っても大丈夫ですか？",
+            "a": "プレビューは SLA なしで提供され、運用環境のワークロードには推奨されていません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-load-balancing", "locator": "重要", "retrievedAt": "2026-12-16T23:59:00Z" }]
+          },
+          {
+            "q": "どの SKU が対象ですか？",
+            "a": "Standard_v2 または WAF_v2 が対象です。Basic SKU ではプール選択・サーバー選択の機能は使えません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-load-balancing", "locator": "Limitations", "retrievedAt": "2026-12-16T23:59:00Z" }]
+          },
+          {
+            "q": "障害時のフェイルオーバーにも使えますか？",
+            "a": "優先度ベースの選択で、最低正常率を下回ると次の優先度のプールへ切り替わります。加重分布は正常性を考慮しません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/application-gateway/advanced-load-balancing", "locator": "優先度ベースの選択", "retrievedAt": "2026-12-16T23:59:00Z" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
