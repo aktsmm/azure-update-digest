@@ -1,0 +1,128 @@
+{
+  "args": {
+    "filter": "modified ge 2026-12-17T00:13:23Z and modified lt 2026-12-19T00:06:56Z",
+    "skip": 0
+  },
+  "fetchedAt": "2026-12-19T00:06:56.039Z",
+  "ok": true,
+  "response": {
+    "hasMore": false,
+    "items": [
+      {
+        "availabilities": [
+          {
+            "month": "December",
+            "ring": "Preview",
+            "year": 2026
+          }
+        ],
+        "baseId": "571509",
+        "created": "2026-12-17T16:34:18.8528616Z",
+        "description": "CDC is now available in public preview for elastic clusters in Azure Database for PostgreSQL. You can capture and stream inserts, updates, and deletes from distributed PostgreSQL tables, enabling down...",
+        "id": "571509",
+        "modified": "2026-12-17T16:34:18.8528616Z",
+        "previewAvailabilityDate": "2026-12",
+        "productCategories": [
+          "Databases",
+          "Hybrid + multicloud"
+        ],
+        "products": [
+          "Azure Database for PostgreSQL"
+        ],
+        "status": "In preview",
+        "tags": [
+          "Feature"
+        ],
+        "title": "Public Preview: Change Data Capture (CDC) for Azure Database for PostgreSQL elastic clusters "
+      },
+      {
+        "availabilities": [
+          {
+            "month": "December",
+            "ring": "General Availability",
+            "year": 2026
+          }
+        ],
+        "baseId": "583435",
+        "created": "2026-12-17T18:17:28.4202896Z",
+        "description": "A new agent skill for GitHub Copilot, Claude Code, Codex,\nand Cursor migrates .NET applications from System.Data.SqlClient to\nMicrosoft.Data.SqlClient, or upgrades older Microsoft.Data.SqlClient versi...",
+        "generalAvailabilityDate": "2026-12",
+        "id": "583435",
+        "modified": "2026-12-17T18:17:28.4202896Z",
+        "productCategories": [
+          "Databases",
+          "Hybrid + multicloud"
+        ],
+        "products": [
+          "Azure SQL Database"
+        ],
+        "status": "Launched",
+        "tags": [
+          "Feature"
+        ],
+        "title": "Generally Available: SqlClient | AI Skill for SDS to MDS migration and MDS to latest MDS"
+      },
+      {
+        "availabilities": [
+          {
+            "month": "December",
+            "ring": "General Availability",
+            "year": 2026
+          }
+        ],
+        "baseId": "583590",
+        "created": "2026-12-18T18:22:05.5770927Z",
+        "description": "Private network gateway for Azure Databricks is now generally\navailable. It connects Azure Databricks serverless compute to resources in a\ncustomer's virtual network (VNet), and to networks connected ...",
+        "generalAvailabilityDate": "2026-12",
+        "id": "583590",
+        "modified": "2026-12-18T18:22:05.5770927Z",
+        "productCategories": [
+          "AI + machine learning",
+          "Analytics"
+        ],
+        "products": [
+          "Azure Databricks"
+        ],
+        "status": "Launched",
+        "tags": [
+          "Feature"
+        ],
+        "title": "Generally Available: Azure Databricks Private network gateway"
+      },
+      {
+        "availabilities": [
+          {
+            "month": "December",
+            "ring": "General Availability",
+            "year": 2026
+          }
+        ],
+        "baseId": "583641",
+        "created": "2026-12-17T19:46:21.9217079Z",
+        "description": "Announcing the GA of 'Service Tags as inbound rules'\nsupport for third-party (3P) customers in Azure network security perimeter. Service Tags support for Third-Party (3P) resources in\nAzure network se...",
+        "generalAvailabilityDate": "2026-12",
+        "id": "583641",
+        "modified": "2026-12-17T19:46:21.9217079Z",
+        "productCategories": [
+          "Networking"
+        ],
+        "products": [
+          "Azure Private Link"
+        ],
+        "status": "Launched",
+        "tags": [
+          "Features",
+          "Security"
+        ],
+        "title": "Generally Available: Service Tags for Inbound Access Rules in network security perimeter"
+      }
+    ],
+    "limit": 50,
+    "offset": 0,
+    "returnedCount": 4,
+    "totalCount": 4
+  },
+  "scan": "sweep",
+  "schema": 1,
+  "tool": "get_recent_azure_updates"
+}

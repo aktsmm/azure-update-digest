@@ -1324,6 +1324,81 @@
         "preview": null,
         "privatePreview": null
       },
+      "canonicalKey": "583590",
+      "categories": [
+        "databases",
+        "ai"
+      ],
+      "created": "2026-12-18T18:22:05.5770927Z",
+      "createdJst": "2026-12-19",
+      "description": "Private network gateway for Azure Databricks is now generally\navailable. It connects Azure Databricks serverless compute to resources in a\ncustomer's virtual network (VNet), and to networks connected to it, through a\nsingle managed gateway. Customers can reach multiple private resources, send\nserverless egress through their own firewalls, and use stable source IP\naddresses that they can identify. Customers set up one connection instead of building separate\ninfrastructure for each resource. Azure Databricks runs the gateway, and the\ncustomer's existing network controls still decide what serverless workloads can\nreach. That in turn makes it easier for customers to move more production\nworkloads to serverless. Learn more.",
+      "descriptionSource": "detail",
+      "detailState": "ok",
+      "fingerprint": "cab59d683798f6a17c1f90d4a886c588fd55693c5c172e98a6ba10d22062cbec",
+      "history": [
+        {
+          "changedFields": [
+            "initial"
+          ],
+          "fetchedAt": "2026-12-19T00:06:56.039Z",
+          "fingerprint": "2c63d569a215347b660a1c8a2d0b92c81d48f547843a38b89826dc6bdfefcc3d",
+          "modifiedAfter": "2026-12-18T18:22:05.5770927Z",
+          "modifiedBefore": null,
+          "rawRef": "20261219T000656039Z_list_sweep_o0.json#583590"
+        },
+        {
+          "changedFields": [],
+          "fetchedAt": "2026-12-19T00:07:00.619Z",
+          "fingerprint": "cab59d683798f6a17c1f90d4a886c588fd55693c5c172e98a6ba10d22062cbec",
+          "modifiedAfter": "2026-12-18T18:22:05.5770927Z",
+          "modifiedBefore": "2026-12-18T18:22:05.5770927Z",
+          "rawRef": "20261219T000700619Z_detail_583590.json#583590"
+        }
+      ],
+      "ids": [
+        "583590"
+      ],
+      "importance": {
+        "level": "notable",
+        "reasons": [
+          "ga-ring",
+          "ga-title"
+        ],
+        "score": 5,
+        "topics": [
+          "ga"
+        ]
+      },
+      "latestId": "583590",
+      "modified": "2026-12-18T18:22:05.5770927Z",
+      "modifiedJst": "2026-12-19",
+      "productCategories": [
+        "AI + machine learning",
+        "Analytics"
+      ],
+      "products": [
+        "Azure Databricks"
+      ],
+      "sourceUrl": "https://azure.microsoft.com/updates?id=583590",
+      "status": "Launched",
+      "tags": [
+        "Feature"
+      ],
+      "title": "Generally Available: Azure Databricks Private network gateway"
+    },
+    {
+      "availabilities": [
+        {
+          "month": "December",
+          "ring": "General Availability",
+          "year": 2026
+        }
+      ],
+      "availabilityDates": {
+        "general": "2026-12",
+        "preview": null,
+        "privatePreview": null
+      },
       "canonicalKey": "583641",
       "categories": [
         "networking",
