@@ -1,0 +1,105 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["571509"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-21T00:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "571509",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "PostgreSQL エラスティック クラスターで CDC が利用可能に",
+        "subtitleJa": "分散テーブルの挿入・更新・削除をストリーミング（パブリック プレビュー）",
+        "en": "Public Preview: Change Data Capture (CDC) for Azure Database for PostgreSQL elastic clusters"
+      },
+      "meta": {
+        "publishedJst": "2026-12-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "December" }],
+        "status": "In preview",
+        "products": ["Azure Database for PostgreSQL"],
+        "categories": ["databases", "ops-governance"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "**エラスティック クラスター**（分散テーブル）から変更を連携したい方", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "テーブル全体を再走査せず、増分の変更だけを下流に渡せる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "CDC 対応ツールの評価・検証向け", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "分散テーブルの挿入・更新・削除をキャプチャしてストリーミングでき、下流システムが増分の変更を処理できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "PostgreSQL 論理デコードを使い、分散テーブルのコミット済み変更をストリーミング", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/elastic-clusters/how-to-change-data-capture", "locator": "クラスター全体での CDC のしくみ", "retrievedAt": "2026-12-21T00:00:00Z" }] },
+            { "text": "用途: ほぼリアルタイムのパイプライン、運用系と分析系の同期、イベント駆動アプリ", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "前提・制約", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "wal_level=logical と citus.enable_change_data_capture=on が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/elastic-clusters/how-to-change-data-capture", "locator": "ソース クラスターを構成する", "retrievedAt": "2026-12-21T00:00:00Z" }] },
+            { "text": "ノードごとにレプリケーション ストリームが必要。ノード間の順序は保証されない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/elastic-clusters/how-to-change-data-capture", "locator": "クラスター全体での CDC のしくみ", "retrievedAt": "2026-12-21T00:00:00Z" }] },
+            { "text": "非アクティブなスロットは WAL を保持し続け、ストレージを圧迫しうる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/elastic-clusters/how-to-change-data-capture", "locator": "Warning", "retrievedAt": "2026-12-21T00:00:00Z" }] }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "CDC 対応ツールとの接続や、分散データのストリーミング シナリオを検証し、フィードバックを提供する", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "検証環境でスロットの WAL 保持量を監視しながら試す", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "elastic-clusters", "term": "エラスティック クラスター", "type": "feature", "oneLine": { "text": "Citus 拡張機能により PostgreSQL の水平シャーディングを可能にするマネージド オファリング。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/elastic-clusters/concepts-elastic-clusters", "locator": "冒頭", "retrievedAt": "2026-12-21T00:00:00Z" }] } },
+        { "termKey": "cdc", "term": "CDC（変更データ キャプチャ）", "type": "feature", "oneLine": { "text": "ソース テーブルに繰り返しクエリせず、コミット済みの変更を下流へストリーミングする仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/elastic-clusters/how-to-change-data-capture", "locator": "冒頭", "retrievedAt": "2026-12-21T00:00:00Z" }] } },
+        { "termKey": "logical-decoding", "term": "論理デコード", "type": "term", "oneLine": { "text": "先書きログ（WAL）からコミット済みの変更を読み取る PostgreSQL の機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/elastic-clusters/how-to-change-data-capture", "locator": "クラスター全体での CDC のしくみ", "retrievedAt": "2026-12-21T00:00:00Z" }] } },
+        { "termKey": "replication-slot", "term": "論理レプリケーション スロット", "type": "term", "oneLine": { "text": "コンシューマーの進行状況を追跡する仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/elastic-clusters/how-to-change-data-capture", "locator": "クラスター全体での CDC のしくみ", "retrievedAt": "2026-12-21T00:00:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-21T00:00:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=571509",
+        "learn": [
+          { "title": "エラスティック クラスターの変更データ キャプチャを構成する (プレビュー)", "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/elastic-clusters/how-to-change-data-capture", "locale": "ja-jp" },
+          { "title": "Azure Database for PostgreSQL フレキシブル サーバーのエラスティック クラスター", "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/elastic-clusters/concepts-elastic-clusters", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "利用するための前提条件は？",
+            "a": "wal_level を logical、citus.enable_change_data_capture を on に設定し、パブリケーションと論理レプリケーション スロットを作成できるロールが必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/elastic-clusters/how-to-change-data-capture" }]
+          },
+          {
+            "q": "変更の順序は保証されますか？",
+            "a": "各ノードのストリーム内では順序が保持されますが、ノード間のストリームをまたいだ順序は保証されません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/postgresql/elastic-clusters/how-to-change-data-capture" }]
+          },
+          {
+            "q": "本番環境で使えますか？",
+            "a": "パブリック プレビューは通常 SLA がなく、原則として本番ワークロード向けではありません。まず評価・検証での利用が適しています。",
+            "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
