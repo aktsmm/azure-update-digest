@@ -1,0 +1,143 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["583435"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-21T00:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "583435",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "SqlClient 移行用の AI スキルが一般提供（GA）に",
+        "subtitleJa": "System.Data.SqlClient から Microsoft.Data.SqlClient への移行・更新をエージェントが支援",
+        "en": "Generally Available: SqlClient | AI Skill for SDS to MDS migration and MDS to latest MDS"
+      },
+      "meta": {
+        "publishedJst": "2026-12-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "December" }],
+        "status": "Launched",
+        "products": ["Azure SQL Database"],
+        "categories": ["databases", "ai", "ops-governance"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "**System.Data.SqlClient** を使う .NET アプリや、古い Microsoft.Data.SqlClient の開発者", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "移行・更新作業をエージェントに任せ、開発を止めずに進められる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "SqlClient の移行や更新を予定していれば試す", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": { "text": "GitHub Copilot / Claude Code / Codex / Cursor 向けのスキルで、ベースライン作成から検証まで移行作業を進められる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "移行元は System.Data.SqlClient、または古い Microsoft.Data.SqlClient", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "ベースラインを作り、リリース ノートの変更点をコードに対応付ける", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "パッケージ・名前空間・構成を更新し、結果を検証する", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "移行の進め方（手動の場合）", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "変更前にバージョンと接続文字列・認証方式を棚卸しし、テストで基準を保存",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/connect/ado-net/migrate-system-data-sql-client-to-microsoft-data-sql-client", "locator": "移行の計画", "retrievedAt": "2026-12-21T00:00:00Z" }]
+            },
+            {
+              "text": "System.Data.SqlClient を削除し Microsoft.Data.SqlClient を追加、using を更新",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/connect/ado-net/migrate-system-data-sql-client-to-microsoft-data-sql-client", "locator": "パッケージを交換してください", "retrievedAt": "2026-12-21T00:00:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "既定で Encrypt=true（4.0 以降）。証明書と接続文字列の見直しが必要",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/connect/ado-net/migrate-system-data-sql-client-to-microsoft-data-sql-client", "locator": "暗号化と証明書検証のレビュー", "retrievedAt": "2026-12-21T00:00:00Z" }]
+            },
+            {
+              "text": "7.0 以降で Entra 認証を使う場合は Extensions.Azure パッケージも追加",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/connect/ado-net/migrate-system-data-sql-client-to-microsoft-data-sql-client", "locator": "パッケージを交換してください", "retrievedAt": "2026-12-21T00:00:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "似た機能との違い", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "System.Data.SqlClient は古いプロバイダー。パッケージ・名前空間・既定値が異なる",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/connect/ado-net/introduction-microsoft-data-sqlclient-namespace", "locator": "System.Data.SqlClient との関係", "retrievedAt": "2026-12-21T00:00:00Z" }]
+            },
+            {
+              "text": "両者の同名型には互換性がなく、一方から他方へ渡せない",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/connect/ado-net/introduction-microsoft-data-sqlclient-namespace", "locator": "System.Data.SqlClient との関係", "retrievedAt": "2026-12-21T00:00:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "まず 1 つのアプリで試し、生成された変更をレビューする", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" },
+            {
+              "text": "コンパイル成功だけでは接続の安全性や型変換は検証されない。テストが必要",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/connect/ado-net/migrate-system-data-sql-client-to-microsoft-data-sql-client", "locator": "移行されたアプリケーションの検証", "retrievedAt": "2026-12-21T00:00:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "sqlclient", "term": "Microsoft.Data.SqlClient", "type": "product", "oneLine": { "text": "SQL Server 互換データベース向けの、サポートされる .NET データ プロバイダー。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/connect/ado-net/introduction-microsoft-data-sqlclient-namespace", "locator": "冒頭", "retrievedAt": "2026-12-21T00:00:00Z" }] } },
+        { "termKey": "sds", "term": "System.Data.SqlClient", "type": "product", "oneLine": { "text": ".NET Framework と以前の .NET リリースに含まれる、古いデータ プロバイダー。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/connect/ado-net/introduction-microsoft-data-sqlclient-namespace", "locator": "System.Data.SqlClient との関係", "retrievedAt": "2026-12-21T00:00:00Z" }] } },
+        { "termKey": "ado-net", "term": "ADO.NET", "type": "term", "oneLine": { "text": ".NET に組み込まれたデータ アクセス モデル。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/connect/ado-net/introduction-microsoft-data-sqlclient-namespace", "locator": "ADO.NET との関係", "retrievedAt": "2026-12-21T00:00:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-21T00:00:00Z" }] } }
+      ],
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=583435",
+        "learn": [
+          { "title": "System.Data.SqlClient から Microsoft.Data.SqlClient への移行", "url": "https://learn.microsoft.com/ja-jp/sql/connect/ado-net/migrate-system-data-sql-client-to-microsoft-data-sql-client", "locale": "ja-jp" },
+          { "title": "Microsoft.Data.SqlClient 名前空間と互換性", "url": "https://learn.microsoft.com/ja-jp/sql/connect/ado-net/introduction-microsoft-data-sqlclient-namespace", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "移行は名前空間を置き換えるだけで済みますか？",
+            "a": "いいえ。パッケージ、名前空間、構成、暗号化の既定値などを含むプロバイダー更新として扱います。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/connect/ado-net/migrate-system-data-sql-client-to-microsoft-data-sql-client" }]
+          },
+          {
+            "q": "移行後にどこを確認すべきですか？",
+            "a": "認証、TLS と証明書検証、接続文字列、パラメーター挙動、トランザクションなどを対象環境でテストします。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/connect/ado-net/migrate-system-data-sql-client-to-microsoft-data-sql-client" }]
+          },
+          {
+            "q": "両方のプロバイダーを混在できますか？",
+            "a": "同名の型は互換性がなく、接続などを一方から他方へ渡せません。段階移行では依存境界内に分けます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/connect/ado-net/introduction-microsoft-data-sqlclient-namespace" }, { "url": "https://learn.microsoft.com/ja-jp/sql/connect/ado-net/migrate-system-data-sql-client-to-microsoft-data-sql-client" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
