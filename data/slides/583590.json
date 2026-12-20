@@ -1,0 +1,175 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["583590"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-20T21:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "583590",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Azure Databricks の Private network gateway が GA に",
+        "subtitleJa": "サーバーレスコンピュートから VNet・接続先ネットワークへ、1 つのゲートウェイでつなげます",
+        "en": "Generally Available: Azure Databricks Private network gateway"
+      },
+      "meta": {
+        "publishedJst": "2026-12-19",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "December" }],
+        "status": "Launched",
+        "products": ["Azure Databricks"],
+        "categories": ["databases", "ai"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "Azure Databricks の**サーバーレスコンピュート**から VNet やオンプレミスへ接続したい方", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "リソースごとの個別構築なしに、プライベート接続・自社ファイアウォール経由の送信・固定の送信元 IP を使える", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "サーバーレスから VNet 内リソースへ接続したい場合に検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "pricing": {
+        "kind": "change",
+        "text": "プレミアムプランが必要。Private network gateway の請求は 2026年12月1日に開始",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/security/network/serverless-network-security/private-network-gateway", "locator": "冒頭の Note", "retrievedAt": "2026-12-20T21:00:00Z" }]
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "1 つのマネージドゲートウェイで、複数のプライベートリソースへの接続、自社ファイアウォール経由のサーバーレス送信、識別可能な固定の送信元 IP を利用できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "委任したサブネットにゲートウェイを配置し、サーバーレス通信が VNet・ExpressRoute/VPN 先へ流れる",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/security/network/serverless-network-security/private-network-gateway", "locator": "どのように機能するのか", "retrievedAt": "2026-12-20T21:00:00Z" }]
+            },
+            {
+              "text": "モードは SPECIFIC_DESTINATIONS（指定先のみ）と ALL_TRAFFIC（全送信）の 2 種類",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/security/network/serverless-network-security/private-network-gateway", "locator": "交通モード", "retrievedAt": "2026-12-20T21:00:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "設定の流れ", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "アカウントコンソールで NCC の [Private network gateway] タブから追加し、サブネット・帯域・モードを設定",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/security/network/serverless-network-security/private-network-gateway/configure-private-network-gateway", "locator": "プライベートネットワークゲートウェイを設定しましょう", "retrievedAt": "2026-12-20T21:00:00Z" }]
+            },
+            {
+              "text": "ゲートウェイ確立後、NCC を各ワークスペースに接続する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/security/network/serverless-network-security/private-network-gateway/configure-private-network-gateway", "locator": "プライベートネットワークゲートウェイを設定しましょう", "retrievedAt": "2026-12-20T21:00:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "Premium プラン、アカウント管理者権限、専用の /28 以上のサブネットが必要。NCC と同一リージョン",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/security/network/serverless-network-security/private-network-gateway/configure-private-network-gateway", "locator": "Requirements", "retrievedAt": "2026-12-20T21:00:00Z" }]
+            },
+            {
+              "text": "NCC あたりゲートウェイ最大 2、宛先最大 100。帯域は 10/30/50/100 Gbps",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/security/network/serverless-network-security/private-network-gateway", "locator": "Limitations", "retrievedAt": "2026-12-20T21:00:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "似た機能との違い", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "Private Link は特定のクラウド管理リソースへ直接接続、本機能は VNet・接続先網や送信経路の制御。置き換えではなく補完",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/security/network/serverless-network-security/private-network-gateway", "locator": "冒頭", "retrievedAt": "2026-12-20T21:00:00Z" }]
+            },
+            {
+              "text": "Azure Storage への通信は常にサービスエンドポイント経由で、ゲートウェイでは上書きできない",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/security/network/serverless-network-security/private-network-gateway", "locator": "どのように機能するのか", "retrievedAt": "2026-12-20T21:00:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "ExpressRoute/VPN 経由のオンプレミス DB へ、サーバーレスから接続したい場合",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/security/network/serverless-network-security/private-network-gateway", "locator": "Overview", "retrievedAt": "2026-12-20T21:00:00Z" }]
+            },
+            {
+              "text": "多くの用途で SPECIFIC_DESTINATIONS モードが推奨されている",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/security/network/serverless-network-security/private-network-gateway", "locator": "交通モード", "retrievedAt": "2026-12-20T21:00:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "private-network-gateway", "term": "Private network gateway", "type": "feature", "oneLine": { "text": "サーバーレスコンピュートを、単一のマネージドゲートウェイ経由で VNet 内のリソースに接続する機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/security/network/serverless-network-security/private-network-gateway", "locator": "冒頭", "retrievedAt": "2026-12-20T21:00:00Z" }] } },
+        { "termKey": "ncc", "term": "NCC", "type": "term", "oneLine": { "text": "サーバーレスネットワークを管理するアカウントレベルのオブジェクト（ネットワーク接続設定）。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/security/network/serverless-network-security/private-network-gateway", "locator": "どのように機能するのか", "retrievedAt": "2026-12-20T21:00:00Z" }] } },
+        { "termKey": "private-link", "term": "Private Link", "type": "feature", "oneLine": { "text": "オブジェクトストレージなど特定のクラウド管理リソースへ、直接かつプライベートに接続する仕組み。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/security/network/serverless-network-security/private-network-gateway", "locator": "冒頭", "retrievedAt": "2026-12-20T21:00:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-20T21:00:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-east",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "提供リージョン一覧に japaneast が含まれる（japanwest は一覧に含まれない）",
+        "evidence": [
+          { "url": "https://learn.microsoft.com/ja-jp/azure/databricks/security/network/serverless-network-security/private-network-gateway/configure-private-network-gateway", "locator": "Requirements のリージョン一覧", "retrievedAt": "2026-12-20T21:00:00Z" }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=583590",
+        "learn": [
+          { "title": "プライベートネットワークゲートウェイ", "url": "https://learn.microsoft.com/ja-jp/azure/databricks/security/network/serverless-network-security/private-network-gateway", "locale": "ja-jp" },
+          { "title": "プライベートネットワークゲートウェイの設定", "url": "https://learn.microsoft.com/ja-jp/azure/databricks/security/network/serverless-network-security/private-network-gateway/configure-private-network-gateway", "locale": "ja-jp" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "日本リージョンで使えますか？",
+            "a": "提供リージョン一覧に japaneast が含まれます。ゲートウェイとサブネットは NCC と同じリージョンに置く必要があります。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/security/network/serverless-network-security/private-network-gateway/configure-private-network-gateway" }]
+          },
+          {
+            "q": "前提条件と費用は？",
+            "a": "Premium プランが必要で、請求は 2026年12月1日に開始されています。アカウント管理者権限と専用サブネットも必要です。",
+            "evidence": [
+              { "url": "https://learn.microsoft.com/ja-jp/azure/databricks/security/network/serverless-network-security/private-network-gateway" },
+              { "url": "https://learn.microsoft.com/ja-jp/azure/databricks/security/network/serverless-network-security/private-network-gateway/configure-private-network-gateway" }
+            ]
+          },
+          {
+            "q": "Private Link は不要になりますか？",
+            "a": "いいえ。本機能は Private Link を置き換えず補完します。Azure Storage へは Private Link のルールを使います。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/databricks/security/network/serverless-network-security/private-network-gateway" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
