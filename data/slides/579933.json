@@ -1,0 +1,162 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["579933"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-21T00:00:00Z"
+  },
+  "slides": [
+    {
+      "key": "579933",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "Azure HorizonDB が Azure Monitor アラートによる監視に対応（GA）",
+        "subtitleJa": "HorizonDB のメトリックにしきい値を設定し、問題を早期に通知・対応できます",
+        "en": "Generally Available: Azure HorizonDB Monitoring via Alerts"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "November" }],
+        "status": "Launched",
+        "products": ["Azure HorizonDB"],
+        "categories": ["databases"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "**Azure HorizonDB** を運用している方", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "性能・可用性・リソース使用率の問題を事前に検知して通知できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "監視が未整備なら、主要メトリックのアラート設定を検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "after": { "text": "HorizonDB のメトリックに基づくアラート ルールとしきい値を設定し、条件を満たすと通知・対応できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "HorizonDB は Azure Monitor と統合され、クラスターのメトリックを提供する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/monitor/concepts-monitoring", "locator": "冒頭", "retrievedAt": "2026-12-21T00:00:00Z" }]
+            },
+            {
+              "text": "アラートはスコープ・集計・評価ウィンドウ・ディメンション・アクション グループで定義する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/monitor/concepts-monitoring", "locator": "アラート、ダッシュボード、メトリックのエクスポート", "retrievedAt": "2026-12-21T00:00:00Z" }]
+            },
+            {
+              "text": "プラットフォーム メトリックのアラートに診断設定は不要",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/monitor/concepts-monitoring", "locator": "アラート、ダッシュボード、メトリックのエクスポート", "retrievedAt": "2026-12-21T00:00:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "設定の流れ（Azure portal）", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "クラスター → [監視] → [メトリック] で Azure HorizonDB standard metrics を選択",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/monitor/concepts-monitoring", "locator": "ポータルでメトリックを表示する", "retrievedAt": "2026-12-21T00:00:00Z" }]
+            },
+            {
+              "text": "グラフで [新しいアラート ルール] を選び、通常動作に基づくしきい値を設定",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/monitor/concepts-monitoring", "locator": "アラート、ダッシュボード、メトリックのエクスポート", "retrievedAt": "2026-12-21T00:00:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "最小時間グレインは多くが 1 分、最大接続数などは 30 分",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/monitor/concepts-monitoring", "locator": "メトリックのスコープ、コレクション、およびリテンション期間", "retrievedAt": "2026-12-21T00:00:00Z" }]
+            },
+            {
+              "text": "プラットフォーム メトリックの保持は 93 日、1 グラフの表示は最大 30 日",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/monitor/concepts-monitoring", "locator": "メトリックのスコープ、コレクション、およびリテンション期間", "retrievedAt": "2026-12-21T00:00:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "似た機能との違い", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "メトリックは使用状況・接続・正常性の監視、イベントやクエリ統計はログを使う",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/monitor/concepts-monitoring", "locator": "冒頭", "retrievedAt": "2026-12-21T00:00:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "CPU 使用率、失敗した接続、使用されているストレージなどが最初に確認するメトリック",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/monitor/concepts-monitoring", "locator": "まず確認するメトリック", "retrievedAt": "2026-12-21T00:00:00Z" }]
+            },
+            {
+              "text": "異なるノードのパーセンテージ値は合算できない",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/monitor/concepts-monitoring", "locator": "ポータルでメトリックを表示する", "retrievedAt": "2026-12-21T00:00:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "horizondb", "term": "Azure HorizonDB", "type": "product", "oneLine": { "text": "PostgreSQL をベースにした、フル マネージドのクラウドネイティブなデータベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/azure/horizondb/overview/overview", "locator": "冒頭", "retrievedAt": "2026-12-21T00:00:00Z" }] } },
+        { "termKey": "azure-monitor", "term": "Azure Monitor", "type": "product", "oneLine": { "text": "HorizonDB が統合し、クラスターのメトリックを提供する監視サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/monitor/concepts-monitoring", "locator": "冒頭", "retrievedAt": "2026-12-21T00:00:00Z" }] } },
+        { "termKey": "metric", "term": "メトリック", "type": "term", "oneLine": { "text": "CPU 使用率や接続数など、リソースの状態を示す数値データ。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/monitor/concepts-monitoring", "locator": "まず確認するメトリック", "retrievedAt": "2026-12-21T00:00:00Z" }] } },
+        { "termKey": "alert-rule", "term": "アラート ルール", "type": "feature", "oneLine": { "text": "メトリックのしきい値などを定め、条件を満たしたときに動作する設定。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/monitor/concepts-monitoring", "locator": "アラート、ダッシュボード、メトリックのエクスポート", "retrievedAt": "2026-12-21T00:00:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-21T00:00:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-east",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "HorizonDB の提供リージョンに Japan East が含まれる（Japan West は一覧にない）",
+        "evidence": [{ "url": "https://learn.microsoft.com/azure/horizondb/overview/overview", "locator": "Azure regions", "retrievedAt": "2026-12-21T00:00:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=579933",
+        "learn": [
+          { "title": "Azure HorizonDB でメトリックを監視する", "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/monitor/concepts-monitoring", "locale": "ja-jp" },
+          { "title": "What is Azure HorizonDB?", "url": "https://learn.microsoft.com/azure/horizondb/overview/overview", "locale": "en-us" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "日本リージョンで使えますか？",
+            "a": "HorizonDB は Japan East で提供されています。Japan West は提供リージョン一覧に含まれていません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/horizondb/overview/overview" }]
+          },
+          {
+            "q": "アラートに診断設定は必要ですか？",
+            "a": "プラットフォーム メトリックの表示やメトリック アラートの作成に診断設定は不要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/horizondb/monitor/concepts-monitoring" }]
+          },
+          {
+            "q": "HorizonDB の課金対象は何ですか？",
+            "a": "プロビジョニングしたコンピュート、使用したストレージ、短期保持のバックアップ ストレージが課金対象です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/azure/horizondb/overview/overview" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
