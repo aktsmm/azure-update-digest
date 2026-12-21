@@ -1,0 +1,123 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["580624"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-20T21:40:00Z"
+  },
+  "slides": [
+    {
+      "key": "580624",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "Azure コンピューティング テンプレートの限定プレビュー",
+        "subtitleJa": "再利用できるバージョン管理付きの VM 構成を定義して、VM 作成時に参照（限定プレビュー）",
+        "en": "Limited Preview: Compute templates for Azure"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Virtual Machines"],
+        "categories": ["compute"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "同じ構成の VM を繰り返し作成している **Virtual Machines の利用者**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "OS・ストレージ・セキュリティなどの共通設定を一度定義して再利用できる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "限定プレビューのため、登録済みの検証環境で評価する場合のみ", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/overview-compute-templates", "locator": "Important", "retrievedAt": "2026-12-20T21:38:00Z" }] }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "OS・ストレージ・セキュリティなどの共通設定を、バージョン管理されたインスタンス プロファイルとして Azure Compute Gallery に保存し、VM 作成時に参照できる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "対象: 単一インスタンスの VM と、アダプティブ配置対応の VM", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/overview-compute-templates", "locator": "冒頭", "retrievedAt": "2026-12-20T21:38:00Z" }] },
+            { "text": "利用手段: REST API のみ（SDK・PowerShell・CLI・ポータルは非対応）", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/overview-compute-templates", "locator": "制限付きプレビューの制限事項", "retrievedAt": "2026-12-20T21:38:00Z" }] },
+            { "text": "VM 作成要求で、特定バージョンの参照とオーバーライドが可能", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/overview-compute-templates", "locator": "概要", "retrievedAt": "2026-12-20T21:38:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Virtual Machine Scale Sets・AKS・Azure Compute Fleet は非対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/overview-compute-templates", "locator": "制限付きプレビューの制限事項", "retrievedAt": "2026-12-20T21:38:00Z" }] },
+            { "text": "VM 作成時のみ指定可能。既存 VM への追加・削除・バージョン変更は不可", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/overview-compute-templates", "locator": "作成のみ", "retrievedAt": "2026-12-20T21:38:00Z" }] },
+            { "text": "拡張機能を含むプロファイルは不可。バージョンは作成後に変更不可", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/overview-compute-templates", "locator": "Extensions / 不変バージョン", "retrievedAt": "2026-12-20T21:38:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "prerequisites", "heading": "前提条件", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "プレビュー登録とサブスクリプション有効化、API バージョン 2026-03-03 以降", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/overview-compute-templates", "locator": "Prerequisites", "retrievedAt": "2026-12-20T21:38:00Z" }] },
+            { "text": "Azure Compute Gallery を作成し、インスタンス プロファイルを格納", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/overview-compute-templates", "locator": "Prerequisites", "retrievedAt": "2026-12-20T21:38:00Z" }] }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "プロファイルに含める設定", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "含む: サイズ・ストレージ・OS・ネットワーク・セキュリティ・診断など", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/overview-compute-templates", "locator": "サポートされているプロパティ", "retrievedAt": "2026-12-20T21:38:00Z" }] },
+            { "text": "含まない: computerName・NIC / ディスクのリソース ID・availabilitySet", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/overview-compute-templates", "locator": "インスタンス プロファイルにないプロパティ", "retrievedAt": "2026-12-20T21:38:00Z" }] }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "対象リージョンと REST API 前提を確認し、まず検証環境で構成の再利用を試す", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "compute-templates", "term": "コンピューティング テンプレート", "type": "feature", "oneLine": { "text": "再利用可能な VM 構成を Azure コンピューティング ギャラリーで定義し、VM 作成時に参照できる機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/overview-compute-templates", "locator": "冒頭", "retrievedAt": "2026-12-20T21:38:00Z" }] } },
+        { "termKey": "instance-profile", "term": "インスタンス プロファイル", "type": "feature", "oneLine": { "text": "ギャラリーに格納される、バージョン管理されたベースライン構成のリソース。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/overview-compute-templates", "locator": "冒頭", "retrievedAt": "2026-12-20T21:38:00Z" }] } },
+        { "termKey": "compute-gallery", "term": "Azure Compute Gallery", "type": "product", "oneLine": { "text": "インスタンス プロファイルの定義とバージョンを格納する場所。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/overview-compute-templates", "locator": "Prerequisites", "retrievedAt": "2026-12-20T21:38:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-20T21:38:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-none",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "プレビュー対応リージョンは米国東部 2 EUAP・米国西部 3・米国中部・米国中南部・東アジア",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/overview-compute-templates", "locator": "Prerequisites（リージョン アクセス）", "retrievedAt": "2026-12-20T21:38:00Z" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "日本リージョンで使えますか？",
+            "a": "プレビュー対応は米国東部 2 EUAP・米国西部 3・米国中部・米国中南部・東アジアで、日本リージョンは含まれていません。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/overview-compute-templates" }]
+          },
+          {
+            "q": "使い始めるには何が必要ですか？",
+            "a": "プレビュー登録とサブスクリプションの有効化、API バージョン 2026-03-03 以降、Azure Compute Gallery が必要です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/overview-compute-templates" }]
+          },
+          {
+            "q": "既存の VM や Scale Sets に適用できますか？",
+            "a": "適用できません。VM 作成時のみ指定でき、Virtual Machine Scale Sets・AKS・Compute Fleet も非対応です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/overview-compute-templates" }]
+          }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=580624",
+        "learn": [{ "title": "コンピューティング テンプレートの概要", "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/overview-compute-templates", "locale": "ja-jp" }]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
