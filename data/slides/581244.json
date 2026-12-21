@@ -1,0 +1,97 @@
+{
+  "$schema": "../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": { "mode": "ids", "basis": "created", "ids": ["581244"], "coverage": "complete", "snapshotAt": "2026-12-21T06:00:00Z" },
+  "slides": [
+    {
+      "key": "581244",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "VM アダプティブ配置がパブリック プレビュー",
+        "subtitleJa": "優先サイズが使えなくても、互換サイズで VM デプロイを成功させやすく",
+        "en": "Public Preview: VM adaptive placement"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": ["Virtual Machines"],
+        "categories": ["compute"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "容量逼迫による割り当てエラーに悩む **D／E／F シリーズの単一 VM の利用者**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "優先サイズが使えない時、Azure が互換サイズを選び、割り当てエラーとリトライの手間が減る", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/vm-adaptive-placement", "locator": "冒頭", "retrievedAt": "2026-12-21T06:00:00Z" }] },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "評価向け。利用にはプレビュー機能の登録が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/vm-adaptive-placement", "locator": "Prerequisites", "retrievedAt": "2026-12-21T06:00:00Z" }] }
+      },
+      "pricing": {
+        "kind": "free",
+        "text": "アダプティブ配置自体の追加料金なし。デプロイされたサイズに標準料金で課金",
+        "origin": "learn", "assertion": "fact", "verification": "verified",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/vm-adaptive-placement", "locator": "価格と請求", "retrievedAt": "2026-12-21T06:00:00Z" }]
+      },
+      "beforeAfter": {
+        "before": { "text": "正確な VM サイズを 1 つ指定し、使用できないとデプロイが失敗する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/vm-adaptive-placement", "locator": "冒頭", "retrievedAt": "2026-12-21T06:00:00Z" }] },
+        "after": { "text": "優先サイズを指定し、使えない場合は同じ vCPU 数・同世代以上・同等性能の互換サイズが選ばれる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/vm-adaptive-placement", "locator": "アダプティブ配置のしくみ", "retrievedAt": "2026-12-21T06:00:00Z" }] }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "優先サイズは D・E・F シリーズが対象。B・L・M・N・H などは対象外", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/vm-adaptive-placement", "locator": "サポートされている VM サイズ", "retrievedAt": "2026-12-21T06:00:00Z" }] },
+            { "text": "対象は単一 VM のみ。新規作成と既存 VM の更新に使える", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/vm-adaptive-placement", "locator": "よく寄せられる質問", "retrievedAt": "2026-12-21T06:00:00Z" }] },
+            { "text": "REST API・Azure PowerShell・SDK から利用。デプロイ後のサイズは vmSize で確認", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/vm-adaptive-placement", "locator": "デプロイされたサイズを確認する", "retrievedAt": "2026-12-21T06:00:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "Scale Sets・容量予約・専用ホスト・可用性セット・近接配置グループは非対応", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/vm-adaptive-placement", "locator": "制限事項", "retrievedAt": "2026-12-21T06:00:00Z" }] },
+            { "text": "プレビュー中は Azure portal からの作成は不可", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/vm-adaptive-placement", "locator": "制限事項", "retrievedAt": "2026-12-21T06:00:00Z" }] },
+            { "text": "クォータ内で動作。代替サイズのクォータがないとデプロイされない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/vm-adaptive-placement", "locator": "よく寄せられる質問", "retrievedAt": "2026-12-21T06:00:00Z" }] }
+          ]
+        },
+        { "id": "ga-timing", "heading": "GA の時期", "availability": "not-stated", "priority": "core" },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "対象リージョンを確認し、同ファミリの Intel 版・AMD 版のクォータも申請して試す", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" },
+            { "text": "前提は FlexProfileEnabled 機能の登録と REST API 2026-04-01 以降", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/vm-adaptive-placement", "locator": "Prerequisites", "retrievedAt": "2026-12-21T06:00:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "adaptive-placement", "term": "アダプティブ配置", "type": "feature", "oneLine": { "text": "優先サイズを指定し、使えない場合に互換サイズを Azure が選ぶ VM の作成方法。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/vm-adaptive-placement", "locator": "冒頭", "retrievedAt": "2026-12-21T06:00:00Z" }] } },
+        { "termKey": "preferred-size", "term": "優先サイズ", "type": "term", "oneLine": { "text": "flexProfile.preferredVMSize に指定する、第一希望の VM サイズ。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/vm-adaptive-placement", "locator": "アダプティブ配置のしくみ", "retrievedAt": "2026-12-21T06:00:00Z" }] } },
+        { "termKey": "vm-quota", "term": "クォータ", "type": "term", "oneLine": { "text": "サブスクリプションがリージョンで VM ファミリごとに使える割り当て上限。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/vm-adaptive-placement", "locator": "Prerequisites", "retrievedAt": "2026-12-21T06:00:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-21T06:00:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-east",
+        "scope": "feature",
+        "basis": "confirmed",
+        "note": "プレビューの対象リージョン一覧に japaneast が含まれる（japanwest は一覧にない）",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/vm-adaptive-placement", "locator": "リージョンの可用性", "retrievedAt": "2026-12-21T06:00:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=581244",
+        "learn": [{ "title": "アダプティブ配置を使用して VM を作成する (プレビュー)", "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/vm-adaptive-placement", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          { "q": "追加料金はかかりますか？", "a": "アダプティブ配置の使用に追加料金はありません。Azure がデプロイしたサイズに標準料金で課金されます。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/vm-adaptive-placement" }] },
+          { "q": "日本リージョンで使えますか？", "a": "プレビューの対象リージョンに japaneast が含まれます。japanwest は対象一覧に含まれていません。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/vm-adaptive-placement" }] },
+          { "q": "利用の前提条件は何ですか？", "a": "FlexProfileEnabled 機能の登録、対象リージョン、REST API 2026-04-01 以降、該当ファミリのクォータが必要です。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/vm-adaptive-placement" }] },
+          { "q": "代替サイズも使えない場合は？", "a": "標準の VM 作成と同様に優先サイズでの作成を試み、使えなければ通常の割り当てエラーで失敗します。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/vm-adaptive-placement" }] }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
