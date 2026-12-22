@@ -1463,6 +1463,156 @@
         "Security"
       ],
       "title": "Generally Available: Service Tags for Inbound Access Rules in network security perimeter"
+    },
+    {
+      "availabilities": [
+        {
+          "month": "December",
+          "ring": "General Availability",
+          "year": 2026
+        }
+      ],
+      "availabilityDates": {
+        "general": "2026-12",
+        "preview": null,
+        "privatePreview": null
+      },
+      "canonicalKey": "583697",
+      "categories": [
+        "databases",
+        "ops-governance"
+      ],
+      "created": "2026-12-21T17:59:04.2714109Z",
+      "createdJst": "2026-12-22",
+      "description": "mssql-python 1.20.0 adds native support for the SQL Server\nvector data type, including float32 and float16 vectors, bulk copy, and Arrow.\nPython applications can read and write embeddings natively instead of as JSON\nstrings, giving them the foundation for vector search and retrieval-augmented\ngeneration on Azure SQL Database and SQL Server 2025.Learn\nmore.",
+      "descriptionSource": "detail",
+      "detailState": "ok",
+      "fingerprint": "b1e1a4f6f41fafebe8231efb70542de1ca7e12d70ebd8d5c26c1ee614b6af3e7",
+      "history": [
+        {
+          "changedFields": [
+            "initial"
+          ],
+          "fetchedAt": "2026-12-22T02:33:24.361Z",
+          "fingerprint": "3909c9cf6eb3fe7892053de969f7f02bc9a49cc5781d91b98aaaa382d9ff55c6",
+          "modifiedAfter": "2026-12-21T17:59:04.2714109Z",
+          "modifiedBefore": null,
+          "rawRef": "20261222T023324361Z_list_sweep_o0.json#583697"
+        },
+        {
+          "changedFields": [],
+          "fetchedAt": "2026-12-22T02:33:27.283Z",
+          "fingerprint": "b1e1a4f6f41fafebe8231efb70542de1ca7e12d70ebd8d5c26c1ee614b6af3e7",
+          "modifiedAfter": "2026-12-21T17:59:04.2714109Z",
+          "modifiedBefore": "2026-12-21T17:59:04.2714109Z",
+          "rawRef": "20261222T023327283Z_detail_583697.json#583697"
+        }
+      ],
+      "ids": [
+        "583697"
+      ],
+      "importance": {
+        "level": "notable",
+        "reasons": [
+          "ga-ring",
+          "ga-title"
+        ],
+        "score": 5,
+        "topics": [
+          "ga"
+        ]
+      },
+      "latestId": "583697",
+      "modified": "2026-12-21T17:59:04.2714109Z",
+      "modifiedJst": "2026-12-22",
+      "productCategories": [
+        "Databases",
+        "Hybrid + multicloud"
+      ],
+      "products": [
+        "Azure SQL Database"
+      ],
+      "sourceUrl": "https://azure.microsoft.com/updates?id=583697",
+      "status": "Launched",
+      "tags": [
+        "Feature"
+      ],
+      "title": "Generally Available: Vector data type support in mssql-python"
+    },
+    {
+      "availabilities": [
+        {
+          "month": "December",
+          "ring": "General Availability",
+          "year": 2026
+        }
+      ],
+      "availabilityDates": {
+        "general": "2026-12",
+        "preview": null,
+        "privatePreview": null
+      },
+      "canonicalKey": "583702",
+      "categories": [
+        "databases",
+        "ops-governance"
+      ],
+      "created": "2026-12-21T17:58:24.3531071Z",
+      "createdJst": "2026-12-22",
+      "description": "The tedious driver for Node.js now supports the SQL Server\nvector data type. Applications can send vector parameters and read vector\ncolumns natively, giving Node.js and TypeScript libraries the foundation to\nsupport vector search on Azure SQL Database and SQL Server 2025.Learn\nmore.",
+      "descriptionSource": "detail",
+      "detailState": "ok",
+      "fingerprint": "9c3190e279c79213b32821d580f507e3749e2e64508278a79dcfc1812b9c5d2d",
+      "history": [
+        {
+          "changedFields": [
+            "initial"
+          ],
+          "fetchedAt": "2026-12-22T02:33:24.361Z",
+          "fingerprint": "94c682c6b0aa895b6804a8efaeae1cdc7992ef10d3a7b559ac1bb858b9806256",
+          "modifiedAfter": "2026-12-21T17:58:24.3531071Z",
+          "modifiedBefore": null,
+          "rawRef": "20261222T023324361Z_list_sweep_o0.json#583702"
+        },
+        {
+          "changedFields": [],
+          "fetchedAt": "2026-12-22T02:33:30.782Z",
+          "fingerprint": "9c3190e279c79213b32821d580f507e3749e2e64508278a79dcfc1812b9c5d2d",
+          "modifiedAfter": "2026-12-21T17:58:24.3531071Z",
+          "modifiedBefore": "2026-12-21T17:58:24.3531071Z",
+          "rawRef": "20261222T023330782Z_detail_583702.json#583702"
+        }
+      ],
+      "ids": [
+        "583702"
+      ],
+      "importance": {
+        "level": "notable",
+        "reasons": [
+          "ga-ring",
+          "ga-title"
+        ],
+        "score": 5,
+        "topics": [
+          "ga"
+        ]
+      },
+      "latestId": "583702",
+      "modified": "2026-12-21T17:58:24.3531071Z",
+      "modifiedJst": "2026-12-22",
+      "productCategories": [
+        "Databases",
+        "Hybrid + multicloud"
+      ],
+      "products": [
+        "Azure SQL Database"
+      ],
+      "sourceUrl": "https://azure.microsoft.com/updates?id=583702",
+      "status": "Launched",
+      "tags": [
+        "Feature"
+      ],
+      "title": "Generally Available: Vector data type support in tedious for Node.js"
     }
   ],
   "month": "2026-12",
