@@ -1,0 +1,90 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": { "mode": "ids", "basis": "created", "ids": ["581220"], "coverage": "complete", "snapshotAt": "2026-12-23T22:50:00Z" },
+  "slides": [
+    {
+      "key": "581220",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "ソブリン コントロール パネルがパブリック プレビューに",
+        "subtitleJa": "Azure portal で主権体制を評価・監視し、ギャップの根拠を確認して対処を進められます",
+        "en": "Public Preview: Sovereign Control Panel"
+      },
+      "meta": {
+        "publishedJst": "2026-11-18",
+        "availability": [{ "rawRing": "Preview", "year": 2026, "month": "November" }],
+        "status": "In preview",
+        "products": [],
+        "categories": ["other"],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": { "text": "**Azure 環境のソブリン性（データ所在地・暗号化など）を評価したい組織**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "複数のツールや担当者から情報を集めずに、1 か所でソブリン性の評価と改善を追える", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "プレビュー段階のため、ヨーロッパのクラウド リージョン向けの評価用途で検討", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/sovereign-control-panel", "locator": "パブリック プレビューの可用性と制限事項", "retrievedAt": "2026-12-23T22:46:00Z" }] }
+      },
+      "beforeAfter": {
+        "before": { "text": "評価のたびに、ツールやチームをまたいで情報を手作業で集める必要があった", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "after": { "text": "Azure portal の 1 画面で、主権コントロールの適用、修復推奨事項の優先順位付け、改善状況の追跡ができる", "origin": "mrc", "assertion": "fact", "verification": "source-only" }
+      },
+      "panels": [
+        {
+          "id": "scope", "heading": "プレビューの範囲", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "選択したサブスクリプションと管理グループを評価し、結果を 1 か所に集約", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/sovereign-control-panel", "locator": "冒頭", "retrievedAt": "2026-12-23T22:46:00Z" }] },
+            { "text": "評価対象: データ所在地・保存時/転送中の暗号化・ネットワーク公開・ビジネス継続性", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/sovereign-control-panel", "locator": "主権のディメンション", "retrievedAt": "2026-12-23T22:46:00Z" }] },
+            { "text": "修復はデータ所在地の対象プライマリ リソースとリンクされたリソースが対象", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/sovereign-control-panel", "locator": "Act", "retrievedAt": "2026-12-23T22:46:00Z" }] }
+          ]
+        },
+        {
+          "id": "constraints", "heading": "制約・注意", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "パブリック プレビューはヨーロッパのクラウド リージョンに限定。RBAC 権限とリソース プロバイダー登録が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/sovereign-control-panel", "locator": "パブリック プレビューの可用性と制限事項", "retrievedAt": "2026-12-23T22:46:00Z" }] },
+            { "text": "ポリシー割り当ては非強制。コントロールを選んでもリソースの構成や強制はされない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/sovereign-control-panel", "locator": "状態", "retrievedAt": "2026-12-23T22:46:00Z" }] },
+            { "text": "既存ビューのスコープ・コントロールは編集不可。レポートはリアルタイムではない", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/sovereign-control-panel", "locator": "パブリック プレビューの可用性と制限事項", "retrievedAt": "2026-12-23T22:46:00Z" }] }
+          ]
+        },
+        {
+          "id": "evaluate", "heading": "評価ポイント", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "対象のサブスクリプションと管理グループを決め、ソブリン ビューで評価結果を確認する", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" },
+            { "text": "新規環境では、ワークロードのデプロイ前にソブリン ランディング ゾーンで主権コントロールを設定する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/sovereign-control-panel", "locator": "状態", "retrievedAt": "2026-12-23T22:46:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "scp", "term": "ソブリン コントロール パネル（SCP）", "type": "product", "oneLine": { "text": "Azure リソース全体の主権体制を評価する Azure ポータル エクスペリエンス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/sovereign-control-panel", "locator": "冒頭", "retrievedAt": "2026-12-23T22:46:00Z" }] } },
+        { "termKey": "sovereign-view", "term": "ソブリン ビュー", "type": "feature", "oneLine": { "text": "選択したサブスクリプションと管理グループを評価し、結果の背後のリソースを調査するための単位。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/sovereign-control-panel", "locator": "発見する", "retrievedAt": "2026-12-23T22:46:00Z" }] } },
+        { "termKey": "data-residency", "term": "データ所在地（データ レジデンシ）", "type": "term", "oneLine": { "text": "リソースが、選択したサポート対象の地域に存在するかどうかの観点。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/sovereign-control-panel", "locator": "主権のディメンション", "retrievedAt": "2026-12-23T22:46:00Z" }] } },
+        { "termKey": "slz", "term": "ソブリン ランディング ゾーン（SLZ）", "type": "term", "oneLine": { "text": "ワークロードのデプロイ前に主権コントロールを設定する方法を示すガイダンス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/sovereign-control-panel", "locator": "状態", "retrievedAt": "2026-12-23T22:46:00Z" }] } },
+        { "termKey": "label-preview", "term": "Preview（プレビュー）", "type": "label", "oneLine": { "text": "GA の前に、評価とフィードバックのために提供される段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "Public preview", "retrievedAt": "2026-12-23T22:46:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "global",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "SCP はスウェーデン中部と英国南部でホストされるグローバル サービス。プレビューはヨーロッパのクラウド リージョンのお客様向け",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/sovereign-control-panel", "locator": "Important", "retrievedAt": "2026-12-23T22:46:00Z" }]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=581220",
+        "learn": [{ "title": "ソブリン コントロール パネル (プレビュー) とは", "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/sovereign-control-panel", "locale": "ja-jp" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          { "q": "ヨーロッパ以外のテナントでも使えますか？", "a": "テナントがヨーロッパに拠点を置く必要はありません。ただしプレビューは、ヨーロッパのクラウド リージョンのお客様向けに限定されています。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/sovereign-control-panel", "locator": "パブリック プレビューの可用性と制限事項" }] },
+          { "q": "コントロールを選ぶとリソースが強制的に構成されますか？", "a": "いいえ。プレビューでは非強制のポリシー割り当てが使われ、強制力のあるガードレールは設定されません。適用は組織のガバナンスで管理します。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/sovereign-control-panel", "locator": "状態" }] },
+          { "q": "利用の前提条件は？", "a": "Azure RBAC のアクセス許可とリソース プロバイダーの登録が必要です。", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/azure-sovereign-clouds/public/sovereign-control-panel", "locator": "パブリック プレビューの可用性と制限事項" }] }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
