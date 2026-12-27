@@ -1,0 +1,131 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["583697"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-27T21:50:00Z"
+  },
+  "slides": [
+    {
+      "key": "583697",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "mssql-python が vector データ型に対応（GA）",
+        "subtitleJa": "Python から埋め込みベクトルを JSON 文字列ではなくネイティブに読み書きできます",
+        "en": "Generally Available: Vector data type support in mssql-python"
+      },
+      "meta": {
+        "publishedJst": "2026-12-22",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "December" }],
+        "status": "Launched",
+        "products": ["Azure SQL Database"],
+        "categories": ["databases", "ops-governance"],
+        "importance": "notable"
+      },
+      "audience": {
+        "who": { "text": "Python から Azure SQL Database / SQL Server 2025 に接続し、**ベクトル検索や RAG を作る開発者**", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "change": { "text": "埋め込みを JSON 文字列に変換せず、ネイティブ型として読み書きできる", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "ベクトル列を Python から扱うなら mssql-python 1.20.0 を検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "before": {
+          "text": "Python アプリは埋め込みを JSON 文字列として読み書きしていた",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        },
+        "after": {
+          "text": "float32 / float16 のベクトル、バルク コピー、Arrow に対応し、埋め込みをネイティブに読み書きできる",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "対応ドライバーは TDS の拡張でベクトルをバイナリ送信し、ネイティブ型として渡す", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/t-sql/data-types/vector-data-type?view=sql-server-ver17", "locator": "ドライバーのサポート", "retrievedAt": "2026-12-27T21:50:00Z" }] },
+            { "text": "JSON 解析のオーバーヘッドがなくなり、浮動小数点の精度も保たれる", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/t-sql/data-types/vector-data-type?view=sql-server-ver17", "locator": "ドライバーのサポート", "retrievedAt": "2026-12-27T21:50:00Z" }] }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "使い始め方", "availability": "present", "priority": "core",
+          "items": [
+            { "text": "接続時に VectorTypeSupport=v1 を指定し、mssql_python.Vector で値を渡す", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/sql/connect/python/mssql-python/data-type-mappings", "locator": "Vectors", "retrievedAt": "2026-12-27T21:50:00Z" }] },
+            { "text": "float16 も使うなら VectorTypeSupport=v2 を指定する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/sql/connect/python/mssql-python/data-type-mappings", "locator": "Vectors", "retrievedAt": "2026-12-27T21:50:00Z" }] }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "次元数の上限は float32 が 1,998、float16 が 3,996", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/t-sql/data-types/vector-data-type?view=sql-server-ver17", "locator": "ベクトルの次元", "retrievedAt": "2026-12-27T21:50:00Z" }] },
+            { "text": "SQL Server 2025 の float16 はプレビューで、PREVIEW_FEATURES の有効化が必要", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/t-sql/data-types/vector-data-type?view=sql-server-ver17", "locator": "半精度浮動小数点（float16）ベクトル", "retrievedAt": "2026-12-27T21:50:00Z" }] }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "従来の方法との違い", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "既定の VectorTypeSupport=off では、ベクトルは JSON 配列の文字列で返る", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/sql/connect/python/mssql-python/data-type-mappings", "locator": "Vectors", "retrievedAt": "2026-12-27T21:50:00Z" }] },
+            { "text": "v1 は float32 のみ Vector で返り、float16 は JSON 配列の文字列", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/sql/connect/python/mssql-python/data-type-mappings", "locator": "Vectors", "retrievedAt": "2026-12-27T21:50:00Z" }] }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            { "text": "埋め込みを SQL に保存し、ベクトル検索や RAG の基盤にする", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+            { "text": "値は範囲外だと Vector 作成時に ValueError になるため、次元数と値域を確認する", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/sql/connect/python/mssql-python/data-type-mappings", "locator": "Vectors", "retrievedAt": "2026-12-27T21:50:00Z" }] }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "mssql-python", "term": "mssql-python", "type": "product", "oneLine": { "text": "Python から SQL Server や Azure SQL に接続するためのドライバー。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/en-us/sql/connect/python/mssql-python/data-type-mappings", "locator": "冒頭", "retrievedAt": "2026-12-27T21:50:00Z" }] } },
+        { "termKey": "azure-sql-database", "term": "Azure SQL Database", "type": "product", "oneLine": { "text": "ベクトル型を利用できる、SQL Server ベースのマネージド データベース サービス。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/t-sql/data-types/vector-data-type?view=sql-server-ver17", "locator": "適用対象", "retrievedAt": "2026-12-27T21:50:00Z" }] } },
+        { "termKey": "vector-type", "term": "vector データ型", "type": "feature", "oneLine": { "text": "埋め込みなどの数値の配列を、float32 または float16 で保持する SQL のデータ型。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/t-sql/data-types/vector-data-type?view=sql-server-ver17", "locator": "概要", "retrievedAt": "2026-12-27T21:50:00Z" }] } },
+        { "termKey": "float16", "term": "float16", "type": "term", "oneLine": { "text": "ベクトルを半精度で保存する基本型。既定は float32。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/t-sql/data-types/vector-data-type?view=sql-server-ver17", "locator": "ベクトルの基本型", "retrievedAt": "2026-12-27T21:50:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-27T21:50:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "Azure SQL Database は全リージョンで提供される基盤サービス。ドライバー側の機能でリージョン制限の記載はない",
+        "evidence": [
+          { "url": "https://learn.microsoft.com/en-us/azure/reliability/availability-service-by-category", "locator": "Foundational services", "retrievedAt": "2026-12-27T21:50:00Z" }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=583697",
+        "learn": [
+          { "title": "ベクトル データ型", "url": "https://learn.microsoft.com/ja-jp/sql/t-sql/data-types/vector-data-type?view=sql-server-ver17", "locale": "ja-jp" },
+          { "title": "Data type mappings for mssql-python", "url": "https://learn.microsoft.com/en-us/sql/connect/python/mssql-python/data-type-mappings", "locale": "en-us" }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "vector 型を Python で使うには何を設定しますか？",
+            "a": "接続時に VectorTypeSupport=v1 を指定します。float16 も扱う場合は v2 を指定します。",
+            "evidence": [{ "url": "https://learn.microsoft.com/en-us/sql/connect/python/mssql-python/data-type-mappings" }]
+          },
+          {
+            "q": "指定しないとどうなりますか？",
+            "a": "既定の VectorTypeSupport=off では、ベクトルは JSON 配列の文字列として返ります。",
+            "evidence": [{ "url": "https://learn.microsoft.com/en-us/sql/connect/python/mssql-python/data-type-mappings" }]
+          },
+          {
+            "q": "ベクトルの次元数に上限はありますか？",
+            "a": "float32 は最大 1,998 次元、float16 は最大 3,996 次元です。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/sql/t-sql/data-types/vector-data-type?view=sql-server-ver17" }]
+          }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
