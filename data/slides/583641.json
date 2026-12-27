@@ -1,0 +1,169 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": ["583641"],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-27T21:55:00Z"
+  },
+  "slides": [
+    {
+      "key": "583641",
+      "kind": "ga",
+      "kindSource": "ring",
+      "label": "GA",
+      "title": {
+        "ja": "ネットワーク セキュリティ境界で サービス タグを受信規則に使用可能（GA）",
+        "subtitleJa": "動的な IP 許可リストの代わりに、サービス タグでインバウンド アクセスを制御できます",
+        "en": "Generally Available: Service Tags for Inbound Access Rules in network security perimeter"
+      },
+      "meta": {
+        "publishedJst": "2026-12-18",
+        "availability": [{ "rawRing": "General Availability", "year": 2026, "month": "December" }],
+        "status": "Launched",
+        "products": ["Azure Private Link"],
+        "categories": ["networking", "security"],
+        "importance": "high"
+      },
+      "audience": {
+        "who": { "text": "ネットワーク セキュリティ境界で **PaaS リソースの受信アクセスを管理している方**", "origin": "mrc", "assertion": "inference", "verification": "source-only" },
+        "change": { "text": "動的な IP 許可リストを自分で管理せずに済み、運用負荷が減る", "origin": "mrc", "assertion": "fact", "verification": "source-only" },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": { "text": "IP 許可リストの運用が負担なら検討", "origin": "editorial", "assertion": "recommendation", "verification": "unverified" }
+      },
+      "beforeAfter": {
+        "before": {
+          "text": "動的な IP 許可リストを自分で管理してアクセス規則を作成していた",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        },
+        "after": {
+          "text": "Azure サービス タグを受信アクセス規則に指定できる。アクセス管理が簡単になり、運用負荷が減り、エンタープライズ向けのスケーラビリティが向上する",
+          "origin": "mrc", "assertion": "fact", "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "how-it-works", "heading": "仕組み", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "サービス タグは Azure サービスの IP プレフィックスの集まり。Microsoft が変更に応じて自動更新する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/private-link/configure-network-security-perimeter-service-tag", "locator": "冒頭", "retrievedAt": "2026-12-27T21:55:00Z" }]
+            },
+            {
+              "text": "プロファイルの受信アクセス規則で、ソースの種類にサービス タグを選べる",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/private-link/configure-network-security-perimeter-service-tag", "locator": "インバウンドアクセスルールの設定", "retrievedAt": "2026-12-27T21:55:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "how-to-start", "heading": "設定の流れ（Azure portal）", "availability": "present", "priority": "core",
+          "items": [
+            {
+              "text": "ネットワーク セキュリティ境界 → プロファイル → 受信アクセス規則 → [+ 追加] → ソースの種類で [サービス タグ] を選択",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/private-link/configure-network-security-perimeter-service-tag", "locator": "インバウンドアクセスルールの設定", "retrievedAt": "2026-12-27T21:55:00Z" }]
+            },
+            {
+              "text": "サービス タグと Allow を指定して保存し、アクセス ログで通信を確認する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/private-link/configure-network-security-perimeter-service-tag", "locator": "インバウンドアクセスルールを確認してください", "retrievedAt": "2026-12-27T21:55:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "prerequisites-limits", "heading": "前提・制限", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "既存のネットワーク セキュリティ境界とプロファイル、受信規則を管理する権限が必要",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/private-link/configure-network-security-perimeter-service-tag", "locator": "前提条件", "retrievedAt": "2026-12-27T21:55:00Z" }]
+            },
+            {
+              "text": "すべてのサービス タグが使えるわけではない。Azure Storage への受信制御には使用しないこと",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/private-link/configure-network-security-perimeter-service-tag", "locator": "制限事項", "retrievedAt": "2026-12-27T21:55:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "related-features", "heading": "似た機能との違い", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "受信規則の種類: サブスクリプション / IP ベース / サービス タグ。送信は FQDN ベース",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/private-link/network-security-perimeter-concepts", "locator": "サポートされているアクセス規則の種類", "retrievedAt": "2026-12-27T21:55:00Z" }]
+            },
+            {
+              "text": "サービス タグは既存の IP（CIDR）規則を補完する機能で、併用できる",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/private-link/configure-network-security-perimeter-service-tag", "locator": "よく寄せられる質問", "retrievedAt": "2026-12-27T21:55:00Z" }]
+            }
+          ]
+        },
+        {
+          "id": "use-case", "heading": "使いどころ・注意", "availability": "present", "priority": "detail",
+          "items": [
+            {
+              "text": "要件に合う最も狭いサービス タグを使い、地域別タグがあれば優先する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/private-link/configure-network-security-perimeter-service-tag", "locator": "ベスト プラクティス", "retrievedAt": "2026-12-27T21:55:00Z" }]
+            },
+            {
+              "text": "強制モードの前にトランジション モードで接続性を確認する",
+              "origin": "learn", "assertion": "fact", "verification": "verified",
+              "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/private-link/configure-network-security-perimeter-service-tag", "locator": "ベスト プラクティス", "retrievedAt": "2026-12-27T21:55:00Z" }]
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        { "termKey": "nsp", "term": "ネットワーク セキュリティ境界", "type": "product", "oneLine": { "text": "VNet の外にある PaaS リソースの周囲に論理的なネットワーク境界を作る機能。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/private-link/network-security-perimeter-concepts", "locator": "冒頭", "retrievedAt": "2026-12-27T21:55:00Z" }] } },
+        { "termKey": "service-tag", "term": "サービス タグ", "type": "feature", "oneLine": { "text": "Azure サービスの IP アドレス プレフィックスをまとめたグループ。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/private-link/configure-network-security-perimeter-service-tag", "locator": "冒頭", "retrievedAt": "2026-12-27T21:55:00Z" }] } },
+        { "termKey": "access-rule", "term": "アクセス規則", "type": "term", "oneLine": { "text": "境界内のリソースに対する受信・送信の許可を定める規則。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/private-link/network-security-perimeter-concepts", "locator": "コンポーネント", "retrievedAt": "2026-12-27T21:55:00Z" }] } },
+        { "termKey": "profile", "term": "プロファイル", "type": "term", "oneLine": { "text": "関連付けたリソースに適用するアクセス規則のコレクション。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/private-link/network-security-perimeter-concepts", "locator": "コンポーネント", "retrievedAt": "2026-12-27T21:55:00Z" }] } },
+        { "termKey": "label-ga", "term": "GA（一般提供）", "type": "label", "oneLine": { "text": "機能が完全にリリースされ、本番利用でサポートされる段階。", "origin": "learn", "assertion": "fact", "verification": "verified", "evidence": [{ "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure", "locator": "General availability (GA)", "retrievedAt": "2026-12-27T21:55:00Z" }] } }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "ネットワーク セキュリティ境界は、すべての Azure パブリック クラウド リージョンで利用可能",
+        "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/private-link/network-security-perimeter-concepts", "locator": "ネットワーク セキュリティ境界はどこで利用可能ですか?", "retrievedAt": "2026-12-27T21:55:00Z" }]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "日本リージョンで使えますか？",
+            "a": "ネットワーク セキュリティ境界は、すべての Azure パブリック クラウド リージョンで利用可能と案内されています。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/private-link/network-security-perimeter-concepts" }]
+          },
+          {
+            "q": "IP アドレスの管理は不要になりますか？",
+            "a": "サービス タグの IP プレフィックスは Microsoft が自動更新します。既存の CIDR 規則も引き続き使え、併用できます。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/private-link/configure-network-security-perimeter-service-tag" }]
+          },
+          {
+            "q": "使う前に注意することは？",
+            "a": "Azure Storage への受信制御にはサービス タグを使わないでください。強制モードの前にトランジション モードで確認することが推奨されています。",
+            "evidence": [{ "url": "https://learn.microsoft.com/ja-jp/azure/private-link/configure-network-security-perimeter-service-tag" }]
+          }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=583641",
+        "learn": [
+          { "title": "Azure Network Security Perimeter でサービス タグ アクセスを構成する", "url": "https://learn.microsoft.com/ja-jp/azure/private-link/configure-network-security-perimeter-service-tag", "locale": "ja-jp" },
+          { "title": "ネットワークセキュリティ境界とは何ですか？", "url": "https://learn.microsoft.com/ja-jp/azure/private-link/network-security-perimeter-concepts", "locale": "ja-jp" }
+        ]
+      },
+      "render": { "continuationRequired": false }
+    }
+  ]
+}
