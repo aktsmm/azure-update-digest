@@ -1,0 +1,82 @@
+{
+  "args": {
+    "filter": "modified ge 2026-12-27T00:36:54Z and modified lt 2026-12-29T03:28:52Z",
+    "skip": 0
+  },
+  "fetchedAt": "2026-12-29T03:28:52.725Z",
+  "ok": true,
+  "response": {
+    "hasMore": false,
+    "items": [
+      {
+        "availabilities": [
+          {
+            "month": "October",
+            "ring": "Preview",
+            "year": 2026
+          },
+          {
+            "month": "December",
+            "ring": "General Availability",
+            "year": 2026
+          }
+        ],
+        "baseId": "573861",
+        "created": "2026-10-05T17:41:41.9221035Z",
+        "description": "Pv6 support for Azure Application Gateway Web Application Firewall (WAF) is now generally available. WAF inspects and enforces policy on IPv6 traffic in dual-stack Application Gateway v2 deployments, ...",
+        "generalAvailabilityDate": "2026-12",
+        "id": "573861",
+        "modified": "2026-12-28T17:28:27.6537866Z",
+        "previewAvailabilityDate": "2026-10",
+        "productCategories": [
+          "Networking",
+          "Security"
+        ],
+        "products": [
+          "Application Gateway",
+          "Web Application Firewall"
+        ],
+        "status": "Launched",
+        "tags": [
+          "Features",
+          "Security"
+        ],
+        "title": "Generally Available: IPv6 support for Application Gateway WAF "
+      },
+      {
+        "availabilities": [
+          {
+            "month": "December",
+            "ring": "Preview",
+            "year": 2026
+          }
+        ],
+        "baseId": "583246",
+        "created": "2026-12-28T16:59:02.4801273Z",
+        "description": "The new upgrade to Azure SQL Database Hyperscale experience in SQL Server Management Studio (SSMS) provides an integrated, end-to-end path to modernize SQL Server databases to Azure. Directly from SSM...",
+        "id": "583246",
+        "modified": "2026-12-28T16:59:02.4801273Z",
+        "previewAvailabilityDate": "2026-12",
+        "productCategories": [
+          "Databases",
+          "Hybrid + multicloud"
+        ],
+        "products": [
+          "Azure SQL Database"
+        ],
+        "status": "In preview",
+        "tags": [
+          "Feature"
+        ],
+        "title": "Public Preview: One click upgrade to Hyperscale"
+      }
+    ],
+    "limit": 50,
+    "offset": 0,
+    "returnedCount": 2,
+    "totalCount": 2
+  },
+  "scan": "sweep",
+  "schema": 1,
+  "tool": "get_recent_azure_updates"
+}

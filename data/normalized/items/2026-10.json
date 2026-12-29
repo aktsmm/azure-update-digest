@@ -1768,10 +1768,15 @@
           "month": "October",
           "ring": "Preview",
           "year": 2026
+        },
+        {
+          "month": "December",
+          "ring": "General Availability",
+          "year": 2026
         }
       ],
       "availabilityDates": {
-        "general": null,
+        "general": "2026-12",
         "preview": "2026-10",
         "privatePreview": null
       },
@@ -1782,10 +1787,10 @@
       ],
       "created": "2026-10-05T17:41:41.9221035Z",
       "createdJst": "2026-10-06",
-      "description": "Announcing the Public Preview of IPv6 support for Application Gateway WAF.Application Gateway Web Application Firewall (WAF) now supports inspection and enforcement for IPv6 traffic in Public Preview, marking a major step forward in modernizing the platform for dual‑stack environments. As IPv6 adoption accelerates globally due to IPv4 exhaustion and modern connectivity requirements, this enhancement enables customers to embrace IPv6 without compromising their security posture.With this update, Application Gateway WAF extends its full protection stack -including managed rule sets, custom rules, and diagnostics - to IPv6 traffic. Customers operating dual‑stack applications can now apply consistent security controls across both IPv4 and IPv6. Additionally, IPv6 geo‑based custom rules are available through AFEC enrollment, providing more granular traffic governance during the preview.Learn\nmore.",
+      "description": "Pv6 support for Azure Application Gateway Web Application Firewall (WAF) is now generally available. WAF inspects and enforces policy on IPv6 traffic in dual-stack Application Gateway v2 deployments, so you can adopt IPv6 with the same protection you use for IPv4.Managed rule sets and custom rules with IPv6 address and range matching apply to IPv6 traffic, and WAF logs and monitoring include it. When a WAF policy is associated with a dual-stack Application Gateway, the same policy protects both IPv4 and IPv6 traffic. Geo-based custom rules for IPv6 traffic are available after you register the AllowAppGwWafIpv6Geo feature in your subscription.Learn more.",
       "descriptionSource": "detail",
       "detailState": "ok",
-      "fingerprint": "e0b45b2332ada40be612885f3316bb3274b905f9fd20523eb71edbb14b9da5e4",
+      "fingerprint": "d453f6cc430937783675a2ee12a286cf53c8b14ec017e50ea27481c2c3366284",
       "history": [
         {
           "changedFields": [
@@ -1804,24 +1809,51 @@
           "modifiedAfter": "2026-10-05T17:41:41.9221035Z",
           "modifiedBefore": "2026-10-05T17:41:41.9221035Z",
           "rawRef": "20261014T100701261Z_detail_573861.json#573861"
+        },
+        {
+          "changedFields": [
+            "availabilities",
+            "general",
+            "modified",
+            "status",
+            "title"
+          ],
+          "fetchedAt": "2026-12-29T03:28:52.725Z",
+          "fingerprint": "5753cf8adec9eb625186510e4ef6e07d9eacd06b3b1e6897e332cc1cdb9728f6",
+          "modifiedAfter": "2026-12-28T17:28:27.6537866Z",
+          "modifiedBefore": "2026-10-05T17:41:41.9221035Z",
+          "rawRef": "20261229T032852725Z_list_sweep_o0.json#573861"
+        },
+        {
+          "changedFields": [
+            "description"
+          ],
+          "fetchedAt": "2026-12-29T03:28:59.996Z",
+          "fingerprint": "d453f6cc430937783675a2ee12a286cf53c8b14ec017e50ea27481c2c3366284",
+          "modifiedAfter": "2026-12-28T17:28:27.6537866Z",
+          "modifiedBefore": "2026-12-28T17:28:27.6537866Z",
+          "rawRef": "20261229T032859996Z_detail_573861.json#573861"
         }
       ],
       "ids": [
         "573861"
       ],
       "importance": {
-        "level": "notable",
+        "level": "high",
         "reasons": [
-          "security-tag"
+          "security-tag",
+          "ga-ring",
+          "ga-title"
         ],
-        "score": 5,
+        "score": 10,
         "topics": [
+          "ga",
           "security"
         ]
       },
       "latestId": "573861",
-      "modified": "2026-10-05T17:41:41.9221035Z",
-      "modifiedJst": "2026-10-06",
+      "modified": "2026-12-28T17:28:27.6537866Z",
+      "modifiedJst": "2026-12-29",
       "productCategories": [
         "Networking",
         "Security"
@@ -1831,12 +1863,12 @@
         "Web Application Firewall"
       ],
       "sourceUrl": "https://azure.microsoft.com/updates?id=573861",
-      "status": "In preview",
+      "status": "Launched",
       "tags": [
         "Features",
         "Security"
       ],
-      "title": "Public Preview: IPv6 Support for Application Gateway WAF "
+      "title": "Generally Available: IPv6 support for Application Gateway WAF "
     },
     {
       "availabilities": [
