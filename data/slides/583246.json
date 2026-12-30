@@ -1,0 +1,347 @@
+{
+  "$schema": "../../schema/slide-deck.schema.json",
+  "schemaVersion": 1,
+  "selection": {
+    "mode": "ids",
+    "basis": "created",
+    "ids": [
+      "583246"
+    ],
+    "coverage": "complete",
+    "snapshotAt": "2026-12-30T23:12:00Z"
+  },
+  "slides": [
+    {
+      "key": "583246",
+      "kind": "preview",
+      "kindSource": "ring",
+      "label": "Preview",
+      "title": {
+        "ja": "SSMS から SQL Server を Hyperscale へアップグレード",
+        "subtitleJa": "評価・ターゲット作成・移行までを SSMS 内で実行できます（パブリック プレビュー）",
+        "en": "Public Preview: One click upgrade to Hyperscale"
+      },
+      "meta": {
+        "publishedJst": "2026-12-29",
+        "availability": [
+          {
+            "rawRing": "Preview",
+            "year": 2026,
+            "month": "December"
+          }
+        ],
+        "status": "In preview",
+        "products": [
+          "Azure SQL Database"
+        ],
+        "categories": [
+          "databases",
+          "ops-governance"
+        ],
+        "importance": "normal"
+      },
+      "audience": {
+        "who": {
+          "text": "SQL Server から Azure SQL Database Hyperscale への移行を検討している **DBA・移行担当者**",
+          "origin": "mrc",
+          "assertion": "inference",
+          "verification": "source-only"
+        },
+        "change": {
+          "text": "複数のツールを行き来せず、SSMS 内で移行を進められる",
+          "origin": "mrc",
+          "assertion": "fact",
+          "verification": "source-only"
+        },
+        "changeNature": "benefit"
+      },
+      "action": {
+        "required": "optional",
+        "summary": {
+          "text": "Hyperscale 移行を検討中なら、検証環境で試す",
+          "origin": "editorial",
+          "assertion": "recommendation",
+          "verification": "unverified"
+        }
+      },
+      "beforeAfter": {
+        "after": {
+          "text": "SSMS で Hyperscale への適合性評価、互換性・移行上の問題の確認、移行先の作成、ガイド付き移行まで一貫して行える",
+          "origin": "mrc",
+          "assertion": "fact",
+          "verification": "source-only"
+        }
+      },
+      "panels": [
+        {
+          "id": "scope",
+          "heading": "プレビューの範囲",
+          "availability": "present",
+          "priority": "core",
+          "items": [
+            {
+              "text": "手順: 評価 → ターゲット プールの構成 → BACPAC によるエクスポート / インポート → 検証",
+              "origin": "learn",
+              "assertion": "fact",
+              "verification": "verified",
+              "evidence": [
+                {
+                  "url": "https://learn.microsoft.com/ja-jp/ssms/migrate/upgrade-to-azure-sql-hyperscale",
+                  "locator": "データベースを Hyperscale にアップグレードする",
+                  "retrievedAt": "2026-12-30T23:12:00Z"
+                }
+              ]
+            },
+            {
+              "text": "評価では準備状況、推奨ターゲット構成、見積もり月額コストを確認できる",
+              "origin": "learn",
+              "assertion": "fact",
+              "verification": "verified",
+              "evidence": [
+                {
+                  "url": "https://learn.microsoft.com/ja-jp/ssms/migrate/upgrade-to-azure-sql-hyperscale",
+                  "locator": "2. 評価を実行する",
+                  "retrievedAt": "2026-12-30T23:12:00Z"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "constraints",
+          "heading": "前提・制約",
+          "availability": "present",
+          "priority": "core",
+          "items": [
+            {
+              "text": "SSMS 22 以降と「ハイブリッドと移行」ワークロード。ソースは sysadmin 権限が必要",
+              "origin": "learn",
+              "assertion": "fact",
+              "verification": "verified",
+              "evidence": [
+                {
+                  "url": "https://learn.microsoft.com/ja-jp/ssms/migrate/upgrade-to-azure-sql-hyperscale",
+                  "locator": "Prerequisites",
+                  "retrievedAt": "2026-12-30T23:12:00Z"
+                }
+              ]
+            },
+            {
+              "text": "[ツール] > [プレビュー機能の管理] で有効化し、SSMS を再起動する",
+              "origin": "learn",
+              "assertion": "fact",
+              "verification": "verified",
+              "evidence": [
+                {
+                  "url": "https://learn.microsoft.com/ja-jp/ssms/migrate/upgrade-to-azure-sql-hyperscale",
+                  "locator": "Note",
+                  "retrievedAt": "2026-12-30T23:12:00Z"
+                }
+              ]
+            },
+            {
+              "text": "BACPAC エクスポート中はソースへの書き込み停止を計画する。200 GB 超は DMS を使う",
+              "origin": "learn",
+              "assertion": "fact",
+              "verification": "verified",
+              "evidence": [
+                {
+                  "url": "https://learn.microsoft.com/ja-jp/ssms/migrate/upgrade-to-azure-sql-hyperscale",
+                  "locator": "Prerequisites / 6. BACPAC フォルダーを選択して移行を開始する",
+                  "retrievedAt": "2026-12-30T23:12:00Z"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ga-timing",
+          "heading": "GA の時期",
+          "availability": "not-stated",
+          "priority": "core"
+        },
+        {
+          "id": "evaluate",
+          "heading": "評価ポイント",
+          "availability": "present",
+          "priority": "detail",
+          "items": [
+            {
+              "text": "TDE 使用時も BACPAC は暗号化されない。保存先のアクセス制御を確認する",
+              "origin": "learn",
+              "assertion": "fact",
+              "verification": "verified",
+              "evidence": [
+                {
+                  "url": "https://learn.microsoft.com/ja-jp/ssms/migrate/upgrade-to-azure-sql-hyperscale",
+                  "locator": "Important",
+                  "retrievedAt": "2026-12-30T23:12:00Z"
+                }
+              ]
+            },
+            {
+              "text": "まず検証環境で評価結果と移行手順を確認し、切り替え計画に反映する",
+              "origin": "editorial",
+              "assertion": "recommendation",
+              "verification": "unverified"
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "termKey": "azure-sql-database",
+          "term": "Azure SQL Database",
+          "type": "product",
+          "oneLine": {
+            "text": "SQL Server のデータベース エンジンに基づく、Azure 上のマネージド データベース。",
+            "origin": "learn",
+            "assertion": "fact",
+            "verification": "verified",
+            "evidence": [
+              {
+                "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/service-tier-hyperscale?view=azuresql",
+                "locator": "冒頭",
+                "retrievedAt": "2026-12-30T23:12:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "termKey": "hyperscale",
+          "term": "Hyperscale",
+          "type": "feature",
+          "oneLine": {
+            "text": "コスト効率に優れた高パフォーマンスの Azure SQL Database のサービス レベル。",
+            "origin": "learn",
+            "assertion": "fact",
+            "verification": "verified",
+            "evidence": [
+              {
+                "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/service-tier-hyperscale?view=azuresql",
+                "locator": "冒頭",
+                "retrievedAt": "2026-12-30T23:12:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "termKey": "ssms",
+          "term": "SSMS",
+          "type": "product",
+          "oneLine": {
+            "text": "SQL Server Management Studio。SQL Server や Azure SQL を管理・操作するツール。",
+            "origin": "learn",
+            "assertion": "fact",
+            "verification": "verified",
+            "evidence": [
+              {
+                "url": "https://learn.microsoft.com/ja-jp/ssms/migrate/upgrade-to-azure-sql-hyperscale",
+                "locator": "冒頭",
+                "retrievedAt": "2026-12-30T23:12:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "termKey": "bacpac",
+          "term": "BACPAC",
+          "type": "term",
+          "oneLine": {
+            "text": "移行時にデータベースのエクスポート結果として保存されるファイル。",
+            "origin": "learn",
+            "assertion": "fact",
+            "verification": "verified",
+            "evidence": [
+              {
+                "url": "https://learn.microsoft.com/ja-jp/ssms/migrate/upgrade-to-azure-sql-hyperscale",
+                "locator": "6. BACPAC フォルダーを選択して移行を開始する",
+                "retrievedAt": "2026-12-30T23:12:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "termKey": "label-preview",
+          "term": "Preview（プレビュー）",
+          "type": "label",
+          "oneLine": {
+            "text": "GA の前に、評価とフィードバックのために提供される段階。",
+            "origin": "learn",
+            "assertion": "fact",
+            "verification": "verified",
+            "evidence": [
+              {
+                "url": "https://learn.microsoft.com/lifecycle/faq/azure-infrastructure",
+                "locator": "Public preview",
+                "retrievedAt": "2026-12-30T23:12:00Z"
+              }
+            ]
+          }
+        }
+      ],
+      "region": {
+        "stamp": "japan-both",
+        "scope": "service",
+        "basis": "service-level",
+        "note": "Azure SQL Database は、全リージョンで提供される基盤サービス",
+        "evidence": [
+          {
+            "url": "https://learn.microsoft.com/en-us/azure/reliability/availability-service-by-category",
+            "locator": "Foundational services",
+            "retrievedAt": "2026-12-30T23:12:00Z"
+          }
+        ]
+      },
+      "references": {
+        "announcement": "https://azure.microsoft.com/updates?id=583246",
+        "learn": [
+          {
+            "title": "SQL Server データベースを Azure SQL Database Hyperscale にアップグレードする",
+            "url": "https://learn.microsoft.com/ja-jp/ssms/migrate/upgrade-to-azure-sql-hyperscale",
+            "locale": "ja-jp"
+          },
+          {
+            "title": "ハイパースケール サービス レベル",
+            "url": "https://learn.microsoft.com/ja-jp/azure/azure-sql/database/service-tier-hyperscale?view=azuresql",
+            "locale": "ja-jp"
+          }
+        ]
+      },
+      "speakerNotes": {
+        "qa": [
+          {
+            "q": "使うための前提条件は？",
+            "a": "SSMS 22 以降（ハイブリッドと移行ワークロード）と、sysadmin 権限でのソース接続が必要です。プレビュー機能の有効化も行います。",
+            "evidence": [
+              {
+                "url": "https://learn.microsoft.com/ja-jp/ssms/migrate/upgrade-to-azure-sql-hyperscale"
+              }
+            ]
+          },
+          {
+            "q": "大きなデータベースも移行できますか？",
+            "a": "200 GB を超えるデータベースには Azure Database Migration Service (DMS) の利用が案内されています。",
+            "evidence": [
+              {
+                "url": "https://learn.microsoft.com/ja-jp/ssms/migrate/upgrade-to-azure-sql-hyperscale"
+              }
+            ]
+          },
+          {
+            "q": "移行中にダウンタイムは発生しますか？",
+            "a": "BACPAC エクスポート中はソースの書き込みを一時停止する計画が前提条件として示されています。",
+            "evidence": [
+              {
+                "url": "https://learn.microsoft.com/ja-jp/ssms/migrate/upgrade-to-azure-sql-hyperscale"
+              }
+            ]
+          }
+        ]
+      },
+      "render": {
+        "continuationRequired": false
+      }
+    }
+  ]
+}
